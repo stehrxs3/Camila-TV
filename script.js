@@ -138,9 +138,9 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyek7IGOhzvk7QZjo__hr9qDntGPdoeaSd4XZ1Op5K8g&s",
         banner: "",
         descricao: "Apresentação intimista promovida pela Apple Music que marcou o lançamento do álbum Romance com orquestra ao vivo.",
-        videoUrl: "https://drive.google.com/file/d/1t4TOMOPPi_Ul-fMknRd1JZaeN40Prdvb/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1vheqIboEPg5MAeXmJGV-w0kn7qkw9YDO/view?usp=sharing",
         destaque: false,
-        isVip: false
+        isVip: true
     },
     {
         id: 10,
@@ -166,8 +166,20 @@ const listaDeVideos = [
         destaque: false,
         isVip: false
     },
+  {
+       id: 12,
+       titulo: "iHeartRadio Jingleball",
+       categoria: "Shows",
+       data: "7 de dezembro de 2018",
+       capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUW81XbZ89rLiMzMS1-bdEQYljqLsdgzf_pK-5U-EseQ&s=10 ",
+       banner: " ",
+       descricao: " ",
+       videoUrl: " https://drive.google.com/file/d/1VtakoSmmM8uOhHtHn7b1X3IIMpKvTO3F/view?usp=sharing",
+       destaque: false,
+       isVip: true,
+  },
     {
-        id: 12,
+        id: 13,
         titulo: "ACL Festival",
         categoria: "Shows",
         data: "7 de outubro de 2018",
@@ -179,7 +191,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 13,
+        id: 14,
         titulo: "Lollapalooza Chicago",
         categoria: "Shows",
         data: "2 de agosto de 2018",
@@ -191,7 +203,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 14,
+        id: 15,
         titulo: "Isle Of Wight Festival",
         categoria: "Shows",
         data: "24 de junho de 2018",
@@ -203,7 +215,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 15,
+        id: 16,
         titulo: "Summertime Ball",
         categoria: "Shows",
         data: "9 de junho de 2018",
@@ -215,7 +227,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 16,
+        id: 17,
         titulo: "BBC The Biggest Weekend",
         categoria: "Shows",
         data: "27 de maio de 2018",
@@ -227,7 +239,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 17,
+        id: 18,
         titulo: "Lollapalooza Chile",
         categoria: "Shows",
         data: "17 de março de 2018",
@@ -239,7 +251,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 18,
+        id: 19,
         titulo: "Lollapalooza Argentina",
         categoria: "Shows",
         data: "16 de março de 2018",
@@ -251,7 +263,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 19,
+        id: 20,
         titulo: "iHeartRadio Festa Latina",
         categoria: "Shows",
         data: "4 de novembro de 2017",
@@ -265,8 +277,54 @@ const listaDeVideos = [
   
 //Performances//
   
+      {
+        id: 21,
+        titulo: "'Havana' Coachella",
+        categoria: "Performances",
+        data: "12 de abril de 2026",
+        capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYEN4IvbnvOJLbH-CJG4xpE2m-7WCmOXgRHOPLxo236w&s=10",
+        banner: " ",
+        descricao:" ",
+        videoUrl: "",
+        destaque: false,
+        isVip: false
+      },
+  {
+       id: 22,
+       titulo: "'June Gloom e Godspeed' MTV Video Music Awards", 
+       categoria: "Performances",
+       data: "11 de setembro de 2024",
+       capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSnjIBP-yl64NjBQnWbamKigIywjI0e41er-XHkSUdew&s=10",
+       banner:" ",
+       descricao: " ",
+       destaque: false,
+       isVip: false
+  },
+  {
+       id: 23,
+       titulo: "'I LUV IT' The Tonight Show Starring Jimmy Fallon", 
+       categoria: "Performances",
+       data: "12 de junho de 2024",
+       capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdZcbXuzO4RgLNfeg14axYOL_psOIxf-nY8xS_b9eO6w&s",
+       banner:" ",
+       descricao: " ",
+       destaque: false,
+       isVip: false
+  },
+  {
+        id: 24,
+        titulo: "'I LUV IT' Coachella",
+        categoria: "Performances",
+        data: "19 de abril de 2024",
+        capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmX4meGWiYtVZyaO6KmrHL8UhsYztMMPNVf3BHZaaT9Q&s=10https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmX4meGWiYtVZyaO6KmrHL8UhsYztMMPNVf3BHZaaT9Q&s=10",
+        banner: " ",
+        descricao:" ",
+        videoUrl: "",
+        destaque: false,
+        isVip: false
+      },
         {
-        id:  20,
+        id:  ,
         titulo: "'Havana' Dick Clark's Rockin' New Year's Eve",
         categoria: "Performances",
         data: "31 de dezembro de 2017",
