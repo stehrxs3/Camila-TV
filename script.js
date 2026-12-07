@@ -324,7 +324,7 @@ const listaDeVideos = [
         isVip: false
       },
         {
-        id:  ,
+        id: 25  ,
         titulo: "'Havana' Dick Clark's Rockin' New Year's Eve",
         categoria: "Performances",
         data: "31 de dezembro de 2017",
@@ -336,7 +336,7 @@ const listaDeVideos = [
         isVip: true
     },
          {
-        id: 21,
+        id: 26,
         titulo: "'Havana' Billboard Women in Music",
         categoria: "Performances",
         data: "30 de novembro de 2017",
@@ -348,7 +348,7 @@ const listaDeVideos = [
         isVip: false
     },
          {
-        id: 22 ,
+        id: 27 ,
         titulo: " 'Havana' MTV Europe Music Awards",
         categoria: "Performances",
         data: "12 de novembro de 2017",
@@ -360,7 +360,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 23 ,
+        id: 28 ,
         titulo: "'Havana' LOS40 Music Awards",
         categoria: "Performances",
         data: "10 de novembro de 2017",
@@ -372,7 +372,7 @@ const listaDeVideos = [
         isVip: true
     },
        {
-        id:  24,
+        id:  29,
         titulo: "'Havana' Latin American Music Awards (Latin AMAs)",
         categoria: "Performances",
         data: " 26 de outubro de 2017",
@@ -384,7 +384,7 @@ const listaDeVideos = [
         isVip: false
     },    
         {
-        id: 25,
+        id: 30,
         titulo: "'Say You Won't Let Go' BBC Radio 1’s Teen Awards ",
         categoria: "Performances",
         data: "22 de outubro de 2017",
@@ -396,7 +396,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 26,
+        id: 31,
         titulo: "'Havana'  BBC Radio 1’s Teen Awards ",
         categoria: "Performances",
         data: "22 de outubro de 2017",
@@ -408,7 +408,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id:  27,
+        id:  32,
         titulo: "'Havana','Crying in the Club' e 'Bad Things' Today Show ",
         categoria: "Performances",
         data: "29 de setembro de 2017",
@@ -420,7 +420,7 @@ const listaDeVideos = [
         isVip: true
     },
       {
-        id: 28,
+        id: 33,
         titulo: "'Havana' The Tonight Show Starring Jimmy Fallon",
         categoria: "Performances",
         data: "25 de setembro de 2017",
@@ -432,7 +432,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 29,
+        id: 34,
         titulo: "'Crying in the Club' The Tonight Show Starring Jimmy Fallon",
         categoria: "Performances",
         data: "22 de junho de 2017",
@@ -444,7 +444,7 @@ const listaDeVideos = [
         isVip: true
     },
      {
-        id: 30,
+        id: 35,
         titulo: "'I Have Questions' e 'Crying in the Club' iHeartRadio MuchMusic Video Awards (MMVAs)",
         categoria: "Performances",
         data: "18 de junho de 2017",
@@ -457,7 +457,7 @@ const listaDeVideos = [
     },
 
     {
-        id: 31,
+        id: 36,
         titulo: "'Crying in the Club' Britain's Got Talent",
         categoria: "Performances",
         data: "31 de maio de 2017",
@@ -469,7 +469,7 @@ const listaDeVideos = [
         isVip: true
     },
     {
-        id: 32,
+        id: 37,
         titulo: "'I Have Questions' e 'Crying in the Club' Billboard Music Awards",
         categoria: "Performances",
         data: "21 de maio de 2017",
@@ -481,7 +481,7 @@ const listaDeVideos = [
         isVip: true
     },
      {
-        id: 33,
+        id: 38,
         titulo: "'Hey Ma' MTV Movie & TV Awards",
         categoria: "Performances",
         data: " 7 de maio de 2017",
@@ -493,7 +493,7 @@ const listaDeVideos = [
         isVip: true
     },
    {
-        id: 34,
+        id: 39,
         titulo: "'Bad Things' ACLU Benefit Concert ",
         categoria: "Performances",
         data: "3 de abril de 2017",
@@ -505,7 +505,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 35,
+        id: 40,
         titulo: "'Man In The Mirror' ACLU Benefit Concert",
         categoria: "Performances",
         data: "3 de abril de 2017",
@@ -517,7 +517,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 36,
+        id: 41,
         titulo: "'Bad Things' Nickelodeon Kids' Choice Awards",
         categoria: "Performances",
         data: " 11 de março de 2017",
@@ -529,7 +529,7 @@ const listaDeVideos = [
         isVip: true
     },
     {
-       id: 37,
+       id: 42,
        titulo:"'Say You Won't Let Go' BBC Radio 1 Live Lounge",
        categoria:"Performances",
        data:" 31 de janeiro de 2017",
@@ -541,7 +541,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 38,
+        id: 43,
         titulo: "'Bad Things' BBC Radio 1 Live Lounge",
         categoria: "Performances",
         data: " 31 de janeiro de 2017",
@@ -553,7 +553,7 @@ const listaDeVideos = [
         isVip: false
     },
    {
-        id: 39,
+        id: 44,
         titulo: "'Bad Things' The Ellen DeGeneres Show",
         categoria: "Performances",
         data: " 30 de janeiro de 2017",
@@ -566,7 +566,7 @@ const listaDeVideos = [
     },
     
       {
-        id: 40,
+        id: 45,
         titulo: "",
         categoria: "Performances",
         data: "",
@@ -580,7 +580,7 @@ const listaDeVideos = [
 
   //Entrevistas//
    {
-        id: 41 ,
+        id: 46 ,
         titulo: "Therapuss with Jake Shane",
         categoria: "Entrevistas",
         data: "9 de maio de 2024",
@@ -594,7 +594,7 @@ const listaDeVideos = [
       
   //Movies & Series//
         {
-        id: 42 ,
+        id: 47 ,
         titulo: "Rob Peace",
         categoria: "Movies & Series",
         data: "",
@@ -606,7 +606,7 @@ const listaDeVideos = [
         isVip: true
     },
       {
-        id: 43 ,
+        id: 48 ,
         titulo: "Trolls 3",
         categoria: "Movies & Series",
         data: "",
@@ -618,7 +618,7 @@ const listaDeVideos = [
         isVip: true
     },
       {
-        id: 44 ,
+        id: 49 ,
         titulo: "Cinderela",
         categoria: "Movies & Series",
         data: "3 de setembro de 2021",
@@ -630,7 +630,7 @@ const listaDeVideos = [
         isVip: true
     },
       {
-        id: 45 ,
+        id: 50 ,
         titulo: "GODSPEED",
         categoria: "Movies & Series",
         data: "6 de setembro de 2024",
@@ -642,7 +642,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 46 ,
+        id: 51 ,
         titulo: "Chanel No.5",
         categoria: "Movies & Series",
         data: " 24 de junho de 2024",
@@ -654,7 +654,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 47 ,
+        id: 52,
         titulo: "HE KNOWS",
         categoria: "Movies & Series",
         data: " 22 de maio de 2024",
@@ -666,7 +666,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id:  48,
+        id:  53,
         titulo: "I LUV IT",
         categoria: "Movies & Series",
         data: "27 de março de 2024",
@@ -678,7 +678,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 49 ,
+        id: 54 ,
         titulo: "Ambulancia",
         categoria: "Movies & Series",
         data: "24 de janeiro de 2023",
@@ -690,7 +690,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id:  50,
+        id:  55,
         titulo: "Ku lo sa",
         categoria: "Movies & Series",
         data: "16 de dezembro de 2022",
@@ -702,7 +702,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 51 ,
+        id: 56 ,
         titulo: "Mon amour",
         categoria: "Movies & Series",
         data: "27 de julho de 2022",
@@ -714,7 +714,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 52 ,
+        id: 57 ,
         titulo: "Hasta los Dientes",
         categoria: "Movies & Series",
         data: "13 de maio de 202",
@@ -726,7 +726,7 @@ const listaDeVideos = [
         isVip: false
     },
          {
-        id: 53 ,
+        id: 58,
         titulo: "Psychofreak",
         categoria: "Movies & Series",
         data: "8 de abril de 2022",
@@ -738,7 +738,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 54 ,
+        id: 59 ,
         titulo: "Bam Bam",
         categoria: "Movies & Series",
         data: "4 de março de 2022",
@@ -750,7 +750,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 55 ,
+        id: 60 ,
         titulo: "I'll Be Home For Christmas",
         categoria: "Movies & Series",
         data: "21 de dezembro de 2021.",
@@ -762,7 +762,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 56 ,
+        id: 61,
         titulo: "I'll Be Home For Christmas",
         categoria: "Movies & Series",
         data: "8 de dez. de 2021",
@@ -775,7 +775,7 @@ const listaDeVideos = [
     },
 
         {
-        id: 57 ,
+        id: 62 ,
         titulo: "Million to One",
         categoria: "Movies & Series",
         data: " 31 de agosto de 2021",
@@ -787,7 +787,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 58 ,
+        id: 63 ,
         titulo: "Don't Go Yet",
         categoria: "Movies & Series",
         data: " 23 de julho de 2021",
@@ -799,7 +799,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id:  59,
+        id:  64,
         titulo: "First Man",
         categoria: "Movies & Series",
         data:  "21 de junho de 2020",
@@ -811,7 +811,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 60 ,
+        id: 65 ,
         titulo: "My Oh My",
         categoria: "Movies & Series",
         data: "12 de fevereiro de 2020",
@@ -823,7 +823,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 61 ,
+        id: 66 ,
         titulo: "Rockin' Around the Christmas Tree",
         categoria: "Movies & Series",
         data: "29 de novembro de 2019",
@@ -835,7 +835,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 62 ,
+        id: 67 ,
         titulo: "Living Proof",
         categoria: "Movies & Series",
         data: "24 de novembro de 2019",
@@ -847,7 +847,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 63 ,
+        id: 68,
         titulo: "South of the Border",
         categoria: "Movies & Series",
         data: "4 de outubro de 2019",
@@ -859,7 +859,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 64 ,
+        id: 69 ,
         titulo: "Liar",
         categoria: "Movies & Series",
         data: "12 de setembro de 2019",
@@ -871,7 +871,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 65 ,
+        id: 70 ,
         titulo: "Shameless",
         categoria: "Movies & Series",
         data: " de setembro de 2019",
@@ -883,7 +883,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 66 ,
+        id: 71 ,
         titulo: "Find U Again",
         categoria: "Movies & Series",
         data: "9 de julho de 2019",
@@ -895,7 +895,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 67 ,
+        id: 72 ,
         titulo: "Señorita",
         categoria: "Movies & Series",
         data: "21 de junho de 2019",
@@ -907,7 +907,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 68 ,
+        id: 73,
         titulo: "Mi Persona Favorita",
         categoria: "Movies & Series",
         data: " 28 de março de 2019",
@@ -919,7 +919,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id:  69,
+        id:  74,
         titulo: "Consequences",
         categoria: "Movies & Series",
         data: "10 de outubro de 2018",
@@ -931,7 +931,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 70 ,
+        id: 75,
         titulo: "Beautiful",
         categoria: "Movies & Series",
         data: " 15 de outubro de 2018",
@@ -943,7 +943,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 71,
+        id: 76,
         titulo: "Never Be the Same",
         categoria: "Movies & Series",
         data: "8 de março de 2018.",
@@ -955,7 +955,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id:  72,
+        id:  77,
         titulo: "Almost Like Praying",
         categoria: "Movies & Series",
         data: "6 de outubro de 2017",
@@ -967,7 +967,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 73 ,
+        id: 78 ,
         titulo: "Havana",
         categoria: "Movies & Series",
         data: "24 de outubro de 2017",
@@ -979,7 +979,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id:  74,
+        id:  79,
         titulo: "Know No Better",
         categoria: "Movies & Series",
         data: "11 de julho de 2017",
@@ -991,7 +991,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id:  75,
+        id:  80,
         titulo: "Crying in the Club",
         categoria: "Movies & Series",
         data: "19 de maio de 2017",
@@ -1003,7 +1003,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 76 ,
+        id: 81 ,
         titulo: "Hey Ma",
         categoria: "Movies & Series",
         data: "10 de março de 2017",
@@ -1015,7 +1015,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 77 ,
+        id: 82 ,
         titulo: "Bad Things",
         categoria: "Movies & Series",
         data: "1 de dezembro de 2016",
@@ -1027,7 +1027,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 78,
+        id: 83,
         titulo: "I Know What You Did Last Summer",
         categoria: "Movies & Series",
         data: "20 de novembro de 2015",
@@ -1039,7 +1039,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 79 ,
+        id: 84 ,
         titulo: "That's My Girl",
         categoria: "Movies & Series",
         data: "19 de setembro de 2016",
@@ -1051,7 +1051,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 80 ,
+        id: 85,
         titulo: "All in My Head (Flex)",
         categoria: "Movies & Series",
         data: "23 de junho de 2016",
@@ -1063,7 +1063,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 81 ,
+        id: 86 ,
         titulo: "Work from Home",
         categoria: "Movies & Series",
         data: "26 de fevereiro de 2016",
@@ -1075,7 +1075,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 82 ,
+        id: 87 ,
         titulo: "I'm in Love with a Monster",
         categoria: "Movies & Series",
         data: "27 de agosto de 2015",
@@ -1087,7 +1087,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 83 ,
+        id: 88 ,
         titulo: "Worth It",
         categoria: "Movies & Series",
         data: " 28 de março de 2015.",
@@ -1099,7 +1099,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 84 ,
+        id: 89 ,
         titulo: "All I Want for Christmas Is You",
         categoria: "Movies & Series",
         data: "3 de dezembro de 2014.",
@@ -1111,7 +1111,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 85 ,
+        id: 90,
         titulo: "Sledgehammer",
         categoria: "Movies & Series",
         data: "25 de novembro de 2014.",
@@ -1123,7 +1123,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 86,
+        id: 91,
         titulo: "BO$$",
         categoria: "Movies & Series",
         data: "8 de julho de 2014.",
@@ -1135,7 +1135,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 87,
+        id: 92,
         titulo: "Me & My Girls",
         categoria: "Movies & Series",
         data: "24 de agosto de 2013",
@@ -1147,7 +1147,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 88 ,
+        id: 93,
         titulo: "Miss Movin' On",
         categoria: "Movies & Series",
         data: "15 de julho de 2013",
@@ -1159,7 +1159,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id:  89,
+        id:  94,
         titulo: "",
         categoria: "Movies & Series",
         data: "",
@@ -1813,7 +1813,176 @@ function cancelarAssinaturaVIP() {
     }
 }
 
-// Garanta que está exportada globalmente lá no final do script.js:
+// ==========================================
+// HOJE NA HISTÓRIA (CURIOSIDADES, FOTOS E ARTIGOS)
+// ==========================================
+let dataHistoriaAtual = new Date();
+
+const mesesPt = [
+    "JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO",
+    "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"
+];
+
+const mesesAbrev = [
+    "JAN.", "FEV.", "MAR.", "ABR.", "MAI.", "JUN.",
+    "JUL.", "AGO.", "SET.", "OUT.", "NOV.", "DEZ."
+];
+
+function abrirHojeNaHistoria(btn) {
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+
+    document.getElementById("heroBanner").style.display = "none";
+    document.querySelector("main.container").style.display = "none";
+    document.getElementById("historiaSection").style.display = "block";
+
+    irParaHojeHistoria();
+}
+
+// Ajuste na sua função filtrarCategoria existente para voltar a exibir os vídeos quando clicar em "Início", "Shows", etc.
+const filtrarCategoriaOriginal = filtrarCategoria;
+filtrarCategoria = function(cat, btn) {
+    document.getElementById("heroBanner").style.display = "flex";
+    document.querySelector("main.container").style.display = "block";
+    document.getElementById("historiaSection").style.display = "none";
+    filtrarCategoriaOriginal(cat, btn);
+};
+
+function irParaHojeHistoria() {
+    dataHistoriaAtual = new Date();
+    carregarEventosDoDia();
+}
+
+function mudarDiaHistoria(delta) {
+    dataHistoriaAtual.setDate(dataHistoriaAtual.getDate() + delta);
+    carregarEventosDoDia();
+}
+
+function selecionarDataPicker(valor) {
+    if (!valor) return;
+    const [ano, mes, dia] = valor.split("-");
+    dataHistoriaAtual = new Date(ano, mes - 1, dia);
+    carregarEventosDoDia();
+}
+
+function carregarEventosDoDia() {
+    const dia = String(dataHistoriaAtual.getDate()).padStart(2, "0");
+    const mesIndex = dataHistoriaAtual.getMonth();
+    const mesNum = String(mesIndex + 1).padStart(2, "0");
+    const chaveData = `${mesNum}-${dia}`; // Ex: "12-07"
+
+    // Atualiza título no topo (Ex: 07 DE DEZEMBRO)
+    document.getElementById("historiaDataTitulo").innerHTML = `<span>${dia}</span> DE ${mesesPt[mesIndex]}`;
+
+    const container = document.getElementById("timelineContainer");
+    container.innerHTML = "<p style='text-align:center; color:#94a3b8;'>Carregando acontecimentos...</p>";
+
+    db.ref(`hoje_na_historia/${chaveData}`).once("value", (snapshot) => {
+        container.innerHTML = "";
+        const dados = snapshot.val();
+
+        if (!dados) {
+            container.innerHTML = `
+                <div style="text-align:center; padding: 40px 20px; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                    <p style="color:#94a3b8; font-size:1rem;">Nenhuma curiosidade registrada para <strong>${dia} de ${mesesPt[mesIndex]}</strong> ainda.</p>
+                </div>`;
+            return;
+        }
+
+        // Ordena por ano crescente
+        const eventos = Object.values(dados).sort((a, b) => Number(a.ano) - Number(b.ano));
+
+        eventos.forEach((ev, index) => {
+            const lado = index % 2 === 0 ? "left" : "right";
+            const fotoFinal = ev.fotoUrl ? converterImagemDrive(ev.fotoUrl) : "";
+            const corTag = ev.cor || "#2b39d2";
+
+            const item = document.createElement("div");
+            item.className = `timeline-item ${lado}`;
+
+            const imgHtml = fotoFinal 
+                ? `<img src="${fotoFinal}" alt="${ev.titulo}" class="timeline-card-img">` 
+                : "";
+
+            const btnArtigoHtml = (ev.artigo || fotoFinal)
+                ? `<button class="btn-ler-artigo" onclick='abrirArtigoModal(${JSON.stringify(ev).replace(/'/g, "'")}, "${dia} de ${mesesPt[mesIndex]}")'>📖 Ler artigo / Ver foto</button>`
+                : "";
+
+            item.innerHTML = `
+                <div class="timeline-year" style="border-color: ${corTag};">${ev.ano}</div>
+                <div class="timeline-card">
+                    ${imgHtml}
+                    <div class="timeline-card-body">
+                        <div class="timeline-card-top">
+                            <span class="timeline-date-label">${dia} DE ${mesesAbrev[mesIndex]}</span>
+                            <span class="timeline-era-badge" style="background: ${corTag};">${ev.era || "HISTÓRIA"}</span>
+                        </div>
+                        <p class="timeline-text">${ev.resumo}</p>
+                        ${btnArtigoHtml}
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(item);
+        });
+    });
+}
+
+function abrirArtigoModal(evento, dataExtenso) {
+    const imgEl = document.getElementById("artigoModalImg");
+    if (evento.fotoUrl) {
+        imgEl.src = converterImagemDrive(evento.fotoUrl);
+        imgEl.style.display = "block";
+    } else {
+        imgEl.style.display = "none";
+    }
+
+    const badge = document.getElementById("artigoModalEra");
+    badge.innerText = evento.era || "HISTÓRIA";
+    badge.style.backgroundColor = evento.cor || "#2b39d2";
+
+    document.getElementById("artigoModalData").innerText = `${dataExtenso} de ${evento.ano}`;
+    document.getElementById("artigoModalTitulo").innerText = evento.titulo || evento.resumo;
+    document.getElementById("artigoModalTexto").innerText = evento.artigo || evento.resumo;
+
+    document.getElementById("artigoModal").style.display = "flex";
+}
+
+function fecharArtigoModal() {
+    document.getElementById("artigoModal").style.display = "none";
+}
+
+function salvarEventoHistoria(event) {
+    event.preventDefault();
+
+    const mesDia = document.getElementById("histMesDia").value.trim();
+    const ano = document.getElementById("histAno").value.trim();
+    const era = document.getElementById("histEra").value.trim();
+    const cor = document.getElementById("histCor").value;
+    const titulo = document.getElementById("histTitulo").value.trim();
+    const resumo = document.getElementById("histResumo").value.trim();
+    const fotoUrl = document.getElementById("histFoto").value.trim();
+    const artigo = document.getElementById("histArtigo").value.trim();
+
+    db.ref(`hoje_na_historia/${mesDia}`).push({
+        ano,
+        era,
+        cor,
+        titulo,
+        resumo,
+        fotoUrl,
+        artigo,
+        criadoEm: new Date().toISOString()
+    }).then(() => {
+        alert("Evento adicionado com sucesso ao Hoje na História!");
+        document.getElementById("formHistoriaAdmin").reset();
+        if (document.getElementById("historiaSection").style.display === "block") {
+            carregarEventosDoDia();
+        }
+    }).catch((err) => {
+        alert("Erro ao salvar: " + err.message);
+    });
+}
 
 
 // --- LÓGICA DE COMUNIDADES E RESTRIÇÃO VIP POR SALA ---
@@ -2137,3 +2306,12 @@ window.enviarMensagemChat = enviarMensagemChat;
 window.pedirCriacaoComunidade = pedirCriacaoComunidade;
 window.enviarMensagemContato = enviarMensagemContato;
 window.cancelarAssinaturaVIP = cancelarAssinaturaVIP;
+
+window.abrirHojeNaHistoria = abrirHojeNaHistoria;
+window.mudarDiaHistoria = mudarDiaHistoria;
+window.irParaHojeHistoria = irParaHojeHistoria;
+window.selecionarDataPicker = selecionarDataPicker;
+window.abrirArtigoModal = abrirArtigoModal;
+window.fecharArtigoModal = fecharArtigoModal;
+window.salvarEventoHistoria = salvarEventoHistoria;
+
