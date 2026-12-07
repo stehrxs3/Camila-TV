@@ -1986,9 +1986,6 @@ function salvarEventoHistoria(event) {
 
 
 // --- LÓGICA DE COMUNIDADES E RESTRIÇÃO VIP POR SALA ---
-let salaAtual = "global"; 
-let chatListenerAtual = null; 
-
 function abrirChatModal() {
     const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
     if (!usuarioLogado) {
@@ -1997,19 +1994,36 @@ function abrirChatModal() {
         return;
     }
 
-    const chatModal = document.getElementById("chatModal"); // Substitua pelo ID real do modal do chat no seu HTML
+    const chatModal = document.getElementById("chatModal");
     if (chatModal) {
         chatModal.style.display = "flex";
-    } else {
-        console.error("Erro: Elemento #chatModal não encontrado no HTML.");
+        carregarComunidadesSalvas();
+        iniciarEscutaChat();
     }
 }
 
 function fecharChatModal() {
     const chatModal = document.getElementById("chatModal");
-    if (chatModal) {
-        chatModal.style.display = "none";
-    }
+    if (chatModal) chatModal.style.display = "none";
+}
+
+function carregarComunidadesSalvas() {
+    const container = document.getElementById("listaComunidadesExtras");
+    if (!container) return;
+
+    db.ref("comunidades").once("value", (snapshot) => {
+        container.innerHTML = "";
+        const salas = snapshot.val();
+        if (!salas) return;
+
+        Object.keys(salas).forEach((idSala) => {
+            const btnSala = document.createElement("button");
+            btnSala.className = "chat-tab" + (salaAtual === idSala ? " active" : "");
+            btnSala.onclick = function() { mudarSalaChat(idSala, this); };
+            btnSala.innerText = `👑 #${idSala}`;
+            container.appendChild(btnSala);
+        });
+    });
 }
 
 function mudarSalaChat(sala, btn) {
@@ -2018,103 +2032,21 @@ function mudarSalaChat(sala, btn) {
     if (sala !== "global") {
         if (!usuarioLogado || usuarioLogado.plano !== "VIP") {
             abrirVipModal({ titulo: "Comunidade Exclusiva VIP" });
-            return; 
+            return;
         }
     }
 
     salaAtual = sala;
 
-    document.querySelectorAll(".chat-tab").forEach(b => {
-        b.style.background = "rgba(255,255,255,0.08)";
-        b.style.color = "#94a3b8";
-    });
-    if (btn) {
-        btn.style.background = "#2b39d2";
-        btn.style.color = "#fff";
-    }
+    document.querySelectorAll(".chat-tab").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
 
     iniciarEscutaChat();
-}
-
-function iniciarEscutaChat() {
-    const chatBox = document.getElementById("chatMessages");
-    if (!chatBox) return;
-
-    if (chatListenerAtual) {
-        db.ref(`chats/${chatListenerAtual}`).off();
-    }
-
-    chatListenerAtual = salaAtual;
-    chatBox.innerHTML = "<p style='color: #64748b; text-align: center; font-size: 0.9rem;'>Carregando mensagens...</p>";
-
-    db.ref(`chats/${salaAtual}`).limitToLast(50).on('value', (snapshot) => {
-        chatBox.innerHTML = "";
-        const mensagensObj = snapshot.val();
-
-        if (!mensagensObj) {
-            chatBox.innerHTML = `<p style='color: #64748b; text-align: center; font-size: 0.9rem;'>Ainda não há mensagens na sala #${salaAtual}. Seja o primeiro a falar!</p>`;
-            return;
-        }
-
-        Object.values(mensagensObj).forEach(msg => {
-            const msgElement = document.createElement("div");
-            msgElement.style.cssText = "margin-bottom: 12px; display: flex; gap: 10px; align-items: flex-start;";
-            
-            const badgeVip = msg.plano === "VIP" 
-                ? `<span style="background: #facc15; color: #000; font-size: 0.65rem; font-weight: bold; padding: 1px 6px; border-radius: 4px;">VIP 👑</span>` 
-                : `<span style="background: rgba(255,255,255,0.1); color: #94a3b8; font-size: 0.65rem; padding: 1px 6px; border-radius: 4px;">FREE</span>`;
-
-            msgElement.innerHTML = `
-                <img src="${msg.avatar}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #2b39d2;">
-                <div style="flex: 1;">
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <strong style="color: #38bdf8; font-size: 0.9rem;">${msg.nickname}</strong>
-                        ${badgeVip}
-                    </div>
-                    <span style="color: #cbd5e1; font-size: 0.9rem; word-break: break-word;">${msg.texto}</span>
-                </div>
-            `;
-            chatBox.appendChild(msgElement);
-        });
-
-        chatBox.scrollTop = chatBox.scrollHeight;
-    });
-}
-
-function enviarMensagemChat(event) {
-    event.preventDefault();
-
-    const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
-    if (!usuarioLogado) {
-        alert("Você precisa fazer login para participar do chat!");
-        abrirAuthModal();
-        return;
-    }
-
-    if (salaAtual !== "global" && (!usuarioLogado.plano || usuarioLogado.plano !== "VIP")) {
-        abrirVipModal();
-        return;
-    }
-
-    const input = document.getElementById("chatInput");
-    const texto = input.value.trim();
-    if (!texto) return;
-
-    db.ref(`chats/${salaAtual}`).push({
-        nickname: usuarioLogado.nickname,
-        avatar: usuarioLogado.avatar,
-        plano: usuarioLogado.plano || "FREE",
-        texto: texto,
-        timestamp: new Date().toISOString()
-    });
-
-    input.value = "";
 }
 
 function pedirCriacaoComunidade() {
     const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
 
-    // Verifica se está logado e se é VIP
     if (!usuarioLogado || usuarioLogado.plano !== "VIP") {
         alert("Apenas utilizadores VIP podem criar novas comunidades!");
         abrirVipModal({ titulo: "Criar Comunidade Exclusiva" });
@@ -2124,78 +2056,22 @@ function pedirCriacaoComunidade() {
     let nomeSala = prompt("Digite o nome da nova comunidade (ex: #tour2026):");
     if (!nomeSala) return;
 
-    nomeSala = nomeSala.trim().toLowerCase();
-    if (!nomeSala.startsWith("#")) {
-        nomeSala = "#" + nomeSala;
-    }
-    const idSala = nomeSala.replace('#', '').replace(/[^a-z0-9_]/g, "");
-
+    const idSala = nomeSala.trim().toLowerCase().replace(/^#/, "").replace(/[^a-z0-9_]/g, "");
     if (!idSala) {
         alert("Nome de sala inválido!");
         return;
     }
 
-    // Regista a nova sala no Firebase
     db.ref(`comunidades/${idSala}`).set({
         criadoPor: usuarioLogado.nickname,
         criadoEm: new Date().toISOString()
-    });
-
-    // Procura os elementos pelo ID com segurança
-    const lateralCol = document.getElementById("chatSidebar");
-    const botaoNovaSala = document.getElementById("btnNovaSala");
-
-    if (lateralCol && botaoNovaSala) {
-        const btnSala = document.createElement("button");
-        btnSala.className = "chat-tab";
-        btnSala.onclick = function() { mudarSalaChat(idSala, this); };
-        btnSala.style.cssText = "background: rgba(255,255,255,0.08); color: #94a3b8; border: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: bold; text-align: left; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;";
-        btnSala.innerText = `👑 ${nomeSala}`;
-
-        lateralCol.insertBefore(btnSala, botaoNovaSala);
-        mudarSalaChat(idSala, btnSala);
-        alert(`Comunidade ${nomeSala} criada com sucesso!`);
-    } else {
-        alert(`Comunidade ${nomeSala} criada com sucesso!`);
-        location.reload(); // Recarrega se houver falha no DOM para atualizar a lista
-    }
-}
-
-function enviarMensagemContato(event) {
-    event.preventDefault();
-
-    const nome = document.getElementById("contactName").value.trim();
-    const email = document.getElementById("contactEmail").value.trim();
-    const mensagem = document.getElementById("contactMessage").value.trim();
-    const feedback = document.getElementById("mensagemContatoFeedback");
-
-    if (!nome || !email || !mensagem) {
-        feedback.style.color = "#e50914";
-        feedback.innerText = "Por favor, preencha todos os campos.";
-        return;
-    }
-
-    feedback.style.color = "#38bdf8";
-    feedback.innerText = "Enviando mensagem...";
-
-    // Registra a mensagem no Firebase Realtime Database
-    db.ref('mensagens_contato').push({
-        nome: nome,
-        email: email,
-        mensagem: mensagem,
-        timestamp: new Date().toISOString()
     }).then(() => {
-        feedback.style.color = "#22c55e";
-        feedback.innerText = "Mensagem enviada com sucesso! Em breve entraremos em contato.";
-        document.getElementById("contactForm").reset();
-    }).catch((error) => {
-        console.error("Erro ao enviar mensagem:", error);
-        feedback.style.color = "#e50914";
-        feedback.innerText = "Erro ao enviar mensagem. Tente novamente mais tarde.";
+        salaAtual = idSala;
+        carregarComunidadesSalvas();
+        document.querySelectorAll(".chat-tab").forEach(b => b.classList.remove("active"));
+        iniciarEscutaChat();
     });
 }
-
-
 
 // --- PAINEL ADMIN PUXANDO DO FIREBASE ---
 function abrirPainelAdmin() {
