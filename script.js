@@ -78,7 +78,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/2159846745/pt/foto/glastonbury-england-camila-cabello-performs-on-the-other-stage-during-day-four-of-glastonbury.jpg?s=612x612&w=0&k=20&c=I6U1Io-fy0l_NxpL5TA47PFYf5bk_ggC09l5Ru5x1ng=",
         banner: "https://media.gettyimages.com/id/2159836703/pt/foto/glastonbury-england-camila-cabello-performs-on-the-other-stage-during-day-four-of-glastonbury.jpg?s=612x612&w=0&k=20&c=_4Oj66cMwi0ZwZQozs5qzjLh9o-zET8Ajb9uX0KiRsI=",
         descricao: "Apresentação eletrizante no The Other Stage que marcou sua estreia em Worthy Farm com uma estética hyperpop marcante e as faixas do álbum C,XOXO.",
-        videoUrl: "https://drive.google.com/file/d/1ktvi5-Iq2rNPu5oEVXV9I-TluSfJoBhZ/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1YfhpOX01OelQVQwVJHEw1Ys_h0QqCXZ-/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -114,7 +114,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/1401261095/pt/foto/carson-california-singer-camila-cabello-performing-at-the-iheartradio-concert-at-wango-tango.jpg?s=612x612&w=0&k=20&c=0bBQ-fmV1_t-RyM1_uBtrY4M_zYdWZBp51PyaJhIApw=",
         banner: "https://media.gettyimages.com/id/1401260356/pt/foto/carson-california-singer-camila-cabello-performing-at-the-iheartradio-concert-at-wango-tango.jpg?s=612x612&w=0&k=20&c=7ricEAvrhF-SlOJZXjL68L95WFKjBEyLDP2HqUPrK8A=",
         descricao: "Show que destacou um mashup surpreendente de No Doubt com Gasolina, muita coreografia e os hits Bam Bam e psychofreak.",
-        videoUrl: "https://drive.google.com/file/d/1k90V_-YORgQeT5AD9jsk63cTe2cM6qcr/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1cWnIDUNJt7O6V9LXKqUqfCzsHYzMW9Pu/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -174,7 +174,7 @@ const listaDeVideos = [
        capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUW81XbZ89rLiMzMS1-bdEQYljqLsdgzf_pK-5U-EseQ&s=10 ",
        banner: " ",
        descricao: " ",
-       videoUrl: " https://drive.google.com/file/d/1VtakoSmmM8uOhHtHn7b1X3IIMpKvTO3F/view?usp=sharing",
+       videoUrl: "https://drive.google.com/file/d/1VtakoSmmM8uOhHtHn7b1X3IIMpKvTO3F/view?usp=sharing",
        destaque: false,
        isVip: true,
   },
