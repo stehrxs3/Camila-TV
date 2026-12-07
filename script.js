@@ -78,7 +78,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/2159846745/pt/foto/glastonbury-england-camila-cabello-performs-on-the-other-stage-during-day-four-of-glastonbury.jpg?s=612x612&w=0&k=20&c=I6U1Io-fy0l_NxpL5TA47PFYf5bk_ggC09l5Ru5x1ng=",
         banner: "https://media.gettyimages.com/id/2159836703/pt/foto/glastonbury-england-camila-cabello-performs-on-the-other-stage-during-day-four-of-glastonbury.jpg?s=612x612&w=0&k=20&c=_4Oj66cMwi0ZwZQozs5qzjLh9o-zET8Ajb9uX0KiRsI=",
         descricao: "Apresentação eletrizante no The Other Stage que marcou sua estreia em Worthy Farm com uma estética hyperpop marcante e as faixas do álbum C,XOXO.",
-        videoUrl: "https://drive.google.com/file/d/1YfhpOX01OelQVQwVJHEw1Ys_h0QqCXZ-/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1YfhpOX01OelQVQwVJHEw1Ys_h0QqCXZ-/view?usp=drive_link",
         destaque: false,
         isVip: false
     },
