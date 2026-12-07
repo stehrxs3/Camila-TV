@@ -30,6 +30,7 @@
                 <button class="cat-btn" onclick="filtrarCategoria('Entrevistas', this)">Entrevistas</button>
                 <button class="cat-btn" onclick="filtrarCategoria('Vlogs', this)">Extras</button>
                 <button class="cat-btn" onclick="filtrarCategoria('Movie & Series', this)">Movies & Series</button>
+                <button class="cat-btn" onclick="abrirHojeNaHistoria(this)">📅 Flashback CC</button>
                 <button onclick="abrirChatModal()">💬 Abrir Chat</button>
             </nav>
         </div>
@@ -297,6 +298,48 @@
         </div>
     </div>
 
+
+    <!-- SEÇÃO HOJE NA HISTÓRIA -->
+<section id="historiaSection" class="container" style="display: none; padding-top: 110px;">
+    <div class="historia-header">
+        <div class="historia-nav-date">
+            <button onclick="mudarDiaHistoria(-1)" title="Dia anterior"><</button>
+            <h1 id="historiaDataTitulo">07 DE DEZEMBRO</h1>
+            <button onclick="mudarDiaHistoria(1)" title="Próximo dia">></button>
+        </div>
+
+        <div class="historia-controls">
+            <button onclick="irParaHojeHistoria()" class="btn-hoje">HOJE</button>
+            <label class="btn-calendario" title="Escolher data">
+                📅
+                <input type="date" id="historiaDatePicker" onchange="selecionarDataPicker(this.value)">
+            </label>
+        </div>
+    </div>
+
+    <!-- Linha do tempo vertical -->
+    <div class="timeline-wrapper" id="timelineContainer">
+        <!-- Os cards serão gerados via JS -->
+    </div>
+</section>
+
+<!-- MODAL PARA LER ARTIGO COMPLETO E VER FOTO AMPLIADA -->
+<div id="artigoModal" class="modal">
+    <div class="modal-content modal-clean" style="max-width: 720px; max-height: 90vh; overflow-y: auto;">
+        <span class="close-btn" onclick="fecharArtigoModal()">×</span>
+        <img id="artigoModalImg" src="" alt="Foto do dia" style="width: 100%; max-height: 400px; object-fit: cover; display: none;">
+        <div class="modal-info-body">
+            <div class="video-meta-tags">
+                <span id="artigoModalEra" class="badge-category">ERA</span>
+                <span class="meta-divider">•</span>
+                <span id="artigoModalData" class="meta-item">07 de Dezembro de 2018</span>
+            </div>
+            <h2 id="artigoModalTitulo" class="video-info-title">Título do Acontecimento</h2>
+            <div id="artigoModalTexto" class="video-info-desc" style="white-space: pre-line; margin-top: 15px;"></div>
+        </div>
+    </div>
+</div>
+
 <!-- Modal de Assinatura VIP -->
 <div id="vipModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center;">
     <div class="modal-content">
@@ -411,10 +454,59 @@
     </footer>
     
     <div id="adminModal" class="modal">
+        
         <div class="auth-container" style="max-width: 650px;">
             <span class="close-btn" onclick="fecharAdminModal()">&times;</span>
             <h2>Painel do Administrador</h2>
             <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;">Lista completa de usuários e credenciais do sistema:</p>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+<h3>📅 Adicionar Evento — Hoje na História</h3>
+<form id="formHistoriaAdmin" onsubmit="salvarEventoHistoria(event)" style="margin-top: 15px;">
+    <div style="display: flex; gap: 10px;">
+        <div class="input-group" style="flex: 1;">
+            <label>Dia e Mês (Ex: 12-07 para 07/Dez)</label>
+            <input type="text" id="histMesDia" placeholder="MM-DD (ex: 12-07)" required pattern="\d{2}-\d{2}">
+        </div>
+        <div class="input-group" style="flex: 1;">
+            <label>Ano</label>
+            <input type="number" id="histAno" placeholder="Ex: 2018" required>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+        <div class="input-group" style="flex: 1;">
+            <label>Era / Tag</label>
+            <input type="text" id="histEra" placeholder="Ex: CAMILA, ROMANCE, C,XOXO" required>
+        </div>
+        <div class="input-group" style="flex: 1;">
+            <label>Cor da Tag</label>
+            <input type="color" id="histCor" value="#2b39d2" style="height: 42px; padding: 2px;">
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Título (para o artigo)</label>
+        <input type="text" id="histTitulo" placeholder="Ex: Show no iHeartRadio Jingle Ball" required>
+    </div>
+
+    <div class="input-group">
+        <label>Resumo curto (aparece no card da linha do tempo)</label>
+        <input type="text" id="histResumo" placeholder="Resumo rápido do que aconteceu nesse dia..." required>
+    </div>
+
+    <div class="input-group">
+        <label>URL da Foto (opcional — aceita link do Google Drive)</label>
+        <input type="url" id="histFoto" placeholder="https://...">
+    </div>
+
+    <div class="input-group">
+        <label>Artigo Completo (opcional — abre ao clicar em Ler Artigo)</label>
+        <textarea id="histArtigo" rows="4" placeholder="Escreva a matéria completa, curiosidades extras, setlist..." style="width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;"></textarea>
+    </div>
+
+    <button type="submit" class="btn-submit">Salvar no Hoje na História</button>
+</form>
             
             <div style="max-height: 350px; overflow-y: auto;">
                 <table style="width: 100%; border-collapse: collapse; text-align: left; color: #fff; font-size: 0.9rem;">
