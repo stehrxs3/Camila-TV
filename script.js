@@ -210,7 +210,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoXP-SWd5YneNoP3PyC_3oxLnoTDmNobRg93JcnUyxZA&s=10",
         banner: "https://i.dailymail.co.uk/i/newpix/2018/06/24/23/4D97737200000578-5880531-In_the_moment_Camila_commanded_attention_as_she_interacted_with_-a-40_1529878946662.jpg",
         descricao: "Show eletrizante da passagem pela Europa que incendiou Newport com os sucessos do álbum Camila e covers inesquecíveis.",
-        videoUrl: "https://drive.google.com/file/d/1TYQL_bFKxtpRDam_SwDMIpYU0CR8bnFv/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1-WkXRC4LJ-bo4qW8FgvbonDApmDIDNhf/view?usp=sharing",
         destaque: false,
         isVip: false
     },
