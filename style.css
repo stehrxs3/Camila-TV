@@ -218,246 +218,330 @@ body {
 
 
 /* === HOJE NA HISTÓRIA (TIMELINE) === */
-/* === FLASHBACK CC — GRID EDITORIAL EXCLUSIVO CAMILA TV+ === */
-.historia-header {
+/* === BLOG + LINHA DO TEMPO HÍBRIDO (FLASHBACK CC) === */
+.hybrid-blog-layout {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Cabeçalho do dia */
+.hybrid-day-header {
+    background: #0b1329;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 5px solid #2b39d2;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+}
+
+.hybrid-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.hybrid-day-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.hybrid-day-nav h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.hybrid-day-nav h1 span {
+    color: #facc15;
+}
+
+.hybrid-day-nav button {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #cbd5e1;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.hybrid-day-nav button:hover {
+    background: #2b39d2;
+    color: #ffffff;
+}
+
+/* Trilho vertical da Linha do Tempo à esquerda dos posts */
+.hybrid-timeline {
+    position: relative;
+    padding-left: 88px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 45px;
-    padding: 28px 20px;
-    background: radial-gradient(circle at top, rgba(43, 57, 210, 0.22), rgba(11, 19, 41, 0.4) 70%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 24px;
+    gap: 32px;
 }
 
-.historia-nav-date {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
+.hybrid-timeline::before {
+    content: "";
+    position: absolute;
+    left: 36px;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    background: linear-gradient(to bottom, #facc15, #2b39d2, #38bdf8);
+    border-radius: 3px;
 }
 
-.historia-nav-date h1 {
-    font-size: 2.3rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    text-transform: uppercase;
-    background: linear-gradient(90deg, #ffffff, #93c5fd);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.hybrid-entry {
+    position: relative;
 }
 
-.historia-nav-date h1 span {
-    background: linear-gradient(135deg, #38bdf8, #2b39d2);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.historia-nav-date button {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #fff;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    font-size: 1.1rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.historia-nav-date button:hover {
-    background: #2b39d2;
-    border-color: #38bdf8;
-    transform: scale(1.08);
-}
-
-/* Barra de controles em pílula igual ao menu do topo */
-.historia-controls {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 30px;
-    padding: 4px 8px;
-    gap: 6px;
-    backdrop-filter: blur(10px);
-}
-
-.btn-hoje {
-    background: #2b39d2;
-    border: none;
+/* Selo do Ano preso na linha do tempo à esquerda */
+.hybrid-year-node {
+    position: absolute;
+    left: -88px;
+    top: 18px;
+    width: 72px;
+    text-align: center;
+    background: #030712;
+    border: 2px solid #2b39d2;
     color: #ffffff;
-    padding: 6px 18px;
-    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 5px 0;
+    border-radius: 8px;
+    z-index: 2;
+    box-shadow: 0 0 14px rgba(43, 57, 210, 0.45);
+}
+
+/* Conector horizontal ligando o ano ao card do post */
+.hybrid-year-node::after {
+    content: "";
+    position: absolute;
+    right: -18px;
+    top: 50%;
+    width: 16px;
+    height: 2px;
+    background: rgba(56, 189, 248, 0.5);
+}
+
+/* Card de Post estilo Fã-Blog */
+.hybrid-post-card {
+    background: #0b1329;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 24px 26px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s;
+}
+
+.hybrid-post-card:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+}
+
+.hybrid-post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.hybrid-post-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.55rem;
     font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 16px;
+}
+
+.retro-photo-frame {
+    background: #030712;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.retro-photo-frame img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+
+.retro-photo-caption {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.retro-post-body {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: #e2e8f0;
+}
+
+.retro-post-full {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    white-space: pre-line;
+}
+
+.retro-post-full.aberto {
+    display: block;
+}
+
+.retro-post-footer {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.retro-era-pill {
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.retro-read-more {
+    background: #2b39d2;
+    color: #ffffff;
+    border: none;
+    padding: 7px 15px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
     cursor: pointer;
     transition: background 0.2s;
 }
 
-.btn-hoje:hover {
+.retro-read-more:hover {
     background: #1e289f;
 }
 
-.historia-select,
-.btn-calendario {
-    background: transparent;
-    border: none;
-    color: #e2e8f0;
-    padding: 6px 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    outline: none;
-    position: relative;
-    display: inline-flex;
-    align-items: center;
+/* Sidebar */
+.hybrid-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.historia-select option {
+.sidebar-box {
     background: #0b1329;
-    color: #ffffff;
-}
-
-.btn-calendario input[type="date"] {
-    position: absolute;
-    opacity: 0;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
-}
-
-/* Grid de Cards (substitui a linha vertical central) */
-.timeline-wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 24px;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 10px 0;
-}
-
-.timeline-wrapper::before {
-    display: none;
-}
-
-.timeline-item {
-    position: relative;
-    width: 100%;
-    left: 0 !important;
-    padding: 0;
-    display: flex;
-}
-
-/* Ano estilizado dentro do topo do card */
-.timeline-year {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    background: rgba(3, 7, 18, 0.82);
-    backdrop-filter: blur(8px);
-    border: 1.5px solid #2b39d2;
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.95rem;
-    padding: 5px 14px;
-    border-radius: 20px;
-    z-index: 3;
-    letter-spacing: 0.5px;
-}
-
-.timeline-card {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(160deg, #0b1329 0%, #060b19 100%);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.timeline-card:hover {
-    transform: translateY(-6px);
-    border-color: #2b39d2;
-    box-shadow: 0 20px 40px rgba(43, 57, 210, 0.25);
+.sidebar-box-title {
+    background: linear-gradient(90deg, #2b39d2, #1e289f);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 10px 14px;
 }
 
-.timeline-card-img {
-    width: 100%;
-    height: 215px;
-    object-fit: cover;
-    display: block;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+.sidebar-box-body {
+    padding: 14px;
 }
 
-.timeline-card-body {
-    padding: 20px 22px 22px 22px;
+.retro-select {
+    background: #030712;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    padding: 7px 8px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    outline: none;
+}
+
+.retro-index-list {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    flex: 1;
-    /* Espaço no topo quando o card não tem foto para não colidir com a pílula do ano */
-    padding-top: 56px;
+    gap: 8px;
 }
 
-/* Se o card tiver imagem, o padding-top volta ao normal */
-.timeline-card-img + .timeline-card-body {
-    padding-top: 18px;
+.retro-index-list li {
+    font-size: 0.83rem;
+    color: #cbd5e1;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
 }
 
-.timeline-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
+.retro-index-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
-.timeline-date-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #94a3b8;
-    letter-spacing: 0.6px;
+.retro-index-list a {
+    color: #93c5fd;
+    text-decoration: none;
 }
 
-.timeline-era-badge {
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 20px;
-    text-transform: uppercase;
-    color: #fff;
-    letter-spacing: 0.5px;
+.retro-index-list a:hover {
+    text-decoration: underline;
 }
 
-.timeline-text {
-    color: #e2e8f0;
-    font-size: 0.96rem;
-    line-height: 1.6;
-    margin-bottom: 18px;
-    flex: 1;
-}
+@media screen and (max-width: 860px) {
+    .hybrid-blog-layout {
+        grid-template-columns: 1fr;
+    }
 
-.btn-ler-artigo {
-    align-self: flex-start;
-    background: #2b39d2;
-    border: none;
-    color: #ffffff;
-    padding: 9px 18px;
-    border-radius: 20px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-}
+    .hybrid-timeline {
+        padding-left: 0;
+    }
 
-.btn-ler-artigo:hover {
-    background: #1e289f;
-    transform: scale(1.03);
-}
+    .hybrid-timeline::before,
+    .hybrid-year-node::after {
+        display: none;
+    }
 
+    .hybrid-year-node {
+        position: static;
+        display: inline-block;
+        margin-bottom: 10px;
+        width: auto;
+        padding: 4px 14px;
+    }
+
+    .hybrid-day-nav h1 {
+        font-size: 1.35rem;
+    }
+}
 @media screen and (max-width: 768px) {
     .historia-nav-date h1 {
         font-size: 1.45rem;
