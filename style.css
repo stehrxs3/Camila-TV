@@ -515,6 +515,86 @@ body {
 .retro-index-list a:hover {
     text-decoration: underline;
 }
+/* === MINI-CALENDÁRIO CLÁSSICO NA SIDEBAR === */
+.mini-cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.mini-cal-header span {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #38bdf8;
+    letter-spacing: 0.8px;
+}
+
+.mini-cal-header button {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.mini-cal-header button:hover {
+    background: #2b39d2;
+}
+
+.mini-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.mini-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.mini-cal-day {
+    aspect-ratio: 1 / 1;
+    background: #030712;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+
+.mini-cal-day:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.mini-cal-day.ativo {
+    background: #2b39d2;
+    border-color: #38bdf8;
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 0 10px rgba(43, 57, 210, 0.6);
+}
+
+.mini-cal-empty {
+    aspect-ratio: 1 / 1;
+}
 
 @media screen and (max-width: 860px) {
     .hybrid-blog-layout {
