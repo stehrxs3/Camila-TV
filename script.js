@@ -2347,4 +2347,9 @@ window.abrirArtigoPorIndice = abrirArtigoPorIndice;
 window.abrirArtigoModal = abrirArtigoModal;
 window.fecharArtigoModal = fecharArtigoModal;
 window.salvarEventoHistoria = salvarEventoHistoria;
+document.addEventListener("DOMContentLoaded", () => {
+    const hist = document.getElementById("historiaSection");
+    if (hist) hist.style.display = "none";
 
+    sincronizarSelectsHistoria();
+});
