@@ -319,15 +319,31 @@
         </div>
 
         <!-- BARRA LATERAL (DIREITA): WIDGETS CLÁSSICOS DE FÃ-BLOG -->
-    <aside class="hybrid-sidebar">
+   <section id="historiaSection" class="container" style="display: none; padding-top: 105px;">
+    <div class="hybrid-blog-layout">
+        
+        <!-- SIDEBAR ESQUERDA: NAVEGADOR DE DATAS -->
+        <aside class="hybrid-sidebar">
             <div class="sidebar-box">
                 <div class="sidebar-box-title">📅 Navegar pelo Calendário</div>
                 <div class="sidebar-box-body">
-                    <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 10px;">
-                        Selecione qualquer dia do ano para explorar a linha do tempo:
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px;">
+                        Escolha qualquer dia do ano:
                     </p>
                     <div style="display: flex; gap: 6px; margin-bottom: 10px;">
-                        <select id="selectDiaHistoria" onchange="selecionarDiaMesSelect()" class="retro-select" style="width: 70px;"></select>
+                        <select id="selectDiaHistoria" onchange="selecionarDiaMesSelect()" class="retro-select" style="width: 68px;">
+                            <option value="01">01</option><option value="02">02</option><option value="03">03</option>
+                            <option value="04">04</option><option value="05">05</option><option value="06">06</option>
+                            <option value="07">07</option><option value="08">08</option><option value="09">09</option>
+                            <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                            <option value="13">13</option><option value="14">14</option><option value="15">15</option>
+                            <option value="16">16</option><option value="17">17</option><option value="18">18</option>
+                            <option value="19">19</option><option value="20">20</option><option value="21">21</option>
+                            <option value="22">22</option><option value="23">23</option><option value="24">24</option>
+                            <option value="25">25</option><option value="26">26</option><option value="27">27</option>
+                            <option value="28">28</option><option value="29">29</option><option value="30">30</option>
+                            <option value="31">31</option>
+                        </select>
                         <select id="selectMesHistoria" onchange="selecionarDiaMesSelect()" class="retro-select" style="flex: 1;">
                             <option value="01">Janeiro</option>
                             <option value="02">Fevereiro</option>
@@ -343,27 +359,45 @@
                             <option value="12">Dezembro</option>
                         </select>
                     </div>
-                    <button onclick="irParaHojeHistoria()" class="btn-submit" style="padding: 8px; font-size: 0.82rem; margin-top: 0;">
+                    <button onclick="irParaHojeHistoria()" class="btn-submit" style="padding: 8px; font-size: 0.8rem; margin-top: 0;">
                         Ir para Hoje
                     </button>
                 </div>
             </div>
 
             <div class="sidebar-box">
-                <div class="sidebar-box-title">📌 Nesta Data (Anos)</div>
+                <div class="sidebar-box-title">✨ Sobre o Flashback CC</div>
                 <div class="sidebar-box-body">
-                    <ul id="sidebarResumoDia" class="retro-index-list">
-                        <li>Carregando...</li>
-                    </ul>
+                    <p style="font-size: 0.81rem; color: #cbd5e1; line-height: 1.55;">
+                        Arquivo cronológico do <strong>Camila TV+</strong> com fotos raras, curiosidades e matérias completas de cada dia do ano.
+                    </p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- COLUNA CENTRAL (FOCO PRINCIPAL): DATA + MATÉRIAS EM LINHA DO TEMPO -->
+        <div class="hybrid-main">
+            <div class="hybrid-day-header">
+                <span class="hybrid-kicker">NESTA DATA • ARQUIVO CRONOLÓGICO</span>
+                <div class="hybrid-day-nav">
+                    <button onclick="mudarDiaHistoria(-1)" title="Dia anterior">« Anterior</button>
+                    <h1 id="historiaDataTitulo">08 DE DEZEMBRO</h1>
+                    <button onclick="mudarDiaHistoria(1)" title="Próximo dia">Próximo »</button>
                 </div>
             </div>
 
+            <!-- Feed principal centralizado com as matérias do dia -->
+            <div id="timelineContainer" class="hybrid-timeline"></div>
+        </div>
+
+        <!-- SIDEBAR DIREITA: ÍNDICE RÁPIDO DOS ANOS DO DIA -->
+        <aside class="hybrid-sidebar">
             <div class="sidebar-box">
-                <div class="sidebar-box-title">✨ Sobre o Flashback CC</div>
+                <div class="sidebar-box-title">📌 Nesta Data (Anos)</div>
                 <div class="sidebar-box-body">
-                    <p style="font-size: 0.83rem; color: #cbd5e1; line-height: 1.55;">
-                        Nossa linha do tempo editorial com fotos raras, curiosidades e artigos completos de cada marco da carreira da Camila.
-                    </p>
+                    <ul id="sidebarResumoDia" class="retro-index-list">
+                        <li style="color: #64748b;">Selecione uma data...</li>
+                    </ul>
                 </div>
             </div>
         </aside>
