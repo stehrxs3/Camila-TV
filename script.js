@@ -2274,11 +2274,76 @@ window.enviarMensagemContato = enviarMensagemContato;
 window.cancelarAssinaturaVIP = cancelarAssinaturaVIP;
 
 window.abrirHojeNaHistoria = abrirHojeNaHistoria;
-window.mudarDiaHistoria = mudarDiaHistoria;
 window.irParaHojeHistoria = irParaHojeHistoria;
 window.selecionarDataPicker = selecionarDataPicker;
 window.abrirArtigoModal = abrirArtigoModal;
 window.fecharArtigoModal = fecharArtigoModal;
 window.salvarEventoHistoria = salvarEventoHistoria;
+
+// =========================================================
+// GARANTIA DE FUNCIONAMENTO DOS BOTÕES (FLASHBACK CC & GERAL)
+// =========================================================
+
+window.mudarDiaHistoria = function(delta) {
+    if (typeof dataHistoriaAtual === "undefined") {
+        window.dataHistoriaAtual = new Date();
+    }
+    dataHistoriaAtual.setDate(dataHistoriaAtual.getDate() + delta);
+    if (typeof carregarEventosDoDia === "function") {
+        carregarEventosDoDia();
+    }
+};
+
+window.voltarHojeHistoria = function() {
+    window.dataHistoriaAtual = new Date();
+    if (typeof carregarEventosDoDia === "function") {
+        carregarEventosDoDia();
+    }
+};
+
+window.selecionarDiaMesSelect = function() {
+    const selMes = document.getElementById("selectMesHistoria");
+    const selDia = document.getElementById("selectDiaHistoria");
+    if (!selMes || !selDia) return;
+
+    const mes = parseInt(selMes.value, 10) - 1;
+    const dia = parseInt(selDia.value, 10) || 1;
+    window.dataHistoriaAtual = new Date(2024, mes, dia);
+
+    if (typeof carregarEventosDoDia === "function") {
+        carregarEventosDoDia();
+    }
+};
+
+window.sincronizarSelectsHistoria = function() {
+    if (typeof dataHistoriaAtual === "undefined") {
+        window.dataHistoriaAtual = new Date();
+    }
+    const mes = String(dataHistoriaAtual.getMonth() + 1).padStart(2, "0");
+    const dia = String(dataHistoriaAtual.getDate()).padStart(2, "0");
+    
+    const selMes = document.getElementById("selectMesHistoria");
+    const selDia = document.getElementById("selectDiaHistoria");
+    
+    if (selDia && selDia.options.length === 0) {
+        for (let i = 1; i <= 31; i++) {
+            const val = String(i).padStart(2, "0");
+            const opt = document.createElement("option");
+            opt.value = val;
+            opt.textContent = val;
+            selDia.appendChild(opt);
+        }
+    }
+    if (selMes) selMes.value = mes;
+    if (selDia) selDia.value = dia;
+};
+
+// Executa ao carregar a página para destravar os selects imediatamente
+document.addEventListener("DOMContentLoaded", () => {
+    window.sincronizarSelectsHistoria();
+    if (typeof carregarEventosDoDia === "function") {
+        carregarEventosDoDia();
+    }
+});
 
 
