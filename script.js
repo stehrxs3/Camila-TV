@@ -1986,6 +1986,9 @@ function salvarEventoHistoria(event) {
 
 
 // --- LÓGICA DE COMUNIDADES E RESTRIÇÃO VIP POR SALA ---
+let salaAtual = "global";
+let chatListenerAtual = null;
+
 function abrirChatModal() {
     const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
     if (!usuarioLogado) {
@@ -2044,6 +2047,86 @@ function mudarSalaChat(sala, btn) {
     iniciarEscutaChat();
 }
 
+function iniciarEscutaChat() {
+    const chatBox = document.getElementById("chatMessages");
+    if (!chatBox) return;
+
+    if (chatListenerAtual) {
+        db.ref(`chats/${chatListenerAtual}`).off();
+    }
+
+    chatListenerAtual = salaAtual;
+    chatBox.innerHTML = "<p style='color: #64748b; text-align: center; font-size: 0.9rem;'>Carregando mensagens...</p>";
+
+    db.ref(`chats/${salaAtual}`).limitToLast(50).on('value', (snapshot) => {
+        chatBox.innerHTML = "";
+        const mensagensObj = snapshot.val();
+
+        if (!mensagensObj) {
+            chatBox.innerHTML = `<p style='color: #64748b; text-align: center; font-size: 0.9rem; margin-top: 20px;'>Ainda não há mensagens na sala #${salaAtual}. Seja o primeiro a falar!</p>`;
+            return;
+        }
+
+        Object.values(mensagensObj).forEach(msg => {
+            const msgElement = document.createElement("div");
+            msgElement.style.cssText = "margin-bottom: 12px; display: flex; gap: 10px; align-items: flex-start;";
+            
+            const badgeVip = msg.plano === "VIP" 
+                ? `<span style="background: #facc15; color: #000; font-size: 0.65rem; font-weight: bold; padding: 1px 6px; border-radius: 4px;">VIP 👑</span>` 
+                : `<span style="background: rgba(255,255,255,0.1); color: #94a3b8; font-size: 0.65rem; padding: 1px 6px; border-radius: 4px;">FREE</span>`;
+
+            msgElement.innerHTML = `
+                <img src="${msg.avatar || 'https://i.pinimg.com/1200x/7d/ef/02/7def02d4b167cc8d963c023b4174b360.jpg'}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #2b39d2;">
+                <div style="flex: 1;">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                        <strong style="color: #38bdf8; font-size: 0.9rem;">${msg.nickname}</strong>
+                        ${badgeVip}
+                    </div>
+                    <span style="color: #cbd5e1; font-size: 0.9rem; word-break: break-word;">${msg.texto}</span>
+                </div>
+            `;
+            chatBox.appendChild(msgElement);
+        });
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, (error) => {
+        console.error("Erro no chat:", error);
+        chatBox.innerHTML = `<p style='color: #e50914; text-align: center; font-size: 0.9rem;'>Erro ao carregar mensagens (${error.code}).</p>`;
+    });
+}
+
+function enviarMensagemChat(event) {
+    event.preventDefault();
+
+    const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+    if (!usuarioLogado) {
+        alert("Você precisa fazer login para participar do chat!");
+        abrirAuthModal();
+        return;
+    }
+
+    if (salaAtual !== "global" && (!usuarioLogado.plano || usuarioLogado.plano !== "VIP")) {
+        abrirVipModal();
+        return;
+    }
+
+    const input = document.getElementById("chatInput");
+    const texto = input.value.trim();
+    if (!texto) return;
+
+    db.ref(`chats/${salaAtual}`).push({
+        nickname: usuarioLogado.nickname,
+        avatar: usuarioLogado.avatar,
+        plano: usuarioLogado.plano || "FREE",
+        texto: texto,
+        timestamp: new Date().toISOString()
+    }).catch((err) => {
+        alert("Erro ao enviar mensagem: " + err.message);
+    });
+
+    input.value = "";
+}
+
 function pedirCriacaoComunidade() {
     const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
 
@@ -2072,7 +2155,6 @@ function pedirCriacaoComunidade() {
         iniciarEscutaChat();
     });
 }
-
 // --- PAINEL ADMIN PUXANDO DO FIREBASE ---
 function abrirPainelAdmin() {
     const senhaAdmin = prompt("Digite a senha de Administrador:");
