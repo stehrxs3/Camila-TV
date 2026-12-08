@@ -220,14 +220,13 @@ body {
 /* === HOJE NA HISTÓRIA (TIMELINE) === */
 /* === BLOG + LINHA DO TEMPO HÍBRIDO (FLASHBACK CC) === */
 .hybrid-blog-layout {
-    max-width: 1140px;
+    max-width: 1320px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 290px;
-    gap: 30px;
+    grid-template-columns: 260px 1fr 250px;
+    gap: 26px;
     align-items: start;
 }
-
 /* Cabeçalho do dia */
 .hybrid-day-header {
     background: #0b1329;
