@@ -1866,64 +1866,95 @@ function selecionarDataPicker(valor) {
 }
 
 function carregarEventosDoDia() {
+    sincronizarSelectsHistoria();
+
     const dia = String(dataHistoriaAtual.getDate()).padStart(2, "0");
     const mesIndex = dataHistoriaAtual.getMonth();
     const mesNum = String(mesIndex + 1).padStart(2, "0");
-    const chaveData = `${mesNum}-${dia}`; // Ex: "12-07"
+    const chaveData = `${mesNum}-${dia}`;
 
-    // Atualiza título no topo (Ex: 07 DE DEZEMBRO)
     document.getElementById("historiaDataTitulo").innerHTML = `<span>${dia}</span> DE ${mesesPt[mesIndex]}`;
 
     const container = document.getElementById("timelineContainer");
-    container.innerHTML = "<p style='text-align:center; color:#94a3b8;'>Carregando acontecimentos...</p>";
+    const sidebarLista = document.getElementById("sidebarResumoDia");
+    container.innerHTML = "<p style='text-align:center; color:#94a3b8;'>Carregando linha do tempo...</p>";
+    if (sidebarLista) sidebarLista.innerHTML = "<li>Carregando...</li>";
 
     db.ref(`hoje_na_historia/${chaveData}`).once("value", (snapshot) => {
         container.innerHTML = "";
+        if (sidebarLista) sidebarLista.innerHTML = "";
         const dados = snapshot.val();
 
         if (!dados) {
             container.innerHTML = `
-                <div style="text-align:center; padding: 40px 20px; background: rgba(255,255,255,0.03); border-radius: 12px;">
-                    <p style="color:#94a3b8; font-size:1rem;">Nenhuma curiosidade registrada para <strong>${dia} de ${mesesPt[mesIndex]}</strong> ainda.</p>
+                <div class="hybrid-post-card" style="text-align:center;">
+                    <p style="color:#94a3b8;">Nenhum registro arquivado para <strong>${dia} de ${mesesPt[mesIndex]}</strong> ainda.</p>
                 </div>`;
+            if (sidebarLista) sidebarLista.innerHTML = "<li style='color:#64748b;'>Nenhum registro nesta data.</li>";
             return;
         }
 
-        // Ordena por ano crescente
-        const eventos = Object.values(dados).sort((a, b) => Number(a.ano) - Number(b.ano));
+        const eventos = Object.entries(dados)
+            .map(([key, val]) => ({ key, ...val }))
+            .sort((a, b) => Number(a.ano) - Number(b.ano));
 
-        eventos.forEach((ev, index) => {
-            const lado = index % 2 === 0 ? "left" : "right";
+        eventos.forEach((ev) => {
             const fotoFinal = ev.fotoUrl ? converterImagemDrive(ev.fotoUrl) : "";
             const corTag = ev.cor || "#2b39d2";
+            const temArtigoExtra = ev.artigo && ev.artigo.trim() !== "" && ev.artigo.trim() !== ev.resumo.trim();
 
-            const item = document.createElement("div");
-            item.className = `timeline-item ${lado}`;
+            if (sidebarLista) {
+                sidebarLista.innerHTML += `
+                    <li>
+                        <strong style="color:#facc15;">[${ev.ano}]</strong> 
+                        <a href="#post-${ev.key}">${ev.titulo || ev.resumo}</a>
+                    </li>`;
+            }
 
-            const imgHtml = fotoFinal 
-                ? `<img src="${fotoFinal}" alt="${ev.titulo}" class="timeline-card-img">` 
+            const entry = document.createElement("div");
+            entry.className = "hybrid-entry";
+            entry.id = `post-${ev.key}`;
+
+            const imgHtml = fotoFinal
+                ? `<div class="retro-photo-frame">
+                       <img src="${fotoFinal}" alt="${ev.titulo || 'Foto do dia'}">
+                       <div class="retro-photo-caption">Arquivo Camila TV+ • ${dia} de ${mesesPt[mesIndex].toLowerCase()} de ${ev.ano}</div>
+                   </div>`
                 : "";
 
-            const btnArtigoHtml = (ev.artigo || fotoFinal)
-                ? `<button class="btn-ler-artigo" onclick='abrirArtigoModal(${JSON.stringify(ev).replace(/'/g, "'")}, "${dia} de ${mesesPt[mesIndex]}")'>📖 Ler artigo / Ver foto</button>`
+            const artigoCompletoHtml = temArtigoExtra
+                ? `<div id="full-${ev.key}" class="retro-post-full">${ev.artigo}</div>`
                 : "";
 
-            item.innerHTML = `
-                <div class="timeline-year" style="border-color: ${corTag};">${ev.ano}</div>
-                <div class="timeline-card">
-                    ${imgHtml}
-                    <div class="timeline-card-body">
-                        <div class="timeline-card-top">
-                            <span class="timeline-date-label">${dia} DE ${mesesAbrev[mesIndex]}</span>
-                            <span class="timeline-era-badge" style="background: ${corTag};">${ev.era || "HISTÓRIA"}</span>
-                        </div>
-                        <p class="timeline-text">${ev.resumo}</p>
-                        ${btnArtigoHtml}
+            const btnLeiaMais = temArtigoExtra
+                ? `<button class="retro-read-more" onclick="alternarLeituraPost('${ev.key}', this)">Leia mais »</button>`
+                : "";
+
+            entry.innerHTML = `
+                <div class="hybrid-year-node" style="border-color: ${corTag};">${ev.ano}</div>
+                <article class="hybrid-post-card">
+                    <div class="hybrid-post-meta">
+                        <span>📅 ${dia} de ${mesesPt[mesIndex].toLowerCase()} de <strong style="color:#fff;">${ev.ano}</strong></span>
+                        <span>Era: <strong style="color:#38bdf8;">${ev.era || "HISTÓRIA"}</strong></span>
                     </div>
-                </div>
+
+                    <h2 class="hybrid-post-title">${ev.titulo || ev.resumo}</h2>
+
+                    ${imgHtml}
+
+                    <div class="retro-post-body">
+                        <p>${ev.resumo}</p>
+                        ${artigoCompletoHtml}
+                    </div>
+
+                    <div class="retro-post-footer">
+                        <div>Marcadores: <span class="retro-era-pill" style="background: ${corTag};">${ev.era || "HISTÓRIA"}</span></div>
+                        ${btnLeiaMais}
+                    </div>
+                </article>
             `;
 
-            container.appendChild(item);
+            container.appendChild(entry);
         });
     });
 }
