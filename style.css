@@ -218,246 +218,293 @@ body {
 
 
 /* === HOJE NA HISTÓRIA (TIMELINE) === */
-/* === FLASHBACK CC — GRID EDITORIAL EXCLUSIVO CAMILA TV+ === */
-.historia-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 45px;
-    padding: 28px 20px;
-    background: radial-gradient(circle at top, rgba(43, 57, 210, 0.22), rgba(11, 19, 41, 0.4) 70%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 24px;
+/* =========================================================
+   FLASHBACK CC (LAYOUT IMAGEM 1 + TIMELINE IMAGEM 2)
+   ========================================================= */
+.historia-section {
+    padding: 105px 6% 70px;
+    min-height: 88vh;
+    background-color: #07090f;
 }
 
-.historia-nav-date {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
+.flashback-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 28px;
+    max-width: 1280px;
+    margin: 0 auto;
+    align-items: start;
 }
 
-.historia-nav-date h1 {
-    font-size: 2.3rem;
+/* Banner Superior de Data (Estilo Imagem 1) */
+.flashback-date-banner {
+    background: linear-gradient(135deg, #0d1322 0%, #090d16 100%);
+    border: 1px solid rgba(59, 130, 246, 0.22);
+    border-left: 4px solid #2563eb;
+    border-radius: 14px;
+    padding: 22px 28px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.flashback-kicker {
+    display: block;
+    font-size: 0.72rem;
     font-weight: 800;
-    letter-spacing: -0.5px;
+    letter-spacing: 1.4px;
+    color: #38bdf8;
     text-transform: uppercase;
-    background: linear-gradient(90deg, #ffffff, #93c5fd);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    margin-bottom: 14px;
 }
 
-.historia-nav-date h1 span {
-    background: linear-gradient(135deg, #38bdf8, #2b39d2);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.historia-nav-date button {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #fff;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    font-size: 1.1rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.historia-nav-date button:hover {
-    background: #2b39d2;
-    border-color: #38bdf8;
-    transform: scale(1.08);
-}
-
-/* Barra de controles em pílula igual ao menu do topo */
-.historia-controls {
-    display: inline-flex;
+.flashback-date-controls {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 30px;
-    padding: 4px 8px;
-    gap: 6px;
-    backdrop-filter: blur(10px);
+    gap: 15px;
 }
 
-.btn-hoje {
-    background: #2b39d2;
-    border: none;
+.flashback-date-controls h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 1px;
     color: #ffffff;
-    padding: 6px 18px;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 0.8rem;
-    cursor: pointer;
-    transition: background 0.2s;
+    text-transform: uppercase;
+    text-align: center;
 }
 
-.btn-hoje:hover {
-    background: #1e289f;
-}
-
-.historia-select,
-.btn-calendario {
-    background: transparent;
-    border: none;
+.btn-nav-banner {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #e2e8f0;
-    padding: 6px 12px;
-    font-size: 0.85rem;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
-    outline: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-nav-banner:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+}
+
+/* Feed Linha do Tempo Vertical (Pegada Imagem 2) */
+.flashback-timeline-feed {
     position: relative;
-    display: inline-flex;
-    align-items: center;
-}
-
-.historia-select option {
-    background: #0b1329;
-    color: #ffffff;
-}
-
-.btn-calendario input[type="date"] {
-    position: absolute;
-    opacity: 0;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
-}
-
-/* Grid de Cards (substitui a linha vertical central) */
-.timeline-wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 24px;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 10px 0;
-}
-
-.timeline-wrapper::before {
-    display: none;
-}
-
-.timeline-item {
-    position: relative;
-    width: 100%;
-    left: 0 !important;
-    padding: 0;
-    display: flex;
-}
-
-/* Ano estilizado dentro do topo do card */
-.timeline-year {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    background: rgba(3, 7, 18, 0.82);
-    backdrop-filter: blur(8px);
-    border: 1.5px solid #2b39d2;
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.95rem;
-    padding: 5px 14px;
-    border-radius: 20px;
-    z-index: 3;
-    letter-spacing: 0.5px;
-}
-
-.timeline-card {
-    width: 100%;
+    padding-left: 26px;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(160deg, #0b1329 0%, #060b19 100%);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    gap: 20px;
 }
 
-.timeline-card:hover {
-    transform: translateY(-6px);
-    border-color: #2b39d2;
-    box-shadow: 0 20px 40px rgba(43, 57, 210, 0.25);
+.flashback-timeline-feed::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: linear-gradient(to bottom, #2563eb, rgba(168, 85, 247, 0.35), transparent);
 }
 
-.timeline-card-img {
-    width: 100%;
-    height: 215px;
-    object-fit: cover;
-    display: block;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+.timeline-card-item {
+    position: relative;
+    background: #0c101b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 20px 22px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.timeline-card-body {
-    padding: 20px 22px 22px 22px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    /* Espaço no topo quando o card não tem foto para não colidir com a pílula do ano */
-    padding-top: 56px;
+.timeline-card-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(59, 130, 246, 0.45);
 }
 
-/* Se o card tiver imagem, o padding-top volta ao normal */
-.timeline-card-img + .timeline-card-body {
-    padding-top: 18px;
+/* Bolinha conectora na linha vertical */
+.timeline-card-item::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 24px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #2563eb;
+    border: 2px solid #07090f;
+    box-shadow: 0 0 10px #2563eb;
 }
 
 .timeline-card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
-.timeline-date-label {
+/* Pílula do Ano com borda neon roxa/azul (Estilo Imagem 2) */
+.pill-ano-neon {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #ffffff;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1.5px solid #a855f7;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
+}
+
+.pill-categoria-tag {
+    background: #c026d3;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+}
+
+.timeline-date-sub {
+    display: block;
     font-size: 0.78rem;
     font-weight: 700;
     color: #94a3b8;
-    letter-spacing: 0.6px;
-}
-
-.timeline-era-badge {
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 20px;
     text-transform: uppercase;
-    color: #fff;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
 }
 
-.timeline-text {
-    color: #e2e8f0;
-    font-size: 0.96rem;
+.timeline-card-item h3 {
+    font-size: 1.12rem;
+    color: #f8fafc;
+    margin-bottom: 8px;
+}
+
+.timeline-card-item p {
+    font-size: 0.94rem;
     line-height: 1.6;
-    margin-bottom: 18px;
-    flex: 1;
+    color: #cbd5e1;
 }
 
-.btn-ler-artigo {
-    align-self: flex-start;
-    background: #2b39d2;
-    border: none;
+.btn-ler-mais-fb {
+    margin-top: 14px;
+    background: rgba(37, 99, 235, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    color: #60a5fa;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-ler-mais-fb:hover {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* Widgets Laterais (Idênticos à Imagem 1) */
+.flashback-sidebar-widgets {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fb-widget-card {
+    background: #0c101b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.fb-widget-header {
+    background: linear-gradient(90deg, #1d4ed8, #2563eb);
     color: #ffffff;
-    padding: 9px 18px;
-    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+}
+
+.fb-widget-body {
+    padding: 16px;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.fb-select-row {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.fb-select-row select {
+    background: #07090f;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.btn-fb-hoje {
+    width: 100%;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-fb-hoje:hover {
+    background: #1d4ed8;
+}
+
+.anos-pills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ano-chip {
+    background: rgba(37, 99, 235, 0.18);
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    color: #60a5fa;
+    padding: 4px 12px;
+    border-radius: 14px;
     font-size: 0.82rem;
     font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
 }
 
-.btn-ler-artigo:hover {
-    background: #1e289f;
-    transform: scale(1.03);
-}
+/* Responsivo Flashback CC */
+@media screen and (max-width: 960px) {
+    .flashback-grid-layout {
+        grid-template-columns: 1fr;
+    }
 
+    .flashback-date-controls h2 {
+        font-size: 1.4rem;
+    }
+}
 @media screen and (max-width: 768px) {
     .historia-nav-date h1 {
         font-size: 1.45rem;
