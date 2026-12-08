@@ -218,77 +218,106 @@ body {
 
 
 /* === HOJE NA HISTÓRIA (TIMELINE) === */
+/* === FLASHBACK CC — GRID EDITORIAL EXCLUSIVO CAMILA TV+ === */
 .historia-header {
-    text-align: center;
-    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 45px;
+    padding: 28px 20px;
+    background: radial-gradient(circle at top, rgba(43, 57, 210, 0.22), rgba(11, 19, 41, 0.4) 70%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
 }
 
 .historia-nav-date {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
-    margin-bottom: 18px;
+    gap: 22px;
 }
 
 .historia-nav-date h1 {
-    font-size: 2.2rem;
+    font-size: 2.3rem;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: -0.5px;
     text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .historia-nav-date h1 span {
-    color: #facc15;
+    background: linear-gradient(135deg, #38bdf8, #2b39d2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .historia-nav-date button {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     color: #fff;
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    font-size: 1.2rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.1rem;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: all 0.2s ease;
 }
 
 .historia-nav-date button:hover {
     background: #2b39d2;
+    border-color: #38bdf8;
+    transform: scale(1.08);
 }
 
+/* Barra de controles em pílula igual ao menu do topo */
 .historia-controls {
     display: inline-flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 8px;
-    overflow: hidden;
+    border-radius: 30px;
+    padding: 4px 8px;
+    gap: 6px;
+    backdrop-filter: blur(10px);
 }
 
 .btn-hoje {
-    background: transparent;
+    background: #2b39d2;
     border: none;
-    color: #cbd5e1;
-    padding: 8px 18px;
+    color: #ffffff;
+    padding: 6px 18px;
+    border-radius: 20px;
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     cursor: pointer;
-    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    transition: background 0.2s;
 }
 
 .btn-hoje:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
+    background: #1e289f;
 }
 
+.historia-select,
 .btn-calendario {
-    padding: 8px 14px;
+    background: transparent;
+    border: none;
+    color: #e2e8f0;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
+    outline: none;
     position: relative;
-    display: flex;
+    display: inline-flex;
     align-items: center;
+}
+
+.historia-select option {
+    background: #0b1329;
+    color: #ffffff;
 }
 
 .btn-calendario input[type="date"] {
@@ -300,90 +329,83 @@ body {
     cursor: pointer;
 }
 
-/* Linha do Tempo */
+/* Grid de Cards (substitui a linha vertical central) */
 .timeline-wrapper {
-    position: relative;
-    max-width: 960px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 20px 0;
+    padding: 10px 0;
 }
 
 .timeline-wrapper::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: linear-gradient(to bottom, #facc15, #2b39d2, #38bdf8);
-    transform: translateX(-50%);
+    display: none;
 }
 
 .timeline-item {
     position: relative;
-    width: 50%;
-    padding: 15px 45px;
-    box-sizing: border-box;
+    width: 100%;
+    left: 0 !important;
+    padding: 0;
+    display: flex;
 }
 
-.timeline-item.left {
-    left: 0;
-    text-align: left;
-}
-
-.timeline-item.right {
-    left: 50%;
-    text-align: left;
-}
-
-/* Pílula do Ano no centro */
+/* Ano estilizado dentro do topo do card */
 .timeline-year {
     position: absolute;
-    top: 22px;
-    background: #0b1329;
-    border: 2px solid #38bdf8;
+    top: 16px;
+    left: 16px;
+    background: rgba(3, 7, 18, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid #2b39d2;
     color: #ffffff;
     font-weight: 800;
-    font-size: 0.9rem;
-    padding: 4px 14px;
-    border-radius: 6px;
-    z-index: 2;
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    font-size: 0.95rem;
+    padding: 5px 14px;
+    border-radius: 20px;
+    z-index: 3;
+    letter-spacing: 0.5px;
 }
 
-.timeline-item.left .timeline-year {
-    right: -34px;
-}
-
-.timeline-item.right .timeline-year {
-    left: -34px;
-}
-
-/* Card do Evento */
 .timeline-card {
-    background: #0b1329;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(160deg, #0b1329 0%, #060b19 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-    transition: transform 0.25s, border-color 0.25s;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .timeline-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     border-color: #2b39d2;
+    box-shadow: 0 20px 40px rgba(43, 57, 210, 0.25);
 }
 
 .timeline-card-img {
     width: 100%;
-    height: 190px;
+    height: 215px;
     object-fit: cover;
     display: block;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .timeline-card-body {
-    padding: 18px 20px;
+    padding: 20px 22px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    /* Espaço no topo quando o card não tem foto para não colidir com a pílula do ano */
+    padding-top: 56px;
+}
+
+/* Se o card tiver imagem, o padding-top volta ao normal */
+.timeline-card-img + .timeline-card-body {
+    padding-top: 18px;
 }
 
 .timeline-card-top {
@@ -397,40 +419,54 @@ body {
     font-size: 0.78rem;
     font-weight: 700;
     color: #94a3b8;
-    text-transform: uppercase;
+    letter-spacing: 0.6px;
 }
 
 .timeline-era-badge {
     font-size: 0.72rem;
     font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
     text-transform: uppercase;
     color: #fff;
+    letter-spacing: 0.5px;
 }
 
 .timeline-text {
     color: #e2e8f0;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    margin-bottom: 14px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    flex: 1;
 }
 
 .btn-ler-artigo {
-    background: rgba(43, 57, 210, 0.25);
-    border: 1px solid #2b39d2;
-    color: #93c5fd;
-    padding: 6px 14px;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
+    align-self: flex-start;
+    background: #2b39d2;
+    border: none;
+    color: #ffffff;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background 0.2s, transform 0.2s;
 }
 
 .btn-ler-artigo:hover {
-    background: #2b39d2;
-    color: #fff;
+    background: #1e289f;
+    transform: scale(1.03);
+}
+
+@media screen and (max-width: 768px) {
+    .historia-nav-date h1 {
+        font-size: 1.45rem;
+    }
+
+    .timeline-wrapper {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
 }
 
 /* Responsivo Mobile */
