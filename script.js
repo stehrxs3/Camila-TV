@@ -1866,65 +1866,73 @@ function selecionarDataPicker(valor) {
 }
 
 function carregarEventosDoDia() {
-    const dia = String(dataHistoriaAtual.getDate()).padStart(2, "0");
-    const mesIndex = dataHistoriaAtual.getMonth();
-    const mesNum = String(mesIndex + 1).padStart(2, "0");
-    const chaveData = `${mesNum}-${dia}`; // Ex: "12-07"
+    sincronizarSelectsHistoria();
 
-    // Atualiza título no topo (Ex: 07 DE DEZEMBRO)
-    document.getElementById("historiaDataTitulo").innerHTML = `<span>${dia}</span> DE ${mesesPt[mesIndex]}`;
+    const mes = String(dataHistoriaAtual.getMonth() + 1).padStart(2, "0");
+    const dia = String(dataHistoriaAtual.getDate()).padStart(2, "0");
+    const chave = `${mes}-${dia}`;
+
+    const mesesNomes = [
+        "JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO",
+        "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"
+    ];
+
+    const mesesAbrev = [
+        "JAN.", "FEV.", "MAR.", "ABR.", "MAI.", "JUN.",
+        "JUL.", "AGO.", "SET.", "OUT.", "NOV.", "DEZ."
+    ];
+
+    const mesIdx = dataHistoriaAtual.getMonth();
+    document.getElementById("historiaDataTitulo").textContent = `${dia} DE ${mesesNomes[mesIdx]}`;
 
     const container = document.getElementById("timelineContainer");
-    container.innerHTML = "<p style='text-align:center; color:#94a3b8;'>Carregando acontecimentos...</p>";
+    const widgetAnos = document.getElementById("widgetAnosLista");
+    const lista = eventosHistoricos[chave] || [];
 
-    db.ref(`hoje_na_historia/${chaveData}`).once("value", (snapshot) => {
-        container.innerHTML = "";
-        const dados = snapshot.val();
-
-        if (!dados) {
-            container.innerHTML = `
-                <div style="text-align:center; padding: 40px 20px; background: rgba(255,255,255,0.03); border-radius: 12px;">
-                    <p style="color:#94a3b8; font-size:1rem;">Nenhuma curiosidade registrada para <strong>${dia} de ${mesesPt[mesIndex]}</strong> ainda.</p>
-                </div>`;
-            return;
+    if (lista.length === 0) {
+        if (widgetAnos) {
+            widgetAnos.innerHTML = `<span style="color:#64748b;">Nenhum ano registrado para esta data.</span>`;
         }
-
-        // Ordena por ano crescente
-        const eventos = Object.values(dados).sort((a, b) => Number(a.ano) - Number(b.ano));
-
-        eventos.forEach((ev, index) => {
-            const lado = index % 2 === 0 ? "left" : "right";
-            const fotoFinal = ev.fotoUrl ? converterImagemDrive(ev.fotoUrl) : "";
-            const corTag = ev.cor || "#2b39d2";
-
-            const item = document.createElement("div");
-            item.className = `timeline-item ${lado}`;
-
-            const imgHtml = fotoFinal 
-                ? `<img src="${fotoFinal}" alt="${ev.titulo}" class="timeline-card-img">` 
-                : "";
-
-            const btnArtigoHtml = (ev.artigo || fotoFinal)
-                ? `<button class="btn-ler-artigo" onclick='abrirArtigoModal(${JSON.stringify(ev).replace(/'/g, "'")}, "${dia} de ${mesesPt[mesIndex]}")'>📖 Ler artigo / Ver foto</button>`
-                : "";
-
-            item.innerHTML = `
-                <div class="timeline-year" style="border-color: ${corTag};">${ev.ano}</div>
-                <div class="timeline-card">
-                    ${imgHtml}
-                    <div class="timeline-card-body">
-                        <div class="timeline-card-top">
-                            <span class="timeline-date-label">${dia} DE ${mesesAbrev[mesIndex]}</span>
-                            <span class="timeline-era-badge" style="background: ${corTag};">${ev.era || "HISTÓRIA"}</span>
-                        </div>
-                        <p class="timeline-text">${ev.resumo}</p>
-                        ${btnArtigoHtml}
-                    </div>
+        container.innerHTML = `
+            <div class="timeline-card-item">
+                <div class="timeline-card-top">
+                    <span class="pill-ano-neon">ARQUIVO</span>
+                    <span class="pill-categoria-tag">CC</span>
                 </div>
-            `;
+                <span class="timeline-date-sub">${dia} DE ${mesesAbrev[mesIdx]}</span>
+                <h3>Nenhum registro catalogado para esta data</h3>
+                <p>Use o seletor ao lado para navegar entre os dias ou acesse <strong>03 de Março</strong> e <strong>12 de Janeiro</strong> para visualizar registros já catalogados.</p>
+            </div>
+        `;
+        return;
+    }
 
-            container.appendChild(item);
-        });
+    // Atualiza o widget lateral "NESTA DATA (ANOS)"
+    if (widgetAnos) {
+        const anosUnicos = [...new Set(lista.map(item => item.ano))];
+        widgetAnos.innerHTML = `
+            <div class="anos-pills-wrap">
+                ${anosUnicos.map(ano => `<span class="ano-chip">${ano}</span>`).join("")}
+            </div>
+        `;
+    }
+
+    // Renderiza os cards na linha do tempo
+    container.innerHTML = "";
+    lista.forEach((ev, idx) => {
+        const card = document.createElement("div");
+        card.className = "timeline-card-item";
+        card.innerHTML = `
+            <div class="timeline-card-top">
+                <span class="pill-ano-neon">${ev.ano}</span>
+                <span class="pill-categoria-tag">${ev.tag || "MARCO"}</span>
+            </div>
+            <span class="timeline-date-sub">${dia} DE ${mesesAbrev[mesIdx]}</span>
+            <h3>${ev.titulo}</h3>
+            <p>${ev.resumo}</p>
+            <button class="btn-ler-mais-fb" onclick="abrirArtigoModal('${chave}', ${idx})">Ler artigo completo</button>
+        `;
+        container.appendChild(card);
     });
 }
 
