@@ -1817,40 +1817,78 @@ function cancelarAssinaturaVIP() {
 // HOJE NA HISTÓRIA (CURIOSIDADES, FOTOS E ARTIGOS)
 // ==========================================
 let dataHistoriaAtual = new Date();
-
-const mesesPt = [
-    "JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO",
-    "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"
-];
-
-const mesesAbrev = [
-    "JAN.", "FEV.", "MAR.", "ABR.", "MAI.", "JUN.",
-    "JUL.", "AGO.", "SET.", "OUT.", "NOV.", "DEZ."
-];
+let eventosDiaCache = [];
 
 function abrirHojeNaHistoria(btn) {
     document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
 
-    document.getElementById("heroBanner").style.display = "none";
-    document.querySelector("main.container").style.display = "none";
-    document.getElementById("historiaSection").style.display = "block";
+    const hero = document.getElementById("heroBanner");
+    const main = document.querySelector("main.container");
+    const hist = document.getElementById("historiaSection");
+
+    if (hero) hero.style.display = "none";
+    if (main) main.style.display = "none";
+    if (hist) {
+        hist.classList.remove("hidden");
+        hist.style.display = "block";
+    }
 
     irParaHojeHistoria();
 }
 
-// Ajuste na sua função filtrarCategoria existente para voltar a exibir os vídeos quando clicar em "Início", "Shows", etc.
 const filtrarCategoriaOriginal = filtrarCategoria;
 filtrarCategoria = function(cat, btn) {
-    document.getElementById("heroBanner").style.display = "flex";
-    document.querySelector("main.container").style.display = "block";
-    document.getElementById("historiaSection").style.display = "none";
+    const hero = document.getElementById("heroBanner");
+    const main = document.querySelector("main.container");
+    const hist = document.getElementById("historiaSection");
+
+    if (hero) hero.style.display = "flex";
+    if (main) main.style.display = "block";
+    if (hist) hist.style.display = "none";
+
     filtrarCategoriaOriginal(cat, btn);
 };
+
+function sincronizarSelectsHistoria() {
+    const mes = String(dataHistoriaAtual.getMonth() + 1).padStart(2, "0");
+    const dia = String(dataHistoriaAtual.getDate()).padStart(2, "0");
+
+    const selDia = document.getElementById("selectDiaHistoria");
+    const selMes = document.getElementById("selectMesHistoria");
+
+    if (selDia && selDia.options.length === 0) {
+        for (let i = 1; i <= 31; i++) {
+            const val = String(i).padStart(2, "0");
+            const opt = document.createElement("option");
+            opt.value = val;
+            opt.textContent = val;
+            selDia.appendChild(opt);
+        }
+    }
+
+    if (selDia) selDia.value = dia;
+    if (selMes) selMes.value = mes;
+}
+
+function selecionarDiaMesSelect() {
+    const selMes = document.getElementById("selectMesHistoria");
+    const selDia = document.getElementById("selectDiaHistoria");
+    if (!selMes || !selDia) return;
+
+    const mes = parseInt(selMes.value, 10) - 1;
+    const dia = parseInt(selDia.value, 10) || 1;
+    dataHistoriaAtual = new Date(2024, mes, dia);
+    carregarEventosDoDia();
+}
 
 function irParaHojeHistoria() {
     dataHistoriaAtual = new Date();
     carregarEventosDoDia();
+}
+
+function voltarHojeHistoria() {
+    irParaHojeHistoria();
 }
 
 function mudarDiaHistoria(delta) {
@@ -1883,81 +1921,110 @@ function carregarEventosDoDia() {
     ];
 
     const mesIdx = dataHistoriaAtual.getMonth();
-    document.getElementById("historiaDataTitulo").textContent = `${dia} DE ${mesesNomes[mesIdx]}`;
+    const tituloEl = document.getElementById("historiaDataTitulo");
+    if (tituloEl) tituloEl.textContent = `${dia} DE ${mesesNomes[mesIdx]}`;
 
     const container = document.getElementById("timelineContainer");
     const widgetAnos = document.getElementById("widgetAnosLista");
-    const lista = eventosHistoricos[chave] || [];
 
-    if (lista.length === 0) {
-        if (widgetAnos) {
-            widgetAnos.innerHTML = `<span style="color:#64748b;">Nenhum ano registrado para esta data.</span>`;
+    if (container) {
+        container.innerHTML = `<p style="color:#64748b; padding: 20px;">Buscando registros de ${dia}/${mes}...</p>`;
+    }
+
+    // Busca direto do seu nó no Firebase: hoje_na_historia/MM-DD
+    db.ref(`hoje_na_historia/${chave}`).once("value", (snapshot) => {
+        const dados = snapshot.val();
+        eventosDiaCache = dados ? Object.values(dados).sort((a, b) => Number(a.ano) - Number(b.ano)) : [];
+
+        if (eventosDiaCache.length === 0) {
+            if (widgetAnos) {
+                widgetAnos.innerHTML = `<span style="color:#64748b;">Nenhum ano registrado.</span>`;
+            }
+            if (container) {
+                container.innerHTML = `
+                    <div class="timeline-card-item">
+                        <div class="timeline-card-top">
+                            <span class="pill-ano-neon">ARQUIVO</span>
+                            <span class="pill-categoria-tag">CC</span>
+                        </div>
+                        <span class="timeline-date-sub">${dia} DE ${mesesAbrev[mesIdx]}</span>
+                        <h3>Nenhum registro catalogado para esta data</h3>
+                        <p>Use o seletor ao lado para navegar entre os dias do ano.</p>
+                    </div>
+                `;
+            }
+            return;
         }
-        container.innerHTML = `
-            <div class="timeline-card-item">
-                <div class="timeline-card-top">
-                    <span class="pill-ano-neon">ARQUIVO</span>
-                    <span class="pill-categoria-tag">CC</span>
+
+        // Atualiza widget lateral "NESTA DATA (ANOS)"
+        if (widgetAnos) {
+            const anosUnicos = [...new Set(eventosDiaCache.map(item => item.ano))];
+            widgetAnos.innerHTML = `
+                <div class="anos-pills-wrap">
+                    ${anosUnicos.map(ano => `<span class="ano-chip">${ano}</span>`).join("")}
                 </div>
-                <span class="timeline-date-sub">${dia} DE ${mesesAbrev[mesIdx]}</span>
-                <h3>Nenhum registro catalogado para esta data</h3>
-                <p>Use o seletor ao lado para navegar entre os dias ou acesse <strong>03 de Março</strong> e <strong>12 de Janeiro</strong> para visualizar registros já catalogados.</p>
-            </div>
-        `;
-        return;
-    }
+            `;
+        }
 
-    // Atualiza o widget lateral "NESTA DATA (ANOS)"
-    if (widgetAnos) {
-        const anosUnicos = [...new Set(lista.map(item => item.ano))];
-        widgetAnos.innerHTML = `
-            <div class="anos-pills-wrap">
-                ${anosUnicos.map(ano => `<span class="ano-chip">${ano}</span>`).join("")}
-            </div>
-        `;
-    }
-
-    // Renderiza os cards na linha do tempo
-    container.innerHTML = "";
-    lista.forEach((ev, idx) => {
-        const card = document.createElement("div");
-        card.className = "timeline-card-item";
-        card.innerHTML = `
-            <div class="timeline-card-top">
-                <span class="pill-ano-neon">${ev.ano}</span>
-                <span class="pill-categoria-tag">${ev.tag || "MARCO"}</span>
-            </div>
-            <span class="timeline-date-sub">${dia} DE ${mesesAbrev[mesIdx]}</span>
-            <h3>${ev.titulo}</h3>
-            <p>${ev.resumo}</p>
-            <button class="btn-ler-mais-fb" onclick="abrirArtigoModal('${chave}', ${idx})">Ler artigo completo</button>
-        `;
-        container.appendChild(card);
+        // Renderiza os cards na linha do tempo
+        if (container) {
+            container.innerHTML = "";
+            eventosDiaCache.forEach((ev, idx) => {
+                const card = document.createElement("div");
+                card.className = "timeline-card-item";
+                card.innerHTML = `
+                    <div class="timeline-card-top">
+                        <span class="pill-ano-neon">${ev.ano}</span>
+                        <span class="pill-categoria-tag" style="background-color: ${ev.cor || '#c026d3'};">${ev.era || "MARCO"}</span>
+                    </div>
+                    <span class="timeline-date-sub">${dia} DE ${mesesAbrev[mesIdx]}</span>
+                    <h3>${ev.titulo || ""}</h3>
+                    <p>${ev.resumo || ""}</p>
+                    <button class="btn-ler-mais-fb" onclick="abrirArtigoPorIndice(${idx}, '${dia} de ${mesesNomes[mesIdx]}')">Ler artigo completo</button>
+                `;
+                container.appendChild(card);
+            });
+        }
     });
+}
+
+function abrirArtigoPorIndice(idx, dataExtenso) {
+    const evento = eventosDiaCache[idx];
+    if (evento) abrirArtigoModal(evento, dataExtenso);
 }
 
 function abrirArtigoModal(evento, dataExtenso) {
     const imgEl = document.getElementById("artigoModalImg");
-    if (evento.fotoUrl) {
-        imgEl.src = converterImagemDrive(evento.fotoUrl);
-        imgEl.style.display = "block";
-    } else {
-        imgEl.style.display = "none";
+    if (imgEl) {
+        if (evento.fotoUrl) {
+            imgEl.src = converterImagemDrive(evento.fotoUrl);
+            imgEl.style.display = "block";
+        } else {
+            imgEl.style.display = "none";
+        }
     }
 
     const badge = document.getElementById("artigoModalEra");
-    badge.innerText = evento.era || "HISTÓRIA";
-    badge.style.backgroundColor = evento.cor || "#2b39d2";
+    if (badge) {
+        badge.innerText = evento.era || "HISTÓRIA";
+        badge.style.backgroundColor = evento.cor || "#2b39d2";
+    }
 
-    document.getElementById("artigoModalData").innerText = `${dataExtenso} de ${evento.ano}`;
-    document.getElementById("artigoModalTitulo").innerText = evento.titulo || evento.resumo;
-    document.getElementById("artigoModalTexto").innerText = evento.artigo || evento.resumo;
+    const dataEl = document.getElementById("artigoModalData");
+    const titEl = document.getElementById("artigoModalTitulo");
+    const txtEl = document.getElementById("artigoModalTexto");
 
-    document.getElementById("artigoModal").style.display = "flex";
+    if (dataEl) dataEl.innerText = `${dataExtenso} de ${evento.ano}`;
+    if (titEl) titEl.innerText = evento.titulo || evento.resumo;
+    if (txtEl) txtEl.innerText = evento.artigo || evento.resumo;
+
+    const modal = document.getElementById("artigoModal");
+    if (modal) modal.style.display = "flex";
 }
 
 function fecharArtigoModal() {
-    document.getElementById("artigoModal").style.display = "none";
+    const modal = document.getElementById("artigoModal");
+    if (modal) modal.style.display = "none";
 }
 
 function salvarEventoHistoria(event) {
@@ -1984,14 +2051,11 @@ function salvarEventoHistoria(event) {
     }).then(() => {
         alert("Evento adicionado com sucesso ao Hoje na História!");
         document.getElementById("formHistoriaAdmin").reset();
-        if (document.getElementById("historiaSection").style.display === "block") {
-            carregarEventosDoDia();
-        }
+        carregarEventosDoDia();
     }).catch((err) => {
         alert("Erro ao salvar: " + err.message);
     });
 }
-
 
 // --- LÓGICA DE COMUNIDADES E RESTRIÇÃO VIP POR SALA ---
 let salaAtual = "global";
@@ -2267,7 +2331,6 @@ window.abrirChatModal = abrirChatModal;
 window.fecharChatModal = fecharChatModal;
 window.realizarAssinaturaVIP = realizarAssinaturaVIP;
 window.mudarSalaChat = mudarSalaChat;
-window.criarNovaComunidade = criarNovaComunidade;
 window.enviarMensagemChat = enviarMensagemChat;
 window.pedirCriacaoComunidade = pedirCriacaoComunidade;
 window.enviarMensagemContato = enviarMensagemContato;
@@ -2275,75 +2338,13 @@ window.cancelarAssinaturaVIP = cancelarAssinaturaVIP;
 
 window.abrirHojeNaHistoria = abrirHojeNaHistoria;
 window.irParaHojeHistoria = irParaHojeHistoria;
+window.voltarHojeHistoria = voltarHojeHistoria;
+window.mudarDiaHistoria = mudarDiaHistoria;
+window.selecionarDiaMesSelect = selecionarDiaMesSelect;
+window.sincronizarSelectsHistoria = sincronizarSelectsHistoria;
 window.selecionarDataPicker = selecionarDataPicker;
+window.abrirArtigoPorIndice = abrirArtigoPorIndice;
 window.abrirArtigoModal = abrirArtigoModal;
 window.fecharArtigoModal = fecharArtigoModal;
 window.salvarEventoHistoria = salvarEventoHistoria;
-
-// =========================================================
-// GARANTIA DE FUNCIONAMENTO DOS BOTÕES (FLASHBACK CC & GERAL)
-// =========================================================
-
-window.mudarDiaHistoria = function(delta) {
-    if (typeof dataHistoriaAtual === "undefined") {
-        window.dataHistoriaAtual = new Date();
-    }
-    dataHistoriaAtual.setDate(dataHistoriaAtual.getDate() + delta);
-    if (typeof carregarEventosDoDia === "function") {
-        carregarEventosDoDia();
-    }
-};
-
-window.voltarHojeHistoria = function() {
-    window.dataHistoriaAtual = new Date();
-    if (typeof carregarEventosDoDia === "function") {
-        carregarEventosDoDia();
-    }
-};
-
-window.selecionarDiaMesSelect = function() {
-    const selMes = document.getElementById("selectMesHistoria");
-    const selDia = document.getElementById("selectDiaHistoria");
-    if (!selMes || !selDia) return;
-
-    const mes = parseInt(selMes.value, 10) - 1;
-    const dia = parseInt(selDia.value, 10) || 1;
-    window.dataHistoriaAtual = new Date(2024, mes, dia);
-
-    if (typeof carregarEventosDoDia === "function") {
-        carregarEventosDoDia();
-    }
-};
-
-window.sincronizarSelectsHistoria = function() {
-    if (typeof dataHistoriaAtual === "undefined") {
-        window.dataHistoriaAtual = new Date();
-    }
-    const mes = String(dataHistoriaAtual.getMonth() + 1).padStart(2, "0");
-    const dia = String(dataHistoriaAtual.getDate()).padStart(2, "0");
-    
-    const selMes = document.getElementById("selectMesHistoria");
-    const selDia = document.getElementById("selectDiaHistoria");
-    
-    if (selDia && selDia.options.length === 0) {
-        for (let i = 1; i <= 31; i++) {
-            const val = String(i).padStart(2, "0");
-            const opt = document.createElement("option");
-            opt.value = val;
-            opt.textContent = val;
-            selDia.appendChild(opt);
-        }
-    }
-    if (selMes) selMes.value = mes;
-    if (selDia) selDia.value = dia;
-};
-
-// Executa ao carregar a página para destravar os selects imediatamente
-document.addEventListener("DOMContentLoaded", () => {
-    window.sincronizarSelectsHistoria();
-    if (typeof carregarEventosDoDia === "function") {
-        carregarEventosDoDia();
-    }
-});
-
 
