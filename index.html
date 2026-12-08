@@ -319,36 +319,23 @@
         </div>
 
         <!-- BARRA LATERAL (DIREITA): WIDGETS CLÁSSICOS DE FÃ-BLOG -->
-        <aside class="hybrid-sidebar">
-            <div class="sidebar-box">
-                <div class="sidebar-box-title">📅 Navegar pelo Calendário</div>
-                <div class="sidebar-box-body">
-                    <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 10px;">
-                        Selecione qualquer dia do ano para explorar a linha do tempo:
-                    </p>
-                    <div style="display: flex; gap: 6px; margin-bottom: 10px;">
-                        <select id="selectDiaHistoria" onchange="selecionarDiaMesSelect()" class="retro-select" style="width: 70px;"></select>
-                        <select id="selectMesHistoria" onchange="selecionarDiaMesSelect()" class="retro-select" style="flex: 1;">
-                            <option value="01">Janeiro</option>
-                            <option value="02">Fevereiro</option>
-                            <option value="03">Março</option>
-                            <option value="04">Abril</option>
-                            <option value="05">Maio</option>
-                            <option value="06">Junho</option>
-                            <option value="07">Julho</option>
-                            <option value="08">Agosto</option>
-                            <option value="09">Setembro</option>
-                            <option value="10">Outubro</option>
-                            <option value="11">Novembro</option>
-                            <option value="12">Dezembro</option>
-                        </select>
-                    </div>
-                    <button onclick="irParaHojeHistoria()" class="btn-submit" style="padding: 8px; font-size: 0.82rem; margin-top: 0;">
-                        Ir para Hoje
-                    </button>
-                </div>
-            </div>
-
+        <div class="sidebar-box">
+    <div class="sidebar-box-title">📅 Calendário do Arquivo</div>
+    <div class="sidebar-box-body">
+        <div class="mini-cal-header">
+            <button type="button" onclick="mudarMesMiniCal(-1)" title="Mês anterior">‹</button>
+            <span id="miniCalMesTitulo">DEZEMBRO</span>
+            <button type="button" onclick="mudarMesMiniCal(1)" title="Próximo mês">›</button>
+        </div>
+        <div class="mini-cal-weekdays">
+            <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+        </div>
+        <div id="miniCalGrid" class="mini-cal-grid"></div>
+        <button type="button" onclick="irParaHojeHistoria()" class="btn-submit" style="padding: 8px; font-size: 0.8rem; margin-top: 12px;">
+            Voltar para Hoje
+        </button>
+    </div>
+</div>
             <div class="sidebar-box">
                 <div class="sidebar-box-title">📌 Nesta Data (Anos)</div>
                 <div class="sidebar-box-body">
