@@ -2265,9 +2265,8 @@ function abrirPainelAdmin() {
                 <tr style="border-bottom: 1px solid #334155;">
                     <td style="padding: 10px;">${u.nickname || 'N/A'}</td>
                     <td style="padding: 10px; color: #38bdf8; font-weight: 500;">${u.contato || u.emailAuth || 'N/A'}</td>
-                    <td style="padding: 10px; color: #facc15;">${u.senha || '********'}</td>
                     <td style="padding: 10px; color: #cbd5e1;">${dataFormatada}</td>
-                    <td style="padding: 10px; color: #22c55e; font-weight: bold;">${totalAcessos}x</td>
+                    <td style="padding: 10px; color: #22c55e; font-weight: bold;">${dataUltimoLogin}x</td>
                 </tr>
             `;
         });
