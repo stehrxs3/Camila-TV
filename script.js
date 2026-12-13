@@ -2030,6 +2030,9 @@ function fecharArtigoModal() {
 function salvarEventoHistoria(event) {
     event.preventDefault();
 
+    const editKey = document.getElementById("histEditKey").value;
+    const mesDiaOriginal = document.getElementById("histEditMesDiaOriginal").value;
+
     const mesDia = document.getElementById("histMesDia").value.trim();
     const ano = document.getElementById("histAno").value.trim();
     const era = document.getElementById("histEra").value.trim();
@@ -2039,7 +2042,7 @@ function salvarEventoHistoria(event) {
     const fotoUrl = document.getElementById("histFoto").value.trim();
     const artigo = document.getElementById("histArtigo").value.trim();
 
-    db.ref(`hoje_na_historia/${mesDia}`).push({
+    const payload = {
         ano,
         era,
         cor,
@@ -2047,16 +2050,134 @@ function salvarEventoHistoria(event) {
         resumo,
         fotoUrl,
         artigo,
-        criadoEm: new Date().toISOString()
-    }).then(() => {
-        alert("Evento adicionado com sucesso ao Hoje na História!");
-        document.getElementById("formHistoriaAdmin").reset();
-        carregarEventosDoDia();
-    }).catch((err) => {
-        alert("Erro ao salvar: " + err.message);
+        atualizadoEm: new Date().toISOString()
+    };
+
+    // Caso esteja editando uma ficha existente
+    if (editKey) {
+        // Se mudou o dia/mês (ex: de 12-07 para 12-08), move o registro para a nova data
+        if (mesDiaOriginal && mesDiaOriginal !== mesDia) {
+            db.ref(`hoje_na_historia/${mesDiaOriginal}/${editKey}`).remove()
+                .then(() => db.ref(`hoje_na_historia/${mesDia}/${editKey}`).set(payload))
+                .then(() => finalizarSalvamentoHistoria(mesDia, "Ficha movida e atualizada com sucesso!"))
+                .catch((err) => alert("Erro ao mover ficha: " + err.message));
+        } else {
+            db.ref(`hoje_na_historia/${mesDia}/${editKey}`).update(payload)
+                .then(() => finalizarSalvamentoHistoria(mesDia, "Ficha atualizada com sucesso!"))
+                .catch((err) => alert("Erro ao atualizar ficha: " + err.message));
+        }
+        return;
+    }
+
+    // Caso seja uma nova ficha
+    payload.criadoEm = new Date().toISOString();
+    db.ref(`hoje_na_historia/${mesDia}`).push(payload)
+        .then(() => finalizarSalvamentoHistoria(mesDia, "Evento adicionado com sucesso ao Hoje na História!"))
+        .catch((err) => alert("Erro ao salvar: " + err.message));
+}
+
+function finalizarSalvamentoHistoria(mesDia, mensagem) {
+    alert(mensagem);
+    cancelarEdicaoHistoria();
+    document.getElementById("filtroAdminHistMesDia").value = mesDia;
+    carregarFichasHistoriaAdmin();
+    carregarEventosDoDia();
+}
+function carregarFichasHistoriaAdmin() {
+    const inputFiltro = document.getElementById("filtroAdminHistMesDia");
+    const listaDiv = document.getElementById("listaFichasHistoriaAdmin");
+    if (!inputFiltro || !listaDiv) return;
+
+    const mesDia = inputFiltro.value.trim();
+    if (!/^\d{2}-\d{2}$/.test(mesDia)) {
+        listaDiv.innerHTML = "<p style='color: #e50914; font-size: 0.85rem;'>Use o formato MM-DD (ex: 12-13).</p>";
+        return;
+    }
+
+    listaDiv.innerHTML = "<p style='color: #94a3b8; font-size: 0.85rem;'>Buscando fichas...</p>";
+
+    db.ref(`hoje_na_historia/${mesDia}`).once("value", (snapshot) => {
+        const dados = snapshot.val();
+        listaDiv.innerHTML = "";
+
+        if (!dados) {
+            listaDiv.innerHTML = `<p style='color: #64748b; font-size: 0.85rem;'>Nenhuma ficha encontrada para ${mesDia}.</p>`;
+            return;
+        }
+
+        Object.entries(dados)
+            .sort(([, a], [, b]) => Number(a.ano) - Number(b.ano))
+            .forEach(([key, item]) => {
+                const card = document.createElement("div");
+                card.style.cssText = "display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(255,255,255,0.05); padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);";
+
+                card.innerHTML = `
+                    <div style="flex: 1; min-width: 0;">
+                        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 3px;">
+                            <strong style="color: #38bdf8; font-size: 0.85rem;">${item.ano}</strong>
+                            <span style="background: ${item.cor || '#2b39d2'}; color: #fff; font-size: 0.65rem; padding: 2px 7px; border-radius: 10px; font-weight: bold;">${item.era || 'MARCO'}</span>
+                        </div>
+                        <div style="font-size: 0.88rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.titulo || item.resumo}</div>
+                    </div>
+                    <div style="display: flex; gap: 6px; flex-shrink: 0;">
+                        <button type="button" onclick="prepararEdicaoHistoria('${mesDia}', '${key}')" style="background: #f59e0b; color: #000; border: none; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: bold; cursor: pointer;">✏️ Editar</button>
+                        <button type="button" onclick="excluirFichaHistoria('${mesDia}', '${key}')" style="background: #e50914; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: bold; cursor: pointer;">🗑️</button>
+                    </div>
+                `;
+                listaDiv.appendChild(card);
+            });
     });
 }
 
+function prepararEdicaoHistoria(mesDia, key) {
+    db.ref(`hoje_na_historia/${mesDia}/${key}`).once("value", (snapshot) => {
+        const item = snapshot.val();
+        if (!item) return;
+
+        document.getElementById("histEditKey").value = key;
+        document.getElementById("histEditMesDiaOriginal").value = mesDia;
+
+        document.getElementById("histMesDia").value = mesDia;
+        document.getElementById("histAno").value = item.ano || "";
+        document.getElementById("histEra").value = item.era || "";
+        document.getElementById("histCor").value = item.cor || "#2b39d2";
+        document.getElementById("histTitulo").value = item.titulo || "";
+        document.getElementById("histResumo").value = item.resumo || "";
+        document.getElementById("histFoto").value = item.fotoUrl || "";
+        document.getElementById("histArtigo").value = item.artigo || "";
+
+        document.getElementById("tituloFormHistoriaAdmin").innerText = `✏️ Editando Ficha (${mesDia} • ${item.ano})`;
+        document.getElementById("btnSalvarHistoriaAdmin").innerText = "Salvar Alterações da Ficha";
+        document.getElementById("btnCancelarEdicaoHistoria").style.display = "block";
+
+        document.getElementById("formHistoriaAdmin").scrollIntoView({ behavior: "smooth" });
+    });
+}
+
+function cancelarEdicaoHistoria() {
+    document.getElementById("formHistoriaAdmin").reset();
+    document.getElementById("histEditKey").value = "";
+    document.getElementById("histEditMesDiaOriginal").value = "";
+    document.getElementById("histCor").value = "#2b39d2";
+
+    document.getElementById("tituloFormHistoriaAdmin").innerText = "📅 Adicionar Evento — Hoje na História";
+    document.getElementById("btnSalvarHistoriaAdmin").innerText = "Salvar no Hoje na História";
+    document.getElementById("btnCancelarEdicaoHistoria").style.display = "none";
+}
+
+function excluirFichaHistoria(mesDia, key) {
+    if (!confirm("Tem certeza que deseja excluir esta ficha do Hoje na História?")) return;
+
+    db.ref(`hoje_na_historia/${mesDia}/${key}`).remove()
+        .then(() => {
+            if (document.getElementById("histEditKey").value === key) {
+                cancelarEdicaoHistoria();
+            }
+            carregarFichasHistoriaAdmin();
+            carregarEventosDoDia();
+        })
+        .catch((err) => alert("Erro ao excluir: " + err.message));
+}
 // --- LÓGICA DE COMUNIDADES E RESTRIÇÃO VIP POR SALA ---
 let salaAtual = "global";
 let chatListenerAtual = null;
@@ -2230,15 +2351,25 @@ function pedirCriacaoComunidade() {
 // --- PAINEL ADMIN PUXANDO DO FIREBASE ---
 function abrirPainelAdmin() {
     const senhaAdmin = prompt("Digite a senha de Administrador:");
-    if (senhaAdmin !== "admin123") {
-        alert("Senha incorreta!");
+    if (senhaAdmin !== "blogomelhor") {
+        if (senhaAdmin !== null) alert("Senha incorreta!");
         return;
     }
+
+    // Preenche o filtro de fichas com a data de hoje automaticamente
+    const hoje = new Date();
+    const mesHoje = String(hoje.getMonth() + 1).padStart(2, "0");
+    const diaHoje = String(hoje.getDate()).padStart(2, "0");
+    const filtroInput = document.getElementById("filtroAdminHistMesDia");
+    if (filtroInput && !filtroInput.value) {
+        filtroInput.value = `${mesHoje}-${diaHoje}`;
+    }
+    carregarFichasHistoriaAdmin();
 
     const tbody = document.getElementById("adminUserTableBody");
     if (!tbody) return;
 
-    tbody.innerHTML = "<tr><td colspan='5' style='padding: 10px; text-align: center; color: #888;'>Carregando do Firebase...</td></tr>";
+    tbody.innerHTML = "<tr><td colspan='4' style='padding: 10px; text-align: center; color: #888;'>Carregando do Firebase...</td></tr>";
     document.getElementById("adminModal").style.display = "flex";
 
     db.ref('users').once('value', (snapshot) => {
@@ -2246,7 +2377,7 @@ function abrirPainelAdmin() {
         const usuariosObj = snapshot.val();
 
         if (!usuariosObj) {
-            tbody.innerHTML = "<tr><td colspan='5' style='padding: 10px; text-align: center; color: #888;'>Nenhum usuário cadastrado na nuvem.</td></tr>";
+            tbody.innerHTML = "<tr><td colspan='4' style='padding: 10px; text-align: center; color: #888;'>Nenhum usuário cadastrado na nuvem.</td></tr>";
             return;
         }
 
@@ -2266,32 +2397,33 @@ function abrirPainelAdmin() {
                     <td style="padding: 10px;">${u.nickname || 'N/A'}</td>
                     <td style="padding: 10px; color: #38bdf8; font-weight: 500;">${u.contato || u.emailAuth || 'N/A'}</td>
                     <td style="padding: 10px; color: #cbd5e1;">${dataFormatada}</td>
-                    <td style="padding: 10px; color: #22c55e; font-weight: bold;">${dataUltimoLogin}x</td>
+                    <td style="padding: 10px; color: #22c55e; font-weight: bold;">${totalAcessos}x</td>
                 </tr>
             `;
         });
     });
 }
 
-function fecharAdminModal() {
+ffunction fecharAdminModal() {
     const adminModal = document.getElementById("adminModal");
     if (adminModal) adminModal.style.display = "none";
 }
 
-// Atalho F8 para abrir o Admin
+// 1. Atalhos de teclado: F8 ou Ctrl + Shift + A
 document.addEventListener("keydown", (event) => {
-    if (event.code === "F8") {
+    if (event.code === "F8" || (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "a")) {
         event.preventDefault();
         abrirPainelAdmin();
     }
 });
 
+// 2. Gatilho por 5 toques rápidos no logo (agora com a imagem dentro do <a>)
 let cliquesLogo = 0;
 let tempoUltimoClique = 0;
 
 function clicarLogoAdmin() {
     const agora = new Date().getTime();
-    if (agora - tempoUltimoClique > 1000) {
+    if (agora - tempoUltimoClique > 1200) {
         cliquesLogo = 1;
     } else {
         cliquesLogo++;
@@ -2304,8 +2436,36 @@ function clicarLogoAdmin() {
     }
 }
 
+function verificarGatilhoUrlAdmin() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("admin") === "1" || window.location.hash.toLowerCase() === "#admin") {
+        // Limpa o #admin ou ?admin=1 da barra de endereço sem recarregar
+        history.replaceState(null, "", window.location.pathname);
+        abrirPainelAdmin();
+    }
+}
+window.addEventListener("hashchange", verificarGatilhoUrlAdmin);
 
+document.addEventListener("DOMContentLoaded", () => {
+    const hist = document.getElementById("historiaSection");
+    if (hist) hist.style.display = "none";
+
+    sincronizarSelectsHistoria();
+    verificarGatilhoUrlAdmin();
+
+    // Segurar o dedo (long press) na logo por 1.5s no celular
+    const logoTrigger = document.getElementById("logoAdminTrigger");
+    if (logoTrigger) {
+        let timerPress = null;
+        logoTrigger.addEventListener("touchstart", () => {
+            timerPress = setTimeout(() => abrirPainelAdmin(), 1500);
+        }, { passive: true });
+        logoTrigger.addEventListener("touchend", () => clearTimeout(timerPress));
+        logoTrigger.addEventListener("touchmove", () => clearTimeout(timerPress));
+    }
+});
 // Expõe globalmente
+// Expõe funções globalmente
 window.abrirAuthModal = abrirAuthModal;
 window.fecharAuthModal = fecharAuthModal;
 window.fecharVideo = fecharVideo;
@@ -2332,7 +2492,6 @@ window.realizarAssinaturaVIP = realizarAssinaturaVIP;
 window.mudarSalaChat = mudarSalaChat;
 window.enviarMensagemChat = enviarMensagemChat;
 window.pedirCriacaoComunidade = pedirCriacaoComunidade;
-window.enviarMensagemContato = enviarMensagemContato;
 window.cancelarAssinaturaVIP = cancelarAssinaturaVIP;
 
 window.abrirHojeNaHistoria = abrirHojeNaHistoria;
@@ -2346,9 +2505,9 @@ window.abrirArtigoPorIndice = abrirArtigoPorIndice;
 window.abrirArtigoModal = abrirArtigoModal;
 window.fecharArtigoModal = fecharArtigoModal;
 window.salvarEventoHistoria = salvarEventoHistoria;
-document.addEventListener("DOMContentLoaded", () => {
-    const hist = document.getElementById("historiaSection");
-    if (hist) hist.style.display = "none";
-
+window.carregarFichasHistoriaAdmin = carregarFichasHistoriaAdmin;
+window.prepararEdicaoHistoria = prepararEdicaoHistoria;
+window.cancelarEdicaoHistoria = cancelarEdicaoHistoria;
+window.excluirFichaHistoria = excluirFichaHistoria;
     sincronizarSelectsHistoria();
 });
