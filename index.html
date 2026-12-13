@@ -523,75 +523,97 @@
         </div>
     </footer>
     
-    <div id="adminModal" class="modal">
-        
-        <div class="auth-container" style="max-width: 650px;">
-            <span class="close-btn" onclick="fecharAdminModal()">&times;</span>
-            <h2>Painel do Administrador</h2>
-            <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;">Lista completa de usuários e credenciais do sistema:</p>
+  <div id="adminModal" class="modal">
+    <div class="auth-container" style="max-width: 720px;">
+        <span class="close-btn" onclick="fecharAdminModal()">×</span>
+        <h2>Painel do Administrador</h2>
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;">Gerenciamento de fichas do Hoje na História e usuários:</p>
 
-            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
-<h3>📅 Adicionar Evento — Hoje na História</h3>
-<form id="formHistoriaAdmin" onsubmit="salvarEventoHistoria(event)" style="margin-top: 15px;">
-    <div style="display: flex; gap: 10px;">
-        <div class="input-group" style="flex: 1;">
-            <label>Dia e Mês (Ex: 12-07 para 07/Dez)</label>
-            <input type="text" id="histMesDia" placeholder="MM-DD (ex: 12-07)" required pattern="\d{2}-\d{2}">
-        </div>
-        <div class="input-group" style="flex: 1;">
-            <label>Ano</label>
-            <input type="number" id="histAno" placeholder="Ex: 2018" required>
-        </div>
-    </div>
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+        <h3 id="tituloFormHistoriaAdmin">📅 Adicionar Evento — Hoje na História</h3>
 
-    <div style="display: flex; gap: 10px;">
-        <div class="input-group" style="flex: 1;">
-            <label>Era / Tag</label>
-            <input type="text" id="histEra" placeholder="Ex: CAMILA, ROMANCE, C,XOXO" required>
-        </div>
-        <div class="input-group" style="flex: 1;">
-            <label>Cor da Tag</label>
-            <input type="color" id="histCor" value="#2b39d2" style="height: 42px; padding: 2px;">
-        </div>
-    </div>
+        <form id="formHistoriaAdmin" onsubmit="salvarEventoHistoria(event)" style="margin-top: 15px;">
+            <!-- Campos ocultos para controlar modo de edição -->
+            <input type="hidden" id="histEditKey" value="">
+            <input type="hidden" id="histEditMesDiaOriginal" value="">
 
-    <div class="input-group">
-        <label>Título (para o artigo)</label>
-        <input type="text" id="histTitulo" placeholder="Ex: Show no iHeartRadio Jingle Ball" required>
-    </div>
+            <div style="display: flex; gap: 10px;">
+                <div class="input-group" style="flex: 1;">
+                    <label>Dia e Mês (Ex: 12-07 para 07/Dez)</label>
+                    <input type="text" id="histMesDia" placeholder="MM-DD (ex: 12-07)" required pattern="\d{2}-\d{2}">
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label>Ano</label>
+                    <input type="number" id="histAno" placeholder="Ex: 2018" required>
+                </div>
+            </div>
 
-    <div class="input-group">
-        <label>Resumo curto (aparece no card da linha do tempo)</label>
-        <input type="text" id="histResumo" placeholder="Resumo rápido do que aconteceu nesse dia..." required>
-    </div>
+            <div style="display: flex; gap: 10px;">
+                <div class="input-group" style="flex: 1;">
+                    <label>Era / Tag</label>
+                    <input type="text" id="histEra" placeholder="Ex: CAMILA, ROMANCE, C,XOXO" required>
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label>Cor da Tag</label>
+                    <input type="color" id="histCor" value="#2b39d2" style="height: 42px; padding: 2px;">
+                </div>
+            </div>
 
-    <div class="input-group">
-        <label>URL da Foto (opcional — aceita link do Google Drive)</label>
-        <input type="url" id="histFoto" placeholder="https://...">
-    </div>
+            <div class="input-group">
+                <label>Título (para o artigo)</label>
+                <input type="text" id="histTitulo" placeholder="Ex: Show no iHeartRadio Jingle Ball" required>
+            </div>
 
-    <div class="input-group">
-        <label>Artigo Completo (opcional — abre ao clicar em Ler Artigo)</label>
-        <textarea id="histArtigo" rows="4" placeholder="Escreva a matéria completa, curiosidades extras, setlist..." style="width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;"></textarea>
-    </div>
+            <div class="input-group">
+                <label>Resumo curto (aparece no card da linha do tempo)</label>
+                <input type="text" id="histResumo" placeholder="Resumo rápido do que aconteceu nesse dia..." required>
+            </div>
 
-    <button type="submit" class="btn-submit">Salvar no Hoje na História</button>
-</form>
-            
-            <div style="max-height: 350px; overflow-y: auto;">
-                <table style="width: 100%; border-collapse: collapse; text-align: left; color: #fff; font-size: 0.9rem;">
-                    <thead>
-                        <tr style="border-bottom: 1px solid #475569; background: rgba(255,255,255,0.05);">
-                            <th style="padding: 10px;">Nickname</th>
-                            <th style="padding: 10px;">E-mail / Telefone</th>
-                            <th style="padding: 10px;">Data de Cadastro</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminUserTableBody"></tbody>
-                </table>
+            <div class="input-group">
+                <label>URL da Foto (opcional — aceita link do Google Drive)</label>
+                <input type="url" id="histFoto" placeholder="https://...">
+            </div>
+
+            <div class="input-group">
+                <label>Artigo Completo (opcional — abre ao clicar em Ler Artigo)</label>
+                <textarea id="histArtigo" rows="4" placeholder="Escreva a matéria completa, curiosidades extras, setlist..." style="width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" id="btnSalvarHistoriaAdmin" class="btn-submit" style="flex: 2;">Salvar no Hoje na História</button>
+                <button type="button" id="btnCancelarEdicaoHistoria" onclick="cancelarEdicaoHistoria()" style="display: none; flex: 1; margin-top: 10px; background: #475569; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Cancelar Edição</button>
+            </div>
+        </form>
+
+        <!-- GERENCIADOR DE FICHAS EXISTENTES -->
+        <div style="margin-top: 25px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 15px;">
+            <h4 style="margin-bottom: 10px; color: #38bdf8;">🗂️ Editar ou Excluir Fichas Salvas</h4>
+            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <input type="text" id="filtroAdminHistMesDia" placeholder="MM-DD (ex: 12-13)" maxlength="5" style="flex: 1; padding: 9px 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;">
+                <button type="button" onclick="carregarFichasHistoriaAdmin()" style="padding: 9px 16px; background: #2b39d2; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Buscar Data</button>
+            </div>
+            <div id="listaFichasHistoriaAdmin" style="display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto;">
+                <p style="color: #64748b; font-size: 0.85rem;">Digite uma data (MM-DD) para listar e editar as fichas.</p>
             </div>
         </div>
+
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+        <h3 style="margin-bottom: 10px;">👥 Usuários Cadastrados</h3>
+        <div style="max-height: 300px; overflow-y: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; color: #fff; font-size: 0.9rem;">
+                <thead>
+                    <tr style="border-bottom: 1px solid #475569; background: rgba(255,255,255,0.05);">
+                        <th style="padding: 10px;">Nickname</th>
+                        <th style="padding: 10px;">E-mail / Telefone</th>
+                        <th style="padding: 10px;">Data de Cadastro</th>
+                        <th style="padding: 10px;">Acessos</th>
+                    </tr>
+                </thead>
+                <tbody id="adminUserTableBody"></tbody>
+            </table>
+        </div>
     </div>
+</div>
 
     <script src="script.js"></script>
 </body>
