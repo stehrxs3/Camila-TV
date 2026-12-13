@@ -2404,7 +2404,7 @@ function abrirPainelAdmin() {
     });
 }
 
-ffunction fecharAdminModal() {
+function fecharAdminModal() {
     const adminModal = document.getElementById("adminModal");
     if (adminModal) adminModal.style.display = "none";
 }
