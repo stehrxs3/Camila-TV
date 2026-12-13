@@ -2509,5 +2509,3 @@ window.carregarFichasHistoriaAdmin = carregarFichasHistoriaAdmin;
 window.prepararEdicaoHistoria = prepararEdicaoHistoria;
 window.cancelarEdicaoHistoria = cancelarEdicaoHistoria;
 window.excluirFichaHistoria = excluirFichaHistoria;
-    sincronizarSelectsHistoria();
-});
