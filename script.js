@@ -42,7 +42,7 @@ const listaDeVideos = [
         capa: "https://drive.google.com/file/d/1ID9G0SteQCO3Q3qrJ7tTWO0NL7RQ_VdN/view?usp=sharing",
         banner: "https://rollingstone.com.br/wp-content/uploads/2025/09/Camila-Cabello-The-Town-2025-foto-Ellen-Artie-02-1536x1024.jpg",
         descricao: "Apresentação inesquecível que marcou o encerramento oficial da Yours' C Tour com direito a violão em Ai Se Eu Te Pego, funk no palco e muita proximidade com os fãs na grade.",
-        videoUrl: " ",
+        videoUrl: " https://drive.google.com/file/d/14VgC6saKwAidhWpka3TlRvhvio8dXPZn/view?usp=drive_link",
         destaque: true,
         isVip: false
     },
@@ -54,7 +54,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlwvQSJ4ypl6knolhMiEE9Yahf1BB7xsImJBvrYG1ksg&s=10",
         banner: "https://www.summersonic.com/wp/wp-content/uploads/2025/08/005-196.jpg?v=1755512287",
         descricao: "Show que fechou a passagem da cantora pelo festival japonês com chave de ouro e entregou um dos momentos mais aclamados da edição.",
-        videoUrl: " ",
+        videoUrl: "https://drive.google.com/file/d/1P0VHYWdp7C_XX-4aSCZ4RVQYKwYrOXDr/view?usp=sharing ",
         destaque: false,
         isVip: false
     },
@@ -66,7 +66,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2rqjw7FC8dh-RgxdeOT3vnFRpVHHax0XPP-h-qcNS0w&s=10",
         banner: "https://media.gettyimages.com/id/2173487877/pt/foto/las-vegas-nevada-camila-cabello-performs-during-the-2024-iheartradio-music-festival-at.jpg?s=612x612&w=0&k=20&c=Tm4ZJmkXVqEa2AEQWhH96NxQlvLFJ4urW-voPR2nOVM=",
         descricao: "Apresentação marcante que trouxe a cantora de jaqueta de couro e botas peludas, remix de funk para Shameless e momentos de carinho com a plateia.",
-        videoUrl: " ",
+        videoUrl: "https://drive.google.com/file/d/1LrBfnhdQrIqtVt-AfXON1NPQ_PcpBSYq/view?usp=sharing ",
         destaque: false,
         isVip: false
     },
@@ -90,7 +90,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeYBYDVs2dYsWoja06ekRWwmUBi7RVGLJiFewt6aVC1A&s=10",
         banner: "https://images.impresa.pt/expresso/2024-06-24-camilacabelo_mundo_diegopadilha_rirlisboa2024_23jun-7269.jpg-ac3c7552/3x2/mw-694",
         descricao: "Show íconica no Parque do Tejo que marcou o primeiro show solo da cantora em Portugal e a estreia ao vivo das faixas do álbum C,XOXO.",
-        videoUrl: " ",
+        videoUrl: " https://drive.google.com/file/d/1q59XB8YsCXEqhIUchKTm8e7I5MTNHmUL/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -102,7 +102,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/1243121400/pt/foto/us-cuban-singer-camila-cabello-performs-on-the-main-stage-of-the-rock-in-rio-music-festival-at.jpg?s=612x612&w=0&k=20&c=KsZ1OTYNbFmsXhIsM2rrfGGTQMEx38LuukhsllYLomw=",
         banner: "https://media.gettyimages.com/id/1422667658/pt/foto/rio-de-janeiro-brazil-camila-cabello-performs-at-the-mundo-stage-during-the-rock-in-rio.jpg?s=612x612&w=0&k=20&c=Q5pZ2vHYsdYBIDJMg43v2xm-dKbMFuhsnsR1zfIQKTE=",
         descricao: "Apresentação histórica no Palco Mundo que enfrentou a chuva com Ai Preto ao lado de L7NNON, Hasta Los Dientes com María Becerra, bordões hilários em português e os maiores sucessos da era Familia.",
-        videoUrl: " ",
+        videoUrl: "https://drive.google.com/file/d/1mZhgVpD48lfwNrfqTTFdXIEIKG-amAgC/view?usp=sharing ",
         destaque: false,
         isVip: false
     },
@@ -126,7 +126,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/1342508806/pt/foto/new-york-new-york-camila-cabello-performs-onstage-during-global-citizen-live-new-york-on.jpg?s=612x612&w=0&k=20&c=27pfpGkkTwixJwCUIoALvhH99Gfb6wcP3frKX7zMO8M=",
         banner: "https://media.gettyimages.com/id/1235516869/pt/foto/new-york-ny-camila-cabello-at-global-citizen-live-on-september-25-2021-in-new-york-city.jpg?s=612x612&w=0&k=20&c=0rcdZV303rshiNf4CcbOqtgwuDqgJd8tK3uq6CqOFjM=",
         descricao: "Apresentação marcante no palco de Nova York que uniu grandes colaborações ao vivo, vocais impecáveis e hits globais.",
-        videoUrl: " ",
+        videoUrl: "https://drive.google.com/file/d/1HooNrxmYYwGrfNmSAV3ZkjynOur1fcSn/view?usp=sharing ",
         destaque: false,
         isVip: false
     },
@@ -150,7 +150,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/1193821355/pt/foto/new-york-new-york-camila-cabello-performs-onstage-during-iheartradios-z100-jingle-ball-2019.jpg?s=612x612&w=0&k=20&c=SuAV38TgPP8TNVep50ayatwwb9LpwEPnyIMwnmr1wbM=",
         banner: "https://media.gettyimages.com/id/1193821767/pt/foto/new-york-new-york-camila-cabello-performs-onstage-during-iheartradios-z100-jingle-ball-2019.jpg?s=612x612&w=0&k=20&c=K_DrlPmO1IDZecDEAOx3aRu3uXMeLbqHUw-QVuLLNtU=",
         descricao: "Apresentação inesquecível no lendário Madison Square Garden que celebrou o lançamento do álbum Romance com um figurino icônico de pérolas e látex.",
-        videoUrl: " ",
+        videoUrl: "https://drive.google.com/file/d/1WlIMxSbr23MvuWBK3DXxfb5WLo2_N7Kr/view?usp=sharing ",
         destaque: false,
         isVip: false
     },
@@ -162,7 +162,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/1177003039/pt/foto/las-vegas-nevada-camila-cabello-performs-at-t-mobile-arena-on-september-20-2019-in-las-vegas.jpg?s=612x612&w=0&k=20&c=QlDvVHM0FUt-fvVYJEgn2lGlao3SEeXJLe21cbDr_bU=",
         banner: "https://media.gettyimages.com/id/1176060717/pt/foto/las-vegas-nevada-camila-cabello-performs-onstage-during-the-2019-iheartradio-music-festival-at.jpg?s=612x612&w=0&k=20&c=hWKHIApRxAGL7jRlZR_K0dHq_nKSpFfZuGY2XYTtlvc=",
         descricao: "Show incrível na T-Mobile Arena que marcou as primeiras performances ao vivo de Shameless e Liar.",
-        videoUrl: " ",
+        videoUrl: "https://drive.google.com/file/d/1t1iFFHp_F7a13glV1E52ObknGh8CbAUy/view?usp=sharing ",
         destaque: false,
         isVip: false
     },
@@ -174,7 +174,7 @@ const listaDeVideos = [
        capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUW81XbZ89rLiMzMS1-bdEQYljqLsdgzf_pK-5U-EseQ&s=10 ",
        banner: " ",
        descricao: " ",
-       videoUrl: "https://drive.google.com/file/d/1VtakoSmmM8uOhHtHn7b1X3IIMpKvTO3F/view?usp=sharing",
+       videoUrl: "https://drive.google.com/file/d/16PiWLTCSMits6NzQioKY-KlfepQb5Vu6/view?usp=sharing",
        destaque: false,
        isVip: true,
   },
@@ -186,7 +186,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/1047445330/pt/foto/austin-tx-camila-cabello-performs-during-the-2018-austin-city-limits-music-festival-at-zilker.jpg?s=612x612&w=0&k=20&c=nY3iPoT_WLFGiwnzDttvhTh_TmPsL2W5FvkSvGE9Avc=",
         banner: "https://media.gettyimages.com/id/1047445328/pt/foto/austin-tx-camila-cabello-performs-during-the-2018-austin-city-limits-music-festival-at-zilker.jpg?s=612x612&w=0&k=20&c=7IOxaq0lDyf7fbETPEZ2r97tc4mG8xoN6XyKBJ-nPao=",
         descricao: "Apresentação inesquecível que levou a energia contagiante da Never Be the Same Tour para os palcos do Texas.",
-        videoUrl: " ",
+        videoUrl: "https://drive.google.com/file/d/1q5oXr65BqaAXDzIWxje0oMcPfa8Ong22/view?usp=sharing ",
         destaque: false,
         isVip: false
     },
@@ -198,7 +198,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/1085989112/photo/chicago-il-camila-cabello-performs-on-day-one-of-lollapalooza-at-grant-park-on-august-2-2018.jpg?s=612x612&w=0&k=20&c=MvlkMXOsp3eafqjiFNOgWLMK1umCjsatY4ej0wCmUIs=",
         banner: "https://media.gettyimages.com/id/1012311284/photo/chicago-il-camila-cabello-performs-at-lollapalooza-2018-in-grant-park-on-august-2-2018-in.jpg?s=612x612&w=0&k=20&c=YVczRSqjEMfj3Syxj9tZHu5Wn4aD-he_COZLZ92ke6Q=",
         descricao: "Show eletrizante que reuniu dançarinos, ritmos caribenhos em Inside Out e um lindo tributo a Elvis Presley.",
-        videoUrl: " ",
+        videoUrl: "https://drive.google.com/file/d/12sEa79w7sKmG_vuFmXFZ2XdbU5Tm-E4B/view?usp=sharing ",
         destaque: false,
         isVip: false
     },
@@ -222,7 +222,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/970340138/pt/foto/camila-cabello-on-stage-during-capitals-summertime-ball-with-vodafone-at-wembley-stadium-london.jpg?s=612x612&w=0&k=20&c=XzQ0O5L1055pStQ8EwZqpAs7syHIzyFBFIGAuEC3ClM=",
         banner: "https://metro.co.uk/wp-content/uploads/2018/06/sei_16179016.jpg?quality=90&strip=all",
         descricao: "Show inesquecível que abriu o festival no lotado Estádio de Wembley para 80 mil pessoas com os maiores sucessos do álbum Camila.",
-        videoUrl: "",
+        videoUrl: "https://drive.google.com/file/d/1oN_5bD8RtJgWJ6vwtgjOtSXU16sE_NSy/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -234,7 +234,7 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/962996256/pt/foto/swansea-wales-camila-cabello-performs-during-day-2-of-bbc-radio-1s-biggest-weekend-2018-held-at.jpg?s=612x612&w=0&k=20&c=gtJ8FfYJ4qDDlR12hDG6FkaeMMbLHAy_lcz6y_0bD-o=",
         banner: "https://media.gettyimages.com/id/963001974/pt/foto/swansea-wales-camila-cabello-performs-during-day-2-of-bbc-radio-1s-biggest-weekend-2018-held-at.jpg?s=612x612&w=0&k=20&c=fn4VdBtUD0NbtJkoK9MgBxjMLzVTnzcANdYvti4yI7Q=",
         descricao: "Apresentação marcante no palco principal de Gales que consagrou sua presença nos grandes festivais britânicos da era Camila.",
-        videoUrl: "",
+        videoUrl: "https://drive.google.com/file/d/1ljLF62TXqSpQJYfPP8TnAPFQ9sWG_fi1/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -246,7 +246,7 @@ const listaDeVideos = [
         capa: "https://www.billboard.com/wp-content/uploads/media/05-Camila-Cabello-lollapalooza-argentina-march-16-2018-billboard-1548.jpg?w=1280",
         banner: "",
         descricao: "Apresentação inesquecível no Parque O'Higgins onde a cantora superou atrasos e problemas técnicos para entregar um show épico com hits como Inside Out e Havana.",
-        videoUrl: " ",
+        videoUrl: " https://drive.google.com/file/d/1XkWEBWotTcN1EKQ9xnhLv5HYkT0KRQ6X/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -270,13 +270,12 @@ const listaDeVideos = [
         capa: "https://media.gettyimages.com/id/870318566/pt/foto/miami-fl-camila-cabello-performs-onstage-during-the-iheartradio-fiesta-latina-celebrating-our.jpg?s=612x612&w=0&k=20&c=2X-C0tgCPMFgLAp8EourmteU5xc1FZd150JamU0VUuw=",
         banner: "https://media.gettyimages.com/id/870316968/pt/foto/miami-fl-camila-cabello-performs-onstage-during-the-iheartradio-fiesta-latina-celebrating-our.jpg?s=612x612&w=0&k=20&c=CFSakseKeNi-LeDCb2ttb_9daDS4p_XM6K7dmjw5ECo=",
         descricao: "iHeartRadio Festa Latina em Miami.",
-        videoUrl: "",
+        videoUrl: "https://drive.google.com/file/d/1UwLgz4Q5f2pOGjXd8t6L_Se8pJPCjcsR/view?usp=sharing",
         destaque: false,
         isVip: true
     },
   
 //Performances//
-  
       {
         id: 21,
         titulo: "'Havana' Coachella",
