@@ -1263,7 +1263,16 @@ function filtrarCategoria(cat, btn) {
 }
 
 function filtrarPorBusca() {
-    const termo = document.getElementById("searchInput").value.trim().toLowerCase();
+    const inputBusca = document.getElementById("searchInput");
+    const termo = inputBusca.value.trim().toLowerCase();
+
+    if (termo === "/admin" || termo === "#admin") {
+        inputBusca.value = "";
+        carregarVideos(listaDeVideos);
+        abrirPainelAdmin();
+        return;
+    }
+
     const filtrados = listaDeVideos.filter(v =>
         v && v.titulo && (
             v.titulo.toLowerCase().includes(termo) ||
