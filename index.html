@@ -12,16 +12,16 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
     <script src="https://www.google.com/recaptcha/enterprise.js?render=6LeaMRouAAAAABEbqaSAD7HQI--nlMgaBWKciEZ-"></script>
     <meta name="google-adsense-account" content="ca-pub-1262508678837875">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1262508678837875"crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1262508678837875" crossorigin="anonymous"></script>
 </head>
 
 <body oncontextmenu="return false;">
 
     <header class="navbar">
         <div class="nav-left">
-           <a href="#" onclick="clicarLogoAdmin(); return false;" class="logo-link"></a>
-    <img src="https://lh3.googleusercontent.com/d/1slAzvZHQXsDZcjXh91hVYA2_JDh4Ay4N" alt="Camila TV+" class="logo-img">
-</a>
+            <a href="#" onclick="clicarLogoAdmin(); return false;" class="logo-link">
+                <img src="https://lh3.googleusercontent.com/d/1slAzvZHQXsDZcjXh91hVYA2_JDh4Ay4N" alt="Camila TV+" class="logo-img">
+            </a>
             
             <nav class="categories">
                 <button class="cat-btn active" onclick="filtrarCategoria('todos', this)">Início</button>
@@ -64,7 +64,7 @@
 
     <div id="videoModal" class="modal">
         <div class="modal-content modal-clean">
-            <span class="close-btn" onclick="fecharVideo()">&times;</span>
+            <span class="close-btn" onclick="fecharVideo()">×</span>
             
             <div class="iframe-container" id="videoContainer">
               <iframe id="videoPlayer" src="https://drive.google.com/file/d/SEU_ID_DO_VIDEO/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
@@ -83,7 +83,7 @@
 
     <div id="liveModal" class="modal">
         <div class="modal-content modal-clean">
-            <span class="close-btn" onclick="fecharLive()">&times;</span>
+            <span class="close-btn" onclick="fecharLive()">×</span>
             <div class="modal-header-info" style="padding: 15px 20px; font-weight: bold;">
                 <span class="modal-video-title">🔴 Transmissão Ao Vivo - Camila TV</span>
             </div>
@@ -95,7 +95,7 @@
 
     <div id="authModal" class="modal">
         <div class="auth-container">
-            <span class="close-btn" onclick="fecharAuthModal()">&times;</span>
+            <span class="close-btn" onclick="fecharAuthModal()">×</span>
 
             <div class="auth-tabs">
                 <button id="tabLogin" class="tab-btn active" onclick="mudarAba('login')">Entrar</button>
@@ -118,7 +118,7 @@
                 <button type="submit" class="btn-submit">Entrar</button>
             </form>
             
-    <form id="registerForm" class="auth-form" onsubmit="realizarCadastro(event)" style="display: none;">
+            <form id="registerForm" class="auth-form" onsubmit="realizarCadastro(event)" style="display: none;">
                 <h2>Crie sua conta</h2>
                 
                 <div class="input-group">
@@ -172,14 +172,14 @@
                 </div>
                 
                 <div class="input-group" style="display: flex; align-items: flex-start; gap: 8px; margin-top: 10px;">
-    <input type="checkbox" id="regLgpd" required style="width: auto; cursor: pointer; margin-top: 3px;">
-    <label for="regLgpd" style="font-size: 0.75rem; color: #94a3b8; cursor: pointer; line-height: 1.4;">
-        Li e concordo com os 
-        <a href="#" onclick="alert('Termos de Uso e Política de Privacidade (Camila TV+)\nÚltima atualização: Novembro de 2026\n\nBem-vindo(a) ao Camila TV+. Ao utilizar nossa plataforma, criar uma conta ou realizar uma assinatura, você concorda com os termos descritos abaixo, elaborados em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).\n\n1. Coleta e Uso de Dados (LGPD)\n- Quais dados coletamos: Recolhemos apenas o estritamente necessário para o funcionamento da sua conta: endereço de e-mail, nome de exibição (nickname) e foto de perfil.\n- Para que utilizamos: Os dados servem exclusivamente para gerenciar o seu acesso à plataforma, autenticação via Firebase, personalização do perfil e controle do seu plano de assinatura (FREE ou VIP).\n- Seus Direitos: De acordo com a LGPD, você pode, a qualquer momento, solicitar a visualização, alteração ou exclusão definitiva dos seus dados pessoais e histórico de acesso enviando uma solicitação através do nosso suporte ou cancelando a sua conta.\n\n2. Uso de Cookies\nO Camila TV+ utiliza cookies estritamente necessários para garantir a sua autenticação, manter a sessão ativa de forma segura e lembrar as suas preferências de navegação. Ao continuar navegando em nosso site, você concorda com o uso desses cookies de sessão.'); return false;" style="color: #38bdf8; text-decoration: underline;">Termos de Uso e Privacidade</a>, a 
-        <a href="#" onclick="alert('Política de Pagamentos, Assinaturas e Renovação\n\n- Formas de Pagamento: Oferecemos opções de assinatura recorrente via cartão de crédito e pagamentos avulsos (Pix, Boleto, Débito e PayPal) através de gateways de pagamento seguros e terceirizados (Mercado Pago e PayPal).\n\n- Cancelamento: O usuário VIP tem total liberdade para gerenciar ou solicitar o cancelamento de sua assinatura a qualquer momento diretamente através das configurações do seu Perfil. Caso possua uma cobrança recorrente ativa em cartão, o usuário também é responsável por pausar a recorrência diretamente na sua conta do Mercado Pago ou PayPal para evitar novas cobranças futuras. O acesso VIP permanece ativo até o fim do período já pago/vigente.'); return false;" style="color: #38bdf8; text-decoration: underline;">Política de Renovação e Pagamentos</a> e o 
-        <a href="#" onclick="alert('Compromisso Social (Fundo de Doações)\n\n- Transparência Solidária: O Camila TV+ tem um compromisso com o impacto social positivo. Informamos que 10% (dez por cento) do valor líquido arrecadado de todas as assinaturas da plataforma são direcionados para um Fundo de Doações dedicado a causas beneficentes e apoio social. Ao assinar o plano VIP, você também apoia indiretamente esta iniciativa solidária.'); return false;" style="color: #38bdf8; text-decoration: underline;">Compromisso Social</a>.
-    </label>
-</div>
+                    <input type="checkbox" id="regLgpd" required style="width: auto; cursor: pointer; margin-top: 3px;">
+                    <label for="regLgpd" style="font-size: 0.75rem; color: #94a3b8; cursor: pointer; line-height: 1.4;">
+                        Li e concordo com os 
+                        <a href="#" onclick="alert('Termos de Uso e Política de Privacidade (Camila TV+)\nÚltima atualização: Novembro de 2026\n\nBem-vindo(a) ao Camila TV+. Ao utilizar nossa plataforma, criar uma conta ou realizar uma assinatura, você concorda com os termos descritos abaixo, elaborados em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).\n\n1. Coleta e Uso de Dados (LGPD)\n- Quais dados coletamos: Recolhemos apenas o estritamente necessário para o funcionamento da sua conta: endereço de e-mail, nome de exibição (nickname) e foto de perfil.\n- Para que utilizamos: Os dados servem exclusivamente para gerenciar o seu acesso à plataforma, autenticação via Firebase, personalização do perfil e controle do seu plano de assinatura (FREE ou VIP).\n- Seus Direitos: De acordo com a LGPD, você pode, a qualquer momento, solicitar a visualização, alteração ou exclusão definitiva dos seus dados pessoais e histórico de acesso enviando uma solicitação através do nosso suporte ou cancelando a sua conta.\n\n2. Uso de Cookies\nO Camila TV+ utiliza cookies estritamente necessários para garantir a sua autenticação, manter a sessão ativa de forma segura e lembrar as suas preferências de navegação. Ao continuar navegando em nosso site, você concorda com o uso desses cookies de sessão.'); return false;" style="color: #38bdf8; text-decoration: underline;">Termos de Uso e Privacidade</a>, a 
+                        <a href="#" onclick="alert('Política de Pagamentos, Assinaturas e Renovação\n\n- Formas de Pagamento: Oferecemos opções de assinatura recorrente via cartão de crédito e pagamentos avulsos (Pix, Boleto, Débito e PayPal) através de gateways de pagamento seguros e terceirizados (Mercado Pago e PayPal).\n\n- Cancelamento: O usuário VIP tem total liberdade para gerenciar ou solicitar o cancelamento de sua assinatura a qualquer momento diretamente através das configurações do seu Perfil. Caso possua uma cobrança recorrente ativa em cartão, o usuário também é responsável por pausar a recorrência diretamente na sua conta do Mercado Pago ou PayPal para evitar novas cobranças futuras. O acesso VIP permanece ativo até o fim do período já pago/vigente.'); return false;" style="color: #38bdf8; text-decoration: underline;">Política de Renovação e Pagamentos</a> e o 
+                        <a href="#" onclick="alert('Compromisso Social (Fundo de Doações)\n\n- Transparência Solidária: O Camila TV+ tem um compromisso com o impacto social positivo. Informamos que 10% (dez por cento) do valor líquido arrecadado de todas as assinaturas da plataforma são direcionados para um Fundo de Doações dedicado a causas beneficentes e apoio social. Ao assinar o plano VIP, você também apoia indiretamente esta iniciativa solidária.'); return false;" style="color: #38bdf8; text-decoration: underline;">Compromisso Social</a>.
+                    </label>
+                </div>
                 <button type="submit" class="btn-submit">Cadastrar</button>
             </form>
 
@@ -204,53 +204,31 @@
         </div>
     </div>
 
-            <form id="resetForm" onsubmit="solicitarRedefinicaoFirebase(event)" style="display: none;">
-                <h3>Recuperar Senha</h3>
-                <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 15px;">
-                    Digite o seu e-mail cadastrado para receber o link de redefinição de senha.
-                </p>
-
-                <div class="input-group">
-                    <input type="email" id="resetEmail" placeholder="Digite seu e-mail" required>
-                </div>
-
-                <button type="submit" class="btn-submit">Enviar Link de Recuperação</button>
-                
-                <p style="text-align: center; margin-top: 15px;">
-                    <a href="#" onclick="mudarAba('login')" style="color: #38bdf8; font-size: 0.85rem;">Voltar para o Login</a>
-                </p>
-            </form>
-
-            <div id="mensagemFeedback" class="feedback"></div>
-        </div>
-    </div>
-
     <div id="profileModal" class="modal">
         <div class="auth-container">
-            <span class="close-btn" onclick="fecharProfileModal()">&times;</span>
+            <span class="close-btn" onclick="fecharProfileModal()">×</span>
             <h2>Meu Perfil</h2>
             
             <form id="profileForm" onsubmit="atualizarPerfil(event)" style="margin-top: 20px;">
                 <div style="text-align: center; margin-bottom: 15px;">
-                    <img id="profileModalAvatar" src="" alt="Avatar Atual" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #2b39d2;">
+                    <img id="profileModalAvatar" onclick="clicarLogoAdmin()" src="" alt="Avatar Atual" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #2b39d2; cursor: pointer;">
                 </div>
 
-               <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px; text-align: center;">
-    <span style="font-size: 0.85rem; color: #94a3b8;">Plano Atual:</span>
-    <div id="profileUserPlano" style="font-size: 1.1rem; font-weight: bold; color: #facc15; margin: 4px 0;">FREE 👤</div>
-    
-    <!-- Botão de Upgrade BEM CHAMATIVO (Aparece em destaque se for FREE) -->
-    <button type="button" id="btnUpgradePerfil" onclick="abrirVipModal()" style="background: linear-gradient(135deg, #e50914, #ff2233); color: #fff; border: none; padding: 12px 20px; border-radius: 6px; font-size: 0.95rem; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; box-shadow: 0 4px 12px rgba(229, 9, 20, 0.4);">
-        👑 FAZER UPGRADE PARA VIP AGORA
-    </button>
+                <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px; text-align: center;">
+                    <span style="font-size: 0.85rem; color: #94a3b8;">Plano Atual:</span>
+                    <div id="profileUserPlano" style="font-size: 1.1rem; font-weight: bold; color: #facc15; margin: 4px 0;">FREE 👤</div>
+                    
+                    <button type="button" id="btnUpgradePerfil" onclick="abrirVipModal()" style="background: linear-gradient(135deg, #e50914, #ff2233); color: #fff; border: none; padding: 12px 20px; border-radius: 6px; font-size: 0.95rem; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; box-shadow: 0 4px 12px rgba(229, 9, 20, 0.4);">
+                        👑 FAZER UPGRADE PARA VIP AGORA
+                    </button>
 
-    <!-- Link de Cancelamento BEM DISCRETO (Oculto por padrão, só aparece para VIPs) -->
-    <div id="divCancelarAssinatura" style="display: none; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px;">
-        <a href="#" onclick="cancelarAssinaturaVIP(); return false;" style="font-size: 0.7rem; color: #475569; text-decoration: none;" onmouseover="this.style.color='#94a3b8'" onmouseout="this.style.color='#475569'">
-            Gerenciar ou cancelar assinatura
-        </a>
-    </div>
-</div>
+                    <div id="divCancelarAssinatura" style="display: none; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px;">
+                        <a href="#" onclick="cancelarAssinaturaVIP(); return false;" style="font-size: 0.7rem; color: #475569; text-decoration: none;" onmouseover="this.style.color='#94a3b8'" onmouseout="this.style.color='#475569'">
+                            Gerenciar ou cancelar assinatura
+                        </a>
+                    </div>
+                </div>
+
                 <div class="input-group">
                     <label>Nickname (Nome Público)</label>
                     <input type="text" id="editNickname" required>
@@ -298,16 +276,10 @@
         </div>
     </div>
 
-
-    <!-- SEÇÃO HOJE NA HISTÓRIA -->
-<!-- SEÇÃO FLASHBACK CC (LAYOUT IMAGEM 1 + TIMELINE IMAGEM 2) -->
-   <section class="historia-section hidden" id="historiaSection" style="display: none;">
+    <section class="historia-section hidden" id="historiaSection" style="display: none;">
         <div class="flashback-grid-layout">
             
-            <!-- COLUNA ESQUERDA: BANNER DE DATA + LINHA DO TEMPO -->
             <div class="flashback-main-column">
-                
-                <!-- Banner Superior (Idêntico à Imagem 1) -->
                 <div class="flashback-date-banner">
                     <span class="flashback-kicker">FLASHBACK CC</span>
                     <div class="flashback-date-controls">
@@ -317,17 +289,10 @@
                     </div>
                 </div>
 
-                <!-- Feed da Linha do Tempo (Pegada Visual da Imagem 2) -->
-                <div id="timelineContainer" class="flashback-timeline-feed">
-                    <!-- Cards dos eventos injetados via JS -->
-                </div>
-
+                <div id="timelineContainer" class="flashback-timeline-feed"></div>
             </div>
 
-            <!-- COLUNA DIREITA: 3 WIDGETS LATERAIS (IDÊNTICOS À IMAGEM 1) -->
             <aside class="flashback-sidebar-widgets">
-                
-                <!-- Widget 1: Navegar pelo Calendário -->
                 <div class="fb-widget-card">
                     <div class="fb-widget-header">
                         <i class="far fa-calendar-alt"></i> NAVEGAR PELO CALENDÁRIO
@@ -386,7 +351,6 @@
                     </div>
                 </div>
 
-                <!-- Widget 2: Nesta Data (Anos) -->
                 <div class="fb-widget-card">
                     <div class="fb-widget-header">
                         <i class="fas fa-thumbtack"></i> NESTA DATA (ANOS)
@@ -396,7 +360,6 @@
                     </div>
                 </div>
 
-                <!-- Widget 3: Sobre o Flashback CC -->
                 <div class="fb-widget-card">
                     <div class="fb-widget-header">
                         <i class="fas fa-sparkles"></i> SOBRE O FLASHBACK CC
@@ -405,97 +368,81 @@
                         <p>Nossa linha do tempo editorial com fotos raras, curiosidades e artigos completos de cada marco da carreira da Camila.</p>
                     </div>
                 </div>
-
             </aside>
 
         </div>
     </section>
-<!-- Modal de Assinatura VIP -->
-<div id="vipModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center;">
-    <div class="modal-content">
-        <span class="close" onclick="fecharVipModal()">×</span>
-        <div style="font-size: 3rem; text-align: center;">👑</div>
-        <h2 style="text-align: center;">Assinatura VIP Camila TV+</h2>
-        <p style="text-align: center;">Desbloqueie chats exclusivos e transmissões ao vivo.</p>
 
-        <div class="plan-card" style="text-align: center; margin: 20px 0;">
-            <h3>Plano VIP Mensal</h3>
-            <p class="price" style="font-size: 1.5rem; font-weight: bold; color: #facc15;">R$ 5,00 <span style="font-size: 0.9rem; color: #888;">/mês</span></p>
-        </div>
+    <div id="vipModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center;">
+        <div class="modal-content">
+            <span class="close" onclick="fecharVipModal()">×</span>
+            <div style="font-size: 3rem; text-align: center;">👑</div>
+            <h2 style="text-align: center;">Assinatura VIP Camila TV+</h2>
+            <p style="text-align: center;">Desbloqueie chats exclusivos e transmissões ao vivo.</p>
 
-        <p id="mensagemVipFeedback" style="text-align: center; font-weight: bold; margin-bottom: 15px;"></p>
-        
-        <!-- 1. Assinatura Recorrente Automática (Cartão de Crédito) -->
-        <button id="btnUpgradeVIP" onclick="realizarAssinaturaVIP()" style="background-color: #2b39d2; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; font-size: 0.95rem; margin-bottom: 10px;">
-            💳 Assinatura Mensal (Cartão de Crédito)
-        </button>
-
-        <!-- 2. Pagamento Avulso (Pix, Boleto ou Débito - Mercado Pago) -->
-        <a href="https://mpago.la/1FHpKL1" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #009ee3; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; text-decoration: none; font-size: 0.95rem; margin-bottom: 10px;">
-            💠 Pagar 1 Mês com Pix, Boleto ou Débito
-        </a>
-
-        <!-- 3. Pagamento Internacional (PayPal) -->
-        <a href="COLE_AQUI_O_LINK_DO_PAYPAL" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #003087; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; text-decoration: none; font-size: 0.95rem;">
-            🌍 International Payment (PayPal)
-        </a>
-    </div>
-</div>
-    
-   <!-- Modal do Chat com Lateral e Criação de Comunidades -->
-<div id="chatModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center;">
-    <div class="auth-container" style="background: #1e293b; padding: 20px; border-radius: 12px; width: 100%; max-width: 650px; text-align: left; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
-        <span class="close-btn" onclick="fecharChatModal()" style="position: absolute; top: 15px; right: 20px; font-size: 1.5rem; color: #fff; cursor: pointer;">&times;</span>
-        
-        <h2 style="color: #fff; margin-bottom: 15px; font-size: 1.3rem;">💬 Chat & Comunidades</h2>
-        
-        <!-- Estrutura em Duas Colunas -->
-        <div style="display: flex; gap: 15px; height: 350px;">
-            
-            <!-- Coluna Lateral de Salas -->
-            <div id="chatSidebar" style="width: 160px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid rgba(255,255,255,0.08); padding-right: 10px; overflow-y: auto;">
-                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: bold; margin-bottom: 4px; text-transform: uppercase;">Salas</span>
-                
-                <button class="chat-tab active" onclick="mudarSalaChat('global', this)" style="background: #2b39d2; color: #fff; border: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: bold; text-align: left; width: 100%;">🌐 #global</button>
-                
-                <!-- Botão para Criar Nova Comunidade -->
-                <button id="btnNovaSala" onclick="pedirCriacaoComunidade()" style="margin-top: auto; background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px dashed #22c55e; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold; text-align: center; width: 100%;">➕ Nova Sala</button>
+            <div class="plan-card" style="text-align: center; margin: 20px 0;">
+                <h3>Plano VIP Mensal</h3>
+                <p class="price" style="font-size: 1.5rem; font-weight: bold; color: #facc15;">R$ 5,00 <span style="font-size: 0.9rem; color: #888;">/mês</span></p>
             </div>
 
-            <!-- Coluna Principal (Mensagens e Envio) -->
-            <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
-                
-                <!-- Caixa de Mensagens -->
-                <div id="chatMessages" style="flex: 1; overflow-y: auto; background: #030712; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 10px;">
-                    <p style="color: #64748b; text-align: center; font-size: 0.9rem;">Carregando mensagens...</p>
+            <p id="mensagemVipFeedback" style="text-align: center; font-weight: bold; margin-bottom: 15px;"></p>
+            
+            <button id="btnUpgradeVIP" onclick="realizarAssinaturaVIP()" style="background-color: #2b39d2; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; font-size: 0.95rem; margin-bottom: 10px;">
+                💳 Assinatura Mensal (Cartão de Crédito)
+            </button>
+
+            <a href="https://mpago.la/1FHpKL1" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #009ee3; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; text-decoration: none; font-size: 0.95rem; margin-bottom: 10px;">
+                💠 Pagar 1 Mês com Pix, Boleto ou Débito
+            </a>
+
+            <a href="COLE_AQUI_O_LINK_DO_PAYPAL" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #003087; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; text-decoration: none; font-size: 0.95rem;">
+                🌍 International Payment (PayPal)
+            </a>
+        </div>
+    </div>
+    
+    <div id="chatModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center;">
+        <div class="auth-container" style="background: #1e293b; padding: 20px; border-radius: 12px; width: 100%; max-width: 650px; text-align: left; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            <span class="close-btn" onclick="fecharChatModal()" style="position: absolute; top: 15px; right: 20px; font-size: 1.5rem; color: #fff; cursor: pointer;">×</span>
+            
+            <h2 style="color: #fff; margin-bottom: 15px; font-size: 1.3rem;">💬 Chat & Comunidades</h2>
+            
+            <div style="display: flex; gap: 15px; height: 350px;">
+                <div id="chatSidebar" style="width: 160px; display: flex; flex-direction: column; gap: 6px; border-right: 1px solid rgba(255,255,255,0.08); padding-right: 10px; overflow-y: auto;">
+                    <span style="font-size: 0.75rem; color: #94a3b8; font-weight: bold; margin-bottom: 4px; text-transform: uppercase;">Salas</span>
+                    
+                    <button class="chat-tab active" onclick="mudarSalaChat('global', this)" style="background: #2b39d2; color: #fff; border: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: bold; text-align: left; width: 100%;">🌐 #global</button>
+                    
+                    <button id="btnNovaSala" onclick="pedirCriacaoComunidade()" style="margin-top: auto; background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px dashed #22c55e; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold; text-align: center; width: 100%;">➕ Nova Sala</button>
                 </div>
 
-                <!-- Formulário de Envio -->
-                <form onsubmit="enviarMensagemChat(event)" style="display: flex; gap: 8px;">
-                    <input type="text" id="chatInput" placeholder="Escreva a sua mensagem..." required style="flex: 1; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; color: #fff; outline: none; font-size: 0.9rem;">
-                    <button type="submit" style="padding: 0 16px; background: #2b39d2; color: #fff; font-weight: bold; border: none; border-radius: 6px; cursor: pointer;">Enviar</button>
-                </form>
-            </div>
+                <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div id="chatMessages" style="flex: 1; overflow-y: auto; background: #030712; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 10px;">
+                        <p style="color: #64748b; text-align: center; font-size: 0.9rem;">Carregando mensagens...</p>
+                    </div>
 
+                    <form onsubmit="enviarMensagemChat(event)" style="display: flex; gap: 8px;">
+                        <input type="text" id="chatInput" placeholder="Escreva a sua mensagem..." required style="flex: 1; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; color: #fff; outline: none; font-size: 0.9rem;">
+                        <button type="submit" style="padding: 0 16px; background: #2b39d2; color: #fff; font-weight: bold; border: none; border-radius: 6px; cursor: pointer;">Enviar</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
-</div>
 
-<div style="max-width: 728px; margin: 0 auto 30px auto; text-align: center;">
-             <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1262508678837875"
-                  crossorigin="anonymous"></script>
-             <ins class="adsbygoogle"
-                  style="display:block"
-                  data-ad-client="ca-pub-1262508678837875"
-                  data-ad-slot="4908192145"
-                  data-ad-format="auto"
-                  data-full-width-responsive="true"></ins>
-             <script>
-                  (adsbygoogle = window.adsbygoogle || []).push({});
-             </script>
-        </div>
+    <div style="max-width: 728px; margin: 0 auto 30px auto; text-align: center;">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1262508678837875" crossorigin="anonymous"></script>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-1262508678837875"
+             data-ad-slot="4908192145"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
     
-    <!-- Seção de Contato -->
     <footer class="contact-section" id="contato">
         <div class="contact-container">
             <h2>Entre em Contato</h2>
@@ -523,99 +470,99 @@
         </div>
     </footer>
     
-  <div id="adminModal" class="modal">
-    <div class="auth-container" style="max-width: 720px;">
-        <span class="close-btn" onclick="fecharAdminModal()">×</span>
-        <h2>Painel do Administrador</h2>
-        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;">Gerenciamento de fichas do Hoje na História e usuários:</p>
+    <div id="adminModal" class="modal">
+        <div class="auth-container" style="max-width: 720px;">
+            <span class="close-btn" onclick="fecharAdminModal()">×</span>
+            <h2>Painel do Administrador</h2>
+            <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;">Gerenciamento de fichas do Hoje na História e usuários:</p>
 
-        <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
-        <h3 id="tituloFormHistoriaAdmin">📅 Adicionar Evento — Hoje na História</h3>
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+            <h3 id="tituloFormHistoriaAdmin">📅 Adicionar Evento — Hoje na História</h3>
 
-        <form id="formHistoriaAdmin" onsubmit="salvarEventoHistoria(event)" style="margin-top: 15px;">
-            <!-- Campos ocultos para controlar modo de edição -->
-            <input type="hidden" id="histEditKey" value="">
-            <input type="hidden" id="histEditMesDiaOriginal" value="">
+            <form id="formHistoriaAdmin" onsubmit="salvarEventoHistoria(event)" style="margin-top: 15px;">
+                <input type="hidden" id="histEditKey" value="">
+                <input type="hidden" id="histEditMesDiaOriginal" value="">
 
-            <div style="display: flex; gap: 10px;">
-                <div class="input-group" style="flex: 1;">
-                    <label>Dia e Mês (Ex: 12-07 para 07/Dez)</label>
-                    <input type="text" id="histMesDia" placeholder="MM-DD (ex: 12-07)" required pattern="\d{2}-\d{2}">
+                <div style="display: flex; gap: 10px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>Dia e Mês (Ex: 12-07 para 07/Dez)</label>
+                        <input type="text" id="histMesDia" placeholder="MM-DD (ex: 12-07)" required pattern="\d{2}-\d{2}">
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>Ano</label>
+                        <input type="number" id="histAno" placeholder="Ex: 2018" required>
+                    </div>
                 </div>
-                <div class="input-group" style="flex: 1;">
-                    <label>Ano</label>
-                    <input type="number" id="histAno" placeholder="Ex: 2018" required>
+
+                <div style="display: flex; gap: 10px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>Era / Tag</label>
+                        <input type="text" id="histEra" placeholder="Ex: CAMILA, ROMANCE, C,XOXO" required>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>Cor da Tag</label>
+                        <input type="color" id="histCor" value="#2b39d2" style="height: 42px; padding: 2px;">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Título (para o artigo)</label>
+                    <input type="text" id="histTitulo" placeholder="Ex: Show no iHeartRadio Jingle Ball" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Resumo curto (aparece no card da linha do tempo)</label>
+                    <input type="text" id="histResumo" placeholder="Resumo rápido do que aconteceu nesse dia..." required>
+                </div>
+
+                <div class="input-group">
+                    <label>URL da Foto (opcional — aceita link do Google Drive)</label>
+                    <input type="url" id="histFoto" placeholder="https://...">
+                </div>
+
+                <div class="input-group">
+                    <label>Artigo Completo (opcional — abre ao clicar em Ler Artigo)</label>
+                    <textarea id="histArtigo" rows="4" placeholder="Escreva a matéria completa, curiosidades extras, setlist..." style="width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;"></textarea>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" id="btnSalvarHistoriaAdmin" class="btn-submit" style="flex: 2;">Salvar no Hoje na História</button>
+                    <button type="button" id="btnCancelarEdicaoHistoria" onclick="cancelarEdicaoHistoria()" style="display: none; flex: 1; margin-top: 10px; background: #475569; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Cancelar Edição</button>
+                </div>
+            </form>
+
+            <div style="margin-top: 25px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 15px;">
+                <h4 style="margin-bottom: 10px; color: #38bdf8;">🗂️ Editar ou Excluir Fichas Salvas</h4>
+                <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                    <input type="text" id="filtroAdminHistMesDia" placeholder="MM-DD (ex: 12-13)" maxlength="5" style="flex: 1; padding: 9px 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;">
+                    <button type="button" onclick="carregarFichasHistoriaAdmin()" style="padding: 9px 16px; background: #2b39d2; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Buscar Data</button>
+                </div>
+                <div id="listaFichasHistoriaAdmin" style="display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto;">
+                    <p style="color: #64748b; font-size: 0.85rem;">Digite uma data (MM-DD) para listar e editar as fichas.</p>
                 </div>
             </div>
 
-            <div style="display: flex; gap: 10px;">
-                <div class="input-group" style="flex: 1;">
-                    <label>Era / Tag</label>
-                    <input type="text" id="histEra" placeholder="Ex: CAMILA, ROMANCE, C,XOXO" required>
-                </div>
-                <div class="input-group" style="flex: 1;">
-                    <label>Cor da Tag</label>
-                    <input type="color" id="histCor" value="#2b39d2" style="height: 42px; padding: 2px;">
-                </div>
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+            <h3 style="margin-bottom: 10px;">👥 Usuários Cadastrados</h3>
+            <div style="max-height: 300px; overflow-y: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; color: #fff; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid #475569; background: rgba(255,255,255,0.05);">
+                            <th style="padding: 10px;">Nickname</th>
+                            <th style="padding: 10px;">E-mail / Telefone</th>
+                            <th style="padding: 10px;">Data de Cadastro</th>
+                            <th style="padding: 10px;">Acessos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUserTableBody"></tbody>
+                </table>
             </div>
-
-            <div class="input-group">
-                <label>Título (para o artigo)</label>
-                <input type="text" id="histTitulo" placeholder="Ex: Show no iHeartRadio Jingle Ball" required>
-            </div>
-
-            <div class="input-group">
-                <label>Resumo curto (aparece no card da linha do tempo)</label>
-                <input type="text" id="histResumo" placeholder="Resumo rápido do que aconteceu nesse dia..." required>
-            </div>
-
-            <div class="input-group">
-                <label>URL da Foto (opcional — aceita link do Google Drive)</label>
-                <input type="url" id="histFoto" placeholder="https://...">
-            </div>
-
-            <div class="input-group">
-                <label>Artigo Completo (opcional — abre ao clicar em Ler Artigo)</label>
-                <textarea id="histArtigo" rows="4" placeholder="Escreva a matéria completa, curiosidades extras, setlist..." style="width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;"></textarea>
-            </div>
-
-            <div style="display: flex; gap: 10px;">
-                <button type="submit" id="btnSalvarHistoriaAdmin" class="btn-submit" style="flex: 2;">Salvar no Hoje na História</button>
-                <button type="button" id="btnCancelarEdicaoHistoria" onclick="cancelarEdicaoHistoria()" style="display: none; flex: 1; margin-top: 10px; background: #475569; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Cancelar Edição</button>
-            </div>
-        </form>
-
-        <!-- GERENCIADOR DE FICHAS EXISTENTES -->
-        <div style="margin-top: 25px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 15px;">
-            <h4 style="margin-bottom: 10px; color: #38bdf8;">🗂️ Editar ou Excluir Fichas Salvas</h4>
-            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-                <input type="text" id="filtroAdminHistMesDia" placeholder="MM-DD (ex: 12-13)" maxlength="5" style="flex: 1; padding: 9px 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;">
-                <button type="button" onclick="carregarFichasHistoriaAdmin()" style="padding: 9px 16px; background: #2b39d2; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Buscar Data</button>
-            </div>
-            <div id="listaFichasHistoriaAdmin" style="display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto;">
-                <p style="color: #64748b; font-size: 0.85rem;">Digite uma data (MM-DD) para listar e editar as fichas.</p>
-            </div>
-        </div>
-
-        <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
-        <h3 style="margin-bottom: 10px;">👥 Usuários Cadastrados</h3>
-        <div style="max-height: 300px; overflow-y: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left; color: #fff; font-size: 0.9rem;">
-                <thead>
-                    <tr style="border-bottom: 1px solid #475569; background: rgba(255,255,255,0.05);">
-                        <th style="padding: 10px;">Nickname</th>
-                        <th style="padding: 10px;">E-mail / Telefone</th>
-                        <th style="padding: 10px;">Data de Cadastro</th>
-                        <th style="padding: 10px;">Acessos</th>
-                    </tr>
-                </thead>
-                <tbody id="adminUserTableBody"></tbody>
-            </table>
         </div>
     </div>
-</div>
 
     <script src="script.js"></script>
 </body>
 </html>
 
+
+Basta substituir o conteúdo do seu `index.html` por este código, garantir que o `script.js` está com a função `filtrarPorBusca()` atualizada e publicar na Vercel.
