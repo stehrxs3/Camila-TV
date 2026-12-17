@@ -756,7 +756,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGb2wso5s2-u07oV1xoZCvU6onmN6SK49n0byCb-sRMQ&s=10",
         banner: "",
         descricao: "Assista à performance oficial de I'll Be Home For Christmas por Camila Cabello na Casa Branca, apresentação marcante para o especial Spirit of the Season acompanhada por um talentoso grupo mariachi.",
-        videoUrl: "https://drive.google.com/file/d/1TboPic_6IBXPabouGhcdlkIAudnddC4e/view?usp=sharing",
+        videoUrl: " https://drive.google.com/file/d/1fs3n57N73Ts9DBV1JpdOZPopPPkGjTcz/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -768,7 +768,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_20ARKLXMFBM9jVwRV1Czr1yZdhZTf_i1JTLh1uDF-g&s=10",
         banner: "",
         descricao: "Assista à performance especial de I'll Be Home For Christmas de Michael Bublé com Camila Cabello, dueto acolhedor e sofisticado gravado para o especial de fim de ano em Nova York.",
-        videoUrl: "https://drive.google.com/file/d/1xE1TVpVnqKxSRlSeUsqunsI1dmrJVVc3/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1KSuXJgbHOSmqHsSbKkNzvF6i13ccfxyq/view?usp=sharing ",
         destaque: false,
         isVip: false
     },
@@ -781,7 +781,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0Qmdg0Zk75Cl8WWYyrKCG-R_fpVY0H0IlifLFse68rg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Million to One, hino de força e determinação que traz cenas marcantes da cantora no papel principal do filme Cinderella.",
-        videoUrl: "https://drive.google.com/file/d/13VRJKqkldob9OFN5JVaS585d7SIvBDqH/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1xUi5bdIiDPxaKSwgcDwXCRHVXolBJuba/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -793,7 +793,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSO8k-IIUr4tb4CU-7Bhm8HEQyBDyfTx94SEwBSiTVtJQ&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Don't Go Yeto, vídeo aclamado que deu a largada na era FAMILIA com uma celebração calorosa das raízes culturais da cantora.",
-        videoUrl: "https://drive.google.com/file/d/1WRR6QT3Scy_YLRcUnXhBdDS-n0nprQJs/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1ySvWCArnS-f5aFY1HZPvTd8g2dqZvN_X/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -805,7 +805,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgmQ_zCPsx0YX0bu-v2U85HkY-bi23Isc2BLw8Zvvg7g&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de First Man, clipe comovente e intimista que abre o arquivo de memórias de família para homenagear o primeiro grande amor de sua vida.",
-        videoUrl: "https://drive.google.com/file/d/1mNSKOzZMgfIzLiZaHDVyvNlv6a1S9y9T/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1t47WZsSRJ0jMvdazqETYfE1a3gAeDv0b/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -817,7 +817,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3DqG7xiy9ezr9LhYUGDSJJ2a9b8SYTaLP2yjowBh1Yg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de My Oh My, superprodução ambientada na era de ouro de Hollywood que acompanha uma atriz de cinema mudo em busca de papéis mais ousados.",
-        videoUrl: "https://drive.google.com/file/d/1OmcOOHEpyzUriz6ICeDjn14nszl3oID-/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1IedmW_ZK6_4bDnLSptPFvRctuXoOG0MG/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -829,7 +829,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxzA7GVXN3kJx4mnuVMgJoQ-KGNlLxCPRnBj2H3zEr3g&s",
         banner: "",
         descricao: "Assista à performance oficial de Rockin' Around the Christmas Tree de Kacey Musgraves com Camila Cabello, dueto natalino contagiante que uniu duas grandes vozes do pop e do country.",
-        videoUrl: "https://drive.google.com/file/d/1NeOfc1vjRjaqgpUc1nVZt1zCluKp12jj/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1f_90_IP3qDKKdVJxOMNWDIsRMZKkQeVF/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -841,7 +841,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9nbwLtdhagnX2BTPfLVVYYc3Xns0c9jj8QCT9Ga7fSw&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Living Proof, produção etérea e poética inspirada em elementos mitológicos e telas renascentistas.",
-        videoUrl: "https://drive.google.com/file/d/1YPG1FYtX66mwnf1UJF8t5N9-WUKtaLr8/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1RohKz6KTPD9KMvRBdTuE0Ch-5OmmG_Fz/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -853,7 +853,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0YVBWXGG1bYtkwYOSvSXQS88cFLybAFcufc3lo7H7KQ&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de South of the Border, curta-metragem divertido no estilo filme de espionagem repleto de reviravoltas, perseguições e um valioso colar em jogo.",
-        videoUrl: "https://drive.google.com/file/d/1r-mCH3wswTZHgytYwHS3iFYjciXiYQNS/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1WCQb-W5FP_7GAqLgpxOvgq78AANL-fS4/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -865,7 +865,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpqlxFbYu2rFYVQUL3vm1muV1ArI1DK-BF6yfiYvPu5g&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Liar, curta-metragem divertido e surrealista onde a cantora fica presa em um ciclo hilário de pesadelos cada vez que tenta negar seus sentimentos",
-        videoUrl: "https://drive.google.com/file/d/1WFzCyQGMv8V-CDFQydzZ_IpYqHOXNxoc/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1jqffr0HUzeC295U8sKK2J4lTjJhY-G2E/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -877,7 +877,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTZ4YgBVVroFcSvx-bM_yeDk-oZUJJuBzaR4sbdMX_ZA&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Shameless, lançamento eletrizante que deu o pontapé inicial na era Romance com visuais marcantes e muita intensidade.",
-        videoUrl: "https://drive.google.com/file/d/1gqTQbExCZdqufpmwCYe7uiuQ75gmvC7h/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/15ytl5wpXC_bujckjBJIiid5Rc7bwXgHf/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -889,7 +889,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyMN_1VZq8WxMUzwYytBd-phQ0xOiBo3LwEk9Wr-kuyA&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Find U Again, produção estilizada no estilo neo-noir que traz a cantora disfarçada em um clube noturno fugindo de caçadores de recompensa.",
-        videoUrl: "https://drive.google.com/file/d/1JIdo6QxEEQadM-0VLkmnFODra2Dsi6qs/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1LTUcTybupleVNCNXqwXIIk9ijV7s0Etx/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -901,7 +901,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJeNPgjNHHlXiaebjJ8hiokJlHM_HNfhcu-SyXQoU41g&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Señorita, vídeo icônico premiado no MTV VMA que se tornou uma das produções mais marcantes da videografia pop recente.",
-        videoUrl: "https://drive.google.com/file/d/1xqRIjKzy2pwf_AYKSmKiddeFxwljq-I4/view?usp=sharing",
+        videoUrl:   "https://drive.google.com/file/d/1NCUjMCsL04n3PNGgEd-wYVGiGgGDE-Ct/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -913,7 +913,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBytcX_E3x4WtvyKqdgpHZx4Y11ZPDic0t1LaFRuIb0g&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Mi Persona Favorita, colaboração inesquecível e premiada no Latin GRAMMY que homenageia as conexões reais da vida.",
-        videoUrl: "https://drive.google.com/file/d/1ims21fIRj9V6V2W5Yi-xDzhLJVKxI6l1/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1egfwRzdfSzonR8T8zsVh0sJjBgbxqqUL/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -925,7 +925,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOLl-sJmhWKhMdT6_wuZO-N06wiTkR1vBAH1cbzTJYPg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Consequences (orchestral), vídeo cinematográfico aclamado pela crítica que entregou uma das interpretações mais vulneráveis da videografia da cantora.",
-        videoUrl: "https://drive.google.com/file/d/1lCWbsGFsmNN4b0V6w855d3hnPjQ5wnTy/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1HKH5_a0PFoUD0oKQqvzl8Qr74ltJpEsy/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -937,7 +937,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmb_u6Yp2tuhlsDEQD1EY3bqguoMoiIwLPY2FghiZFsg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Beautiful de Bazzi, vídeo elegante e atemporal que entregou um dos visuais mais encantadores da videografia da cantora em 2018.",
-        videoUrl: "https://drive.google.com/file/d/18hxKyGF69SP_eeEGUBBtARMByCbKRnzk/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1rnoy-bI0tOa8_dJmyX_StmZqPZmEkglb/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -949,7 +949,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXaPNCgQMKo37N0Lfnic_TqSzpdL7LnMjaN35-QiPc6A&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Never Be the Same, visual marcante e apaixonante do álbum CAMILA que consolidou o estilo conceitual da cantora.",
-        videoUrl: "https://drive.google.com/file/d/1XoMP9qQ4qCbM6FEoWzGqlruL3V9grDia/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1Mut5JXLaQY4-ly7XTZvGytZSzkMTYzOn/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -961,7 +961,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1wKPMzKXh-kg7r2BEQ7XtBRcs_PA9a32JRWGReriFaA&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Almost Like Praying de Lin-Manuel Miranda e artistas pela ajuda a Porto Rico, projeto emocionante que reúne Camila Cabello e grandes nomes da música em uma homenagem cheia de esperança.",
-        videoUrl: "https://drive.google.com/file/d/1syhOIMlATWe0C_V7ENNxHbCxFynz6oOB/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1QMH0NtsFPC9wQu2sNPiPnz9ZWptMSrJ8/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -973,7 +973,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSztPE9Ph-FAPUq0NdPA2vr-Klc1ygs5UDD5A0OKNrBOQ&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Havana de Camila Cabello com Young Thug, maior fenômeno de sua videografia que conquistou bilhões de visualizações e o prêmio de Clipe do Ano no MTV VMA.",
-        videoUrl: "https://drive.google.com/file/d/1pD8ELxX-WXNGaGxN3ZCm6EsOAf5YQuWU/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/13Hwh5aj8zWPyqEQFY6NPX11_2Z6LVSvA/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -985,7 +985,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa7locrRYaRTzE7SOo8pW2mKWnrs5_GZzfB1ypQeW7qw&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Know No Better, produção contagiante que acompanha os sonhos de um jovem dançarino em meio a coreografias dinâmicas e muita energia.",
-        videoUrl: "https://drive.google.com/file/d/1O6TAiBJesUzXXadyk5jtklYkeW8ddOb-/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1xuuPT9LohX1_tLTXM4uexfrDaDSeR858/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -997,7 +997,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhHcOG1n5FTFL_At4d-NZ5w2PMSTuzp006Olc7YSJ2iw&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Crying in the Club de Camila Cabello, marco histórico que deu o pontapé inicial em sua carreira solo com vocais poderosos e um conceito visual marcante.",
-        videoUrl: "https://drive.google.com/file/d/1ZZJ7bPDC-lUvy1ldJgOlE0H-F8bc0S1l/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1fOofkszWD3nW-h8L8CMGc9NbS8MYDZOa/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1009,7 +1009,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqQ6DVmnHMfxbcnRgXTqQ_hetMUE2PXfgU2o8tQVNGeg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Hey Ma, produção vibrante gravada nas ruas de Havana que celebra a cultura latina como tema do filme Velozes & Furiosos 8.",
-        videoUrl: "https://drive.google.com/file/d/1_0TrztzPJ7ssYOJ5Gl22qeCaQDROCrEo/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1cmmePmZO5WgCeCY-PocE8ESbMuYkTKvC/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1021,7 +1021,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgK8-nXSL9oDA972EG9_dX8KuVGLQilZf_ODAiGz35ow&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Bad Things, grande marco na transição solo da cantora que dominou as paradas mundiais com uma estética marcante.",
-        videoUrl: "https://drive.google.com/file/d/1AAtC_cg6ElX5VA-fJgSpPxBPefzS2k6y/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/11CBbMUhIKpSFkGdtu7ClGL7c_h9MW6l4/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1033,7 +1033,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOmOEhxTpHjDELPBhCTKcAdNpVpbbYGQB-oM_aZL9AjA&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de I Know What You Did Last Summer, vídeo que conquistou as paradas mundiais e entregou um dos momentos visuais mais aclamados de 2015.",
-        videoUrl: "https://drive.google.com/file/d/19tGaN1h1DKotf3f0UhkuEVYaGCoqFloP/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1E76a237tWJU6gl16pOKXZRFCe7lXAHGW/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1045,7 +1045,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ48pyhXSDDKV2ZylxKM1wxmIRRx2TvO9WfnUvCb5rE8g&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de That's My Girl, hino de coragem que marcou a reta final da formação original do grupo com um conceito visual cinematográfico.",
-        videoUrl: "https://drive.google.com/file/d/1zvZcxBFdebT8brsvIn7_8GkvotaZ-QyL/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1D8GdIpb4jPyovsLeBSTrMKGNlQ8k1S0e/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1057,7 +1057,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxnPOOssB9LReiJpV9mfwFe9tqNt_fnYPcztB2q_Rv1Q&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de All in My Head (Flex), produção solar e vibrante marcada por rochas à beira-mar, figurinos praianos estilosos e uma atmosfera praiana inesquecível.",
-        videoUrl: "https://drive.google.com/file/d/1sXXzTKqKVolz4vuVfIkWpHEZC8YX4kN3/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1E6qzCrY-BwYGAIN7RvNadOFudN__KHdW/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1069,7 +1069,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnm7ujX2bQf0nYRzzypoM3hPUjUy8wjdKOMJYSGpP1jg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Work from Home, produção histórica e sensual que conquistou bilhões de visualizações ao transformar ferramentas de construção e retroescavadeiras em um cenário pop inesquecível.",
-        videoUrl: "https://drive.google.com/file/d/1fxQmbxvgkQ0p5EBp985SiblPmVZkU8QU/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1wmhDDHfQt-e1WykHIVSJoSOGvY3UAKPd/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1081,7 +1081,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZrEQuyNhyA7S5yAY0OIQyPacvZ6uyE8oYVs21kSF9aQ&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de I'm in Love with a Monster, produção divertida e vintage inspirada nos anos 1940 que integra a trilha sonora oficial do filme Hotel Transilvânia 2",
-        videoUrl: "https://drive.google.com/file/d/1mVlYc8XWf2HvR_lS-DEV_RhwYNDg0wAt/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/10dieQJr_zAlL_Ww5mqhoLAb5BVqKQGwM/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1093,7 +1093,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD4MeKeWEpaz4CBhYyw63FLZcUQHe6c2-IgFpxYhqECg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Worth It, vídeo que marcou uma virada histórica na videografia da cantora e consagrou um dos maiores hinos pop da década.",
-        videoUrl: "https://drive.google.com/file/d/1t3bAHLs2hpzT3_exi5sRkxJhoii0t1Kp/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1Ksru6qGX3m72cxZy6AjzFHlUl376l_yG/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1105,7 +1105,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKCsbMs86BIe3FmvvGjPZbigt6e-kOSQJQea8SCbhwKQ&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de All I Want for Christmas Is You, vídeo especial que marcou o repertório comemorativo da cantora e entregou um momento visual inesquecível para os fãs.",
-        videoUrl: "https://drive.google.com/file/d/1Wex1WQ-3C8M3NLo1N70ihYVOYGD1crmK/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1xihww1qWvK14Le0nHRWquJeXsxw66R2k/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1117,7 +1117,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdeIifN3OSn7o2KJPF7-vjqXNRMz2QUO5Dj7o4DLJZlw&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Sledgehammer, vídeo que marcou uma das fases mais aclamadas da videografia do grupo e entregou momentos visuais inesquecíveis.",
-        videoUrl: "https://drive.google.com/file/d/1q7-eCQNd0JCargN9kXsI7RgTuwilaPMx/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1jXc2vpFShb-XNJYVl5YHbEmLF8iP_zK5/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1129,7 +1129,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzf3lVoY8HTDF8-Xp_5ddGwMUQRKsF-w2BGD7UmMRtuA&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de BO$$, produção estilizada e poderosa que consagrou um dos hinos de empoderamento mais icônicos do pop dos anos 2010.",
-        videoUrl: "https://drive.google.com/file/d/1arjNufXgWcQ8bpw2utkImzjFSHnY-4Zk/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1tbHUEZ1Srti8CZIBknHJzOlQwEmRed8M/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1141,7 +1141,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvgCsjOppRDwROc8b1UI7uK02mKtHEUIF2UHVRF06m-w&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Me & My Girls, vídeo que marcou os primeiros passos da videografia da cantora e entregou um dos momentos mais marcantes da era de estreia.",
-        videoUrl: "https://drive.google.com/file/d/1dg_G4L95BKOnjscS2J7dWKC2M26dpHwy/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1IedmW_ZK6_4bDnLSptPFvRctuXoOG0MG/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -1153,7 +1153,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxhjnpVp_CcB-MtTfzmAyllsBqqA2FUjGGvW3ZvmNWAw&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Miss Movin' On, marco inicial da videografia de Camila Cabello que traz o grupo em um parque de diversões superando desilusões amorosas com um visual vibrante dos anos 2010.",
-        videoUrl: "https://drive.google.com/file/d/1-qka8_gFCLfOC73sEYJ8OytLdd7TaQ3_/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1WZ8tipgRf_J0dYnSNoDfpOvN93ZUxriH/view?usp=sharing",
         destaque: false,
         isVip: false
     },
