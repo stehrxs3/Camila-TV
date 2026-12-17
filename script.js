@@ -1301,7 +1301,8 @@ function configurarDestaque() {
     if (!destaque) return;
     videoDestaqueAtual = destaque;
 
-    document.getElementById("heroBanner").style.backgroundImage = `url('${destaque.banner || destaque.capa}')`;
+    const imagemBanner = converterImagemDrive(destaque.banner || destaque.capa);
+    document.getElementById("heroBanner").style.backgroundImage = `url('${imagemBanner}')`;
     document.getElementById("heroTitle").innerText = destaque.titulo || "";
     document.getElementById("heroDesc").innerText = destaque.descricao || "";
     document.getElementById("heroBadge").innerText = destaque.categoria || "EM DESTAQUE";
