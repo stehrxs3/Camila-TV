@@ -636,7 +636,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpAxHb_OWNZ-OPRFfw9SKV1KuGt999P0EEmPzjTeuWMw&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de GODSPEED de Camila Cabello, vídeo carregado de simbolismo e estética melancólica que encerra um dos capítulos mais visuais da cantora.",
-        videoUrl: "https://drive.google.com/file/d/1VCuqHfxLOCTFyf2wg__3huFHMi6sqMb3/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1m-HNqyd_pUOnYYy80WJB3k-UoRH9OgZe/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -648,7 +648,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsb3R-UCZSErMApwYoAU1pAtesEZJZctO8i5FYFVepEg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Chanel No.5, produção minimalista e magnética que destaca uma performance de dança hipnotizante no universo estético do C,XOXO.",
-        videoUrl: "https://drive.google.com/file/d/1LL_sjFFWgS0snXyvNW5OzAcjBVIwACZM/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1gtiRSkLblwQPV55MvrIXIc8GYi9i8BBW/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -660,7 +660,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW_uLijIbJtKw42OSKYqRG6DtBgfrjdd2lc_JgZHUGIg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de HE KNOWS, produção vibrante e cheia de atitude que acompanha uma noite inesquecível de festa e sedução pelas ruas de Miami.",
-        videoUrl: "https://drive.google.com/file/d/1Rd-0owGOENLdtFC5xNe0DuUY6e8XJUk_/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1D4QVShfvTPN9PEprYKuTykl9y0TmARgi/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -672,7 +672,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWZq840y2E8DGZh6yU5Z0-bdxkBs9Uh0sZFf2lbF0RaQ&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de I LUV IT, produção caótica, futurista e eletrizante que marca a transição ousada da cantora para a era C,XOXO.",
-        videoUrl: "https://drive.google.com/file/d/1fatcrG-1q_jJiPOAvaZJIWeAEWENjElK/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1xd-SGvhSmsiXNHI8SW9z6BOTquOBWg8E/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -684,7 +684,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA7nA9yuJXHeDvNZTJq_haxRa-BLUrYkCO8XAiFnp3Lg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Ambulancia, vídeo esteticamente único que marcou um dos grandes encontros da música latina em 2023.",
-        videoUrl: "https://drive.google.com/file/d/17ZEUHv92imNKtO-RqiLuqoIMJcLdfq2c/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1V7DKhRUPXCMcYteCgcBkmxcgS8PQovP3/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -696,7 +696,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8Rob2GiFWzoNTjcN3EcWgLPAgscOUMGKecJfTopN1Kg&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Ku Lo Sa, colaboração irresistível que levou o grande hit global do afrobeat a uma nova dimensão.",
-        videoUrl: "https://drive.google.com/file/d/1H8kFq2TEbRzwV6ZWcNlASSM0NY64Pgh6/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1xTtMVg_4p8ogPC3DbrGM8U9E6xhWyile/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -708,7 +708,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9aq-wsJci8nbui6voNDombluPhTTpQRzp3ZwpRGyStw&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Mon Amour, paródia hilaria e colorida que ironiza os clichês e dramas dos reality shows de namoro em uma villa de verão.",
-        videoUrl: "https://drive.google.com/file/d/1pGU1u9LiOHxO3HYB7f_5VG7ebYsaqNn3/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1jXu3cNMChHdQJSE3DZG51Wgveal2oS7t/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -720,7 +720,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG0IaYs0YxKKKWOdw6JOWHqrCs-nfWEU2VWSBQpuqlBw&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Hasta los Dientes, colaboração pop latina contagiante embalada por uma estética espacial única.",
-        videoUrl: "https://drive.google.com/file/d/1FZWA8ZD7Qw27MhbJzZex6IO_L6MeuZRk/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1W4miLbvFxAhsx6ebMgI6VtMyU8cQdq9p/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -732,7 +732,7 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXONUMtrYwYauZTThA4pAFVV8jwkDfzNNdvjNupo_Cpw&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Psychofreak, produção hipnotizante e surreal que explora temas de ansiedade e dissociação em um cenário com gravidade distorcida.",
-        videoUrl: "https://drive.google.com/file/d/1nYKUgp9eHCheHN7Wtjsj_IJLUHlrGVhi/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/1wMBKyQZGw010j2SMDAqZZjq0r-o0D2KA/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -744,13 +744,13 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr7EyOrCQlHUpFr95VIs8NJWUPXTmJQ18sdlDKv91Ilw&s=10",
         banner: "",
         descricao: "Assista ao videoclipe oficial de Bam Bam, vídeo indicado ao Grammy que conquistou fãs no mundo inteiro com sua vibe festiva e alto astral.",
-        videoUrl: "https://drive.google.com/file/d/1gOHc1rFqileDUd6EONlvJT0j6RvQnNIV/view?usp=sharing",
+        videoUrl: "https://drive.google.com/file/d/16DlQdRzHArY_k25QPR2V091xJPkrO96B/view?usp=sharing",
         destaque: false,
         isVip: false
     },
       {
         id: 60 ,
-        titulo: "I'll Be Home For Christmas",
+        titulo: "'I'll Be Home For Christmas' White House:Spirit of yhe Season",
         categoria: "Movies & Series",
         data: "21 de dezembro de 2021.",
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGb2wso5s2-u07oV1xoZCvU6onmN6SK49n0byCb-sRMQ&s=10",
@@ -762,9 +762,9 @@ const listaDeVideos = [
     },
        {
         id: 61,
-        titulo: "I'll Be Home For Christmas",
+        titulo: "'I'll Be Home For Christmas' Michael Bublé's Christmas in the City",
         categoria: "Movies & Series",
-        data: "8 de dez. de 2021",
+        data: "6 de dez. de 2021",
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_20ARKLXMFBM9jVwRV1Czr1yZdhZTf_i1JTLh1uDF-g&s=10",
         banner: "",
         descricao: "Assista à performance especial de I'll Be Home For Christmas de Michael Bublé com Camila Cabello, dueto acolhedor e sofisticado gravado para o especial de fim de ano em Nova York.",
