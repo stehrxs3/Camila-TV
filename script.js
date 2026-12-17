@@ -323,7 +323,7 @@ const listaDeVideos = [
         isVip: false
       },
       {
-       id: ,
+       id: 25,
        titulo: "'First Man' Grammy Awards",
        categoria: "Performances",
        data: "26 de janeiro de 2020",
@@ -334,8 +334,21 @@ const listaDeVideos = [
        destaque: false,
        isVip: false
     },   
+   
      {
-       id: 23,
+       id: 26 ,
+       titulo: "'Havana' Grammy Awards",
+       categoria: "Performances",
+       data: " 10 de fevereiro de 2019",
+       capa: "",
+       banner: "",
+       descricao: "",
+       videoUrl: "https://drive.google.com/file/d/1JCQ3hAxAAXuVL0IK36R5b5El2asT1bAj/view?usp=sharing",
+       destaque: false,
+       isVip: false
+    },   
+     {
+       id: 27,
        titulo: "'Never Be The Same' Dick Clark's Rockin' New Year's Eve", 
        categoria: "Performances",
        data: "31 de dezembro de 2018",
@@ -347,7 +360,19 @@ const listaDeVideos = [
        isVip: true
   },
   {
-       id: ,
+       id: 28,
+       titulo: "'Havana' The Graham Norton Show",
+       categoria: "Performances",
+       data: " 15 de fevereiro de 2018",
+       capa: "",
+       banner: "",
+       descricao: "",
+       videoUrl: "https://drive.google.com/file/d/12Tt5PPpjIMK6kXiSCPhI2ay8z4stzaIg/view?usp=sharing",
+       destaque: false,
+       isVip: false
+    },   
+  {
+       id:29 ,
        titulo: "'Never Be the Same' The Ellen DeGeneres Show",
        categoria: "Performances",
        data: "17  de janeiro de 2018",
@@ -359,7 +384,7 @@ const listaDeVideos = [
        isVip: false
     },   
   {
-       id: ,
+       id:30 ,
        titulo: "'Never Be the Same' Good Morning America",
        categoria: "Performances",
        data: "12 de janeiro de 2018",
@@ -372,7 +397,7 @@ const listaDeVideos = [
     },   
   
    {
-        id: ,
+        id: 31,
         titulo: "'Never Be the Same' The Tonight Show Starring Jimmy Fallon",
         categoria: "Performances",
         data: "10 de janeiro de 2018",
@@ -385,7 +410,7 @@ const listaDeVideos = [
     },   
   
         {
-        id: 25  ,
+        id: 32 ,
         titulo: "'Havana' Dick Clark's Rockin' New Year's Eve",
         categoria: "Performances",
         data: "31 de dezembro de 2017",
@@ -397,7 +422,7 @@ const listaDeVideos = [
         isVip: true
     },
          {
-        id: 26,
+        id: 33,
         titulo: "'Havana' Billboard Women in Music",
         categoria: "Performances",
         data: "30 de novembro de 2017",
@@ -409,7 +434,7 @@ const listaDeVideos = [
         isVip: false
     },
          {
-        id: 27 ,
+        id: 34,
         titulo: " 'Havana' MTV Europe Music Awards",
         categoria: "Performances",
         data: "12 de novembro de 2017",
@@ -421,7 +446,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 28 ,
+        id: 35 ,
         titulo: "'Havana' LOS40 Music Awards",
         categoria: "Performances",
         data: "10 de novembro de 2017",
@@ -433,7 +458,7 @@ const listaDeVideos = [
         isVip: true
     },
        {
-        id:  29,
+        id:  36,
         titulo: "'Havana' Latin American Music Awards (Latin AMAs)",
         categoria: "Performances",
         data: " 26 de outubro de 2017",
@@ -445,7 +470,7 @@ const listaDeVideos = [
         isVip: false
     },    
         {
-        id: 30,
+        id: 37,
         titulo: "'Say You Won't Let Go' BBC Radio 1’s Teen Awards ",
         categoria: "Performances",
         data: "22 de outubro de 2017",
@@ -457,7 +482,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 31,
+        id: 38,
         titulo: "'Havana'  BBC Radio 1’s Teen Awards ",
         categoria: "Performances",
         data: "22 de outubro de 2017",
@@ -469,7 +494,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id:  32,
+        id:  39,
         titulo: "'Havana','Crying in the Club' e 'Bad Things' Today Show ",
         categoria: "Performances",
         data: "29 de setembro de 2017",
@@ -481,7 +506,7 @@ const listaDeVideos = [
         isVip: true
     },
       {
-        id: 33,
+        id: 40,
         titulo: "'Havana' The Tonight Show Starring Jimmy Fallon",
         categoria: "Performances",
         data: "25 de setembro de 2017",
@@ -493,7 +518,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 34,
+        id: 41,
         titulo: "'Crying in the Club' The Tonight Show Starring Jimmy Fallon",
         categoria: "Performances",
         data: "22 de junho de 2017",
@@ -505,7 +530,7 @@ const listaDeVideos = [
         isVip: true
     },
      {
-        id: 35,
+        id: 42,
         titulo: "'I Have Questions' e 'Crying in the Club' iHeartRadio MuchMusic Video Awards (MMVAs)",
         categoria: "Performances",
         data: "18 de junho de 2017",
@@ -518,7 +543,7 @@ const listaDeVideos = [
     },
 
     {
-        id: 36,
+        id: 43,
         titulo: "'Crying in the Club' Britain's Got Talent",
         categoria: "Performances",
         data: "31 de maio de 2017",
@@ -530,7 +555,7 @@ const listaDeVideos = [
         isVip: true
     },
     {
-        id: 37,
+        id: 44,
         titulo: "'I Have Questions' e 'Crying in the Club' Billboard Music Awards",
         categoria: "Performances",
         data: "21 de maio de 2017",
@@ -542,7 +567,7 @@ const listaDeVideos = [
         isVip: true
     },
      {
-        id: 38,
+        id: 45,
         titulo: "'Hey Ma' MTV Movie & TV Awards",
         categoria: "Performances",
         data: " 7 de maio de 2017",
@@ -554,7 +579,7 @@ const listaDeVideos = [
         isVip: true
     },
    {
-        id: 39,
+        id: 45,
         titulo: "'Bad Things' ACLU Benefit Concert ",
         categoria: "Performances",
         data: "3 de abril de 2017",
@@ -566,7 +591,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 40,
+        id: 46,
         titulo: "'Man In The Mirror' ACLU Benefit Concert",
         categoria: "Performances",
         data: "3 de abril de 2017",
@@ -578,7 +603,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 41,
+        id: 47,
         titulo: "'Bad Things' Nickelodeon Kids' Choice Awards",
         categoria: "Performances",
         data: " 11 de março de 2017",
@@ -590,7 +615,7 @@ const listaDeVideos = [
         isVip: true
     },
   {
-        id: 43,
+        id: 48,
         titulo: "BBC Radio 1 Live Lounge",
         categoria: "Performances",
         data: " 31 de janeiro de 2017",
@@ -602,7 +627,7 @@ const listaDeVideos = [
         isVip: false
     },
    {
-        id: 44,
+        id: 49,
         titulo: "'Bad Things' The Ellen DeGeneres Show",
         categoria: "Performances",
         data: " 30 de janeiro de 2017",
@@ -613,8 +638,20 @@ const listaDeVideos = [
         destaque: false,
         isVip: false
     },
+    {
+        id: 50,
+        titulo: "'I Know What You Did Last Summer' The Tonight Show Starring Jimmy Fallon ",
+        categoria: "Performances",
+        data: "15 de fevereiro de 2016",
+        capa: "",
+        banner: "",
+        descricao: "",
+        videoUrl: "",
+        destaque: false,
+        isVip: false
+    },   
       {
-        id: 45,
+        id: 51,
         titulo: "'I Know What You Did Last Summer' People's Choice Awards",
         categoria: "Performances",
         data: "6 de janeiro de 2016",
@@ -627,7 +664,7 @@ const listaDeVideos = [
     },   
     
       {
-        id: 45,
+        id: 52,
         titulo: "",
         categoria: "Performances",
         data: "",
@@ -641,7 +678,7 @@ const listaDeVideos = [
 
   //Entrevistas//
    {
-        id: 46 ,
+        id: 53 ,
         titulo: "Therapuss with Jake Shane",
         categoria: "Entrevistas",
         data: "9 de maio de 2024",
@@ -655,7 +692,7 @@ const listaDeVideos = [
       
   //Movies & Series//
         {
-        id: 47 ,
+        id: 55,
         titulo: "Rob Peace",
         categoria: "Movies & Series",
         data: "",
@@ -667,7 +704,7 @@ const listaDeVideos = [
         isVip: true
     },
       {
-        id: 48 ,
+        id: 56 ,
         titulo: "Trolls 3",
         categoria: "Movies & Series",
         data: "",
@@ -679,7 +716,7 @@ const listaDeVideos = [
         isVip: true
     },
       {
-        id: 49 ,
+        id: 57,
         titulo: "Cinderela",
         categoria: "Movies & Series",
         data: "3 de setembro de 2021",
@@ -691,7 +728,7 @@ const listaDeVideos = [
         isVip: true
     },
       {
-        id: 50 ,
+        id: 58 ,
         titulo: "GODSPEED",
         categoria: "Movies & Series",
         data: "6 de setembro de 2024",
@@ -703,7 +740,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 51 ,
+        id: 59,
         titulo: "Chanel No.5",
         categoria: "Movies & Series",
         data: " 24 de junho de 2024",
@@ -715,7 +752,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 52,
+        id: 60,
         titulo: "HE KNOWS",
         categoria: "Movies & Series",
         data: " 22 de maio de 2024",
@@ -727,7 +764,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id:  53,
+        id:  61,
         titulo: "I LUV IT",
         categoria: "Movies & Series",
         data: "27 de março de 2024",
@@ -739,7 +776,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 54 ,
+        id: 62 ,
         titulo: "Ambulancia",
         categoria: "Movies & Series",
         data: "24 de janeiro de 2023",
@@ -751,7 +788,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id:  55,
+        id:  63,
         titulo: "Ku lo sa",
         categoria: "Movies & Series",
         data: "16 de dezembro de 2022",
@@ -763,7 +800,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 56 ,
+        id: 64 ,
         titulo: "Mon amour",
         categoria: "Movies & Series",
         data: "27 de julho de 2022",
@@ -775,7 +812,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 57 ,
+        id: 65 ,
         titulo: "Hasta los Dientes",
         categoria: "Movies & Series",
         data: "13 de maio de 202",
@@ -787,7 +824,7 @@ const listaDeVideos = [
         isVip: false
     },
          {
-        id: 58,
+        id: 66,
         titulo: "Psychofreak",
         categoria: "Movies & Series",
         data: "8 de abril de 2022",
@@ -799,7 +836,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 59 ,
+        id: 67 ,
         titulo: "Bam Bam",
         categoria: "Movies & Series",
         data: "4 de março de 2022",
@@ -811,7 +848,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 60 ,
+        id: 68 ,
         titulo: "'I'll Be Home For Christmas' White House:Spirit of yhe Season",
         categoria: "Movies & Series",
         data: "21 de dezembro de 2021.",
@@ -823,7 +860,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 61,
+        id: 69,
         titulo: "'I'll Be Home For Christmas' Michael Bublé's Christmas in the City",
         categoria: "Movies & Series",
         data: "6 de dez. de 2021",
@@ -836,7 +873,7 @@ const listaDeVideos = [
     },
 
         {
-        id: 62 ,
+        id: 70 ,
         titulo: "Million to One",
         categoria: "Movies & Series",
         data: " 31 de agosto de 2021",
@@ -848,7 +885,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 63 ,
+        id: 71 ,
         titulo: "Don't Go Yet",
         categoria: "Movies & Series",
         data: " 23 de julho de 2021",
@@ -860,7 +897,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id:  64,
+        id:  72,
         titulo: "First Man",
         categoria: "Movies & Series",
         data:  "21 de junho de 2020",
@@ -872,7 +909,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 65 ,
+        id: 73 ,
         titulo: "My Oh My",
         categoria: "Movies & Series",
         data: "12 de fevereiro de 2020",
@@ -884,7 +921,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 66 ,
+        id: 74 ,
         titulo: "Rockin' Around the Christmas Tree",
         categoria: "Movies & Series",
         data: "29 de novembro de 2019",
@@ -896,7 +933,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 67 ,
+        id: 75 ,
         titulo: "Living Proof",
         categoria: "Movies & Series",
         data: "24 de novembro de 2019",
@@ -908,7 +945,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 68,
+        id: 76,
         titulo: "South of the Border",
         categoria: "Movies & Series",
         data: "4 de outubro de 2019",
@@ -920,7 +957,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 69 ,
+        id: 77 ,
         titulo: "Liar",
         categoria: "Movies & Series",
         data: "12 de setembro de 2019",
@@ -932,7 +969,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 70 ,
+        id: 78,
         titulo: "Shameless",
         categoria: "Movies & Series",
         data: " de setembro de 2019",
@@ -944,7 +981,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 71 ,
+        id: 79 ,
         titulo: "Find U Again",
         categoria: "Movies & Series",
         data: "9 de julho de 2019",
@@ -956,7 +993,7 @@ const listaDeVideos = [
         isVip: false
     },
        {
-        id: 72 ,
+        id: 80,
         titulo: "Señorita",
         categoria: "Movies & Series",
         data: "21 de junho de 2019",
@@ -968,7 +1005,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 73,
+        id: 81,
         titulo: "Mi Persona Favorita",
         categoria: "Movies & Series",
         data: " 28 de março de 2019",
@@ -980,7 +1017,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id:  74,
+        id:  82,
         titulo: "Consequences",
         categoria: "Movies & Series",
         data: "10 de outubro de 2018",
@@ -992,7 +1029,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 75,
+        id: 83,
         titulo: "Beautiful",
         categoria: "Movies & Series",
         data: " 15 de outubro de 2018",
@@ -1004,7 +1041,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 76,
+        id: 84,
         titulo: "Never Be the Same",
         categoria: "Movies & Series",
         data: "8 de março de 2018.",
@@ -1016,7 +1053,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id:  77,
+        id:  85,
         titulo: "Almost Like Praying",
         categoria: "Movies & Series",
         data: "6 de outubro de 2017",
@@ -1028,7 +1065,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: 78 ,
+        id: 86 ,
         titulo: "Havana",
         categoria: "Movies & Series",
         data: "24 de outubro de 2017",
@@ -1040,7 +1077,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id:  79,
+        id:  87,
         titulo: "Know No Better",
         categoria: "Movies & Series",
         data: "11 de julho de 2017",
@@ -1052,7 +1089,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id:  80,
+        id:  88,
         titulo: "Crying in the Club",
         categoria: "Movies & Series",
         data: "19 de maio de 2017",
@@ -1064,7 +1101,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 81 ,
+        id: 89,
         titulo: "Hey Ma",
         categoria: "Movies & Series",
         data: "10 de março de 2017",
@@ -1076,7 +1113,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 82 ,
+        id: 90 ,
         titulo: "Bad Things",
         categoria: "Movies & Series",
         data: "1 de dezembro de 2016",
@@ -1088,7 +1125,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 83,
+        id: 91,
         titulo: "I Know What You Did Last Summer",
         categoria: "Movies & Series",
         data: "20 de novembro de 2015",
@@ -1100,7 +1137,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 84 ,
+        id: 92,
         titulo: "That's My Girl",
         categoria: "Movies & Series",
         data: "19 de setembro de 2016",
@@ -1112,7 +1149,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 85,
+        id: 93,
         titulo: "All in My Head (Flex)",
         categoria: "Movies & Series",
         data: "23 de junho de 2016",
@@ -1124,7 +1161,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 86 ,
+        id: 94,
         titulo: "Work from Home",
         categoria: "Movies & Series",
         data: "26 de fevereiro de 2016",
@@ -1136,7 +1173,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 87 ,
+        id: 95,
         titulo: "I'm in Love with a Monster",
         categoria: "Movies & Series",
         data: "27 de agosto de 2015",
@@ -1148,7 +1185,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 88 ,
+        id: 96 ,
         titulo: "Worth It",
         categoria: "Movies & Series",
         data: " 28 de março de 2015.",
@@ -1160,7 +1197,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 89 ,
+        id: 97 ,
         titulo: "All I Want for Christmas Is You",
         categoria: "Movies & Series",
         data: "3 de dezembro de 2014.",
@@ -1172,7 +1209,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 90,
+        id: 98,
         titulo: "Sledgehammer",
         categoria: "Movies & Series",
         data: "25 de novembro de 2014.",
@@ -1184,7 +1221,7 @@ const listaDeVideos = [
         isVip: false
     },
         {
-        id: 91,
+        id: 99,
         titulo: "BO$$",
         categoria: "Movies & Series",
         data: "8 de julho de 2014.",
@@ -1196,7 +1233,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id: 92,
+        id: 100,
         titulo: "Me & My Girls",
         categoria: "Movies & Series",
         data: "24 de agosto de 2013",
@@ -1208,7 +1245,7 @@ const listaDeVideos = [
         isVip: false
     },
      {
-        id: 93,
+        id: 101,
         titulo: "Miss Movin' On",
         categoria: "Movies & Series",
         data: "15 de julho de 2013",
@@ -1220,7 +1257,7 @@ const listaDeVideos = [
         isVip: false
     },
       {
-        id:  94,
+        id:  102,
         titulo: "",
         categoria: "Movies & Series",
         data: "",
