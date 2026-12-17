@@ -322,6 +322,68 @@ const listaDeVideos = [
         destaque: false,
         isVip: false
       },
+      {
+       id: ,
+       titulo: "'First Man' Grammy Awards",
+       categoria: "Performances",
+       data: "26 de janeiro de 2020",
+       capa: "",
+       banner: "",
+       descricao: "",
+       videoUrl: "https://drive.google.com/file/d/1aeN0qeV2HmIPRAfH12NsF4znZm5HTA9i/view?usp=sharing",
+       destaque: false,
+       isVip: false
+    },   
+     {
+       id: 23,
+       titulo: "'Never Be The Same' Dick Clark's Rockin' New Year's Eve", 
+       categoria: "Performances",
+       data: "31 de dezembro de 2018",
+       capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg10G3WaTSQNLSG5l0X_JwKH1cY9fDJliGU12Bq3m7SQ&s=10",
+       banner:" ",
+       descricao: " ",
+       videoUrl: "https://drive.google.com/file/d/1yNnoyd84Y_Nwpp9SM_xJ8eAw-DXrffYb/view?usp=sharing",
+       destaque: false,
+       isVip: true
+  },
+  {
+       id: ,
+       titulo: "'Never Be the Same' The Ellen DeGeneres Show",
+       categoria: "Performances",
+       data: "17  de janeiro de 2018",
+       capa: "",
+       banner: "",
+       descricao: "",
+       videoUrl: "https://drive.google.com/file/d/1JIY7NsxlqtD65LlEJYt9DtS-t8FWNVAg/view?usp=sharing",
+       destaque: false,
+       isVip: false
+    },   
+  {
+       id: ,
+       titulo: "'Never Be the Same' Good Morning America",
+       categoria: "Performances",
+       data: "12 de janeiro de 2018",
+       capa: "",
+       banner: "",
+       descricao: "",
+       videoUrl: "https://drive.google.com/file/d/10J4AvTuahdYM4NNh20kZMYN77FYX-VV8/view?usp=sharing",
+       destaque: false,
+       isVip: false
+    },   
+  
+   {
+        id: ,
+        titulo: "'Never Be the Same' The Tonight Show Starring Jimmy Fallon",
+        categoria: "Performances",
+        data: "10 de janeiro de 2018",
+        capa: "",
+        banner: "",
+        descricao: "",
+        videoUrl: "https://drive.google.com/file/d/11LOoDR7ppXcKnm-MBowDF1TLvUtFCft1/view?usp=sharing",
+        destaque: false,
+        isVip: true
+    },   
+  
         {
         id: 25  ,
         titulo: "'Havana' Dick Clark's Rockin' New Year's Eve",
@@ -527,27 +589,15 @@ const listaDeVideos = [
         destaque: false,
         isVip: true
     },
-    {
-       id: 42,
-       titulo:"'Say You Won't Let Go' BBC Radio 1 Live Lounge",
-       categoria:"Performances",
-       data:" 31 de janeiro de 2017",
-       capa:" ",
-       banner:"https://ichef.bbci.co.uk/images/ic/768xn/p04rffw3.jpg ",
-       descricao:" ",
-       videoUrl: " https://drive.google.com/file/d/1BW1jzxKTjp-gnMLHWpKyzWlWMX2Fu5l1/view?usp=sharing",
-       destaque: false,
-        isVip: false
-    },
-    {
+  {
         id: 43,
-        titulo: "'Bad Things' BBC Radio 1 Live Lounge",
+        titulo: "BBC Radio 1 Live Lounge",
         categoria: "Performances",
         data: " 31 de janeiro de 2017",
         capa: "",
         banner: "https://ichef.bbci.co.uk/images/ic/640x360/p04rf43v.jpg",
         descricao: "Eles tocaram uma versão acústica e stripped-down (simplificada/despojada) do hit em parceria, acompanhados por um quarteto de cordas e pela banda completa de MGK. Na época, o single alcançou a 4ª posição na Billboard Hot 100.",
-        videoUrl: "",
+        videoUrl: "https://drive.google.com/file/d/1FKz7J6a4G6U1iYWSbSldVGKtQK5kMSmY/view?usp=sharing",
         destaque: false,
         isVip: false
     },
@@ -559,10 +609,22 @@ const listaDeVideos = [
         capa: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnHRCa_ycWh38quC3NQh--TD6OBqTIsmy6V2903Lg68g&s=10",
         banner: "https://www.hotnewhiphop.com/i/v1/765x430-cover-81-auto/cover/39/01/1485810139_4f6ea6773b19a5d7fed06904c01a5473.jpg",
         descricao: "Assista à performance de Bad Things por Machine Gun Kelly e Camila Cabello no The Ellen DeGeneres Show, registro inesquecível de 2017 que impulsionou o single rumo ao topo das paradas",
-        videoUrl: " ",
+        videoUrl: " https://drive.google.com/file/d/1-PgZCK7UPUjWaDrs2JFVD33EEuiDmQDH/view?usp=sharing",
         destaque: false,
         isVip: false
     },
+      {
+        id: 45,
+        titulo: "'I Know What You Did Last Summer' People's Choice Awards",
+        categoria: "Performances",
+        data: "6 de janeiro de 2016",
+        capa: "",
+        banner: "",
+        descricao: "",
+        videoUrl: "https://drive.google.com/file/d/1atx-q5AOiKTlO23dNMjaG40BE_rXgXNW/view?usp=sharing",
+        destaque: false,
+        isVip: false
+    },   
     
       {
         id: 45,
