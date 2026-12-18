@@ -34,8 +34,8 @@ document.addEventListener("keydown", (e) => {
 
 // Coloque no topo do script.js (logo após inicializar auth e db)
 const USUARIOS_AUTORIZADOS = [
-  "usuario1@exemplo.com",
-  "usuario2@exemplo.com"
+  "contatogleersousa@gmail.com",
+  "fstephany305@gmail.com"
 ].map(e => e.toLowerCase());
 
 function usuarioEstaAutorizado(user) {
