@@ -111,7 +111,7 @@ const listaDeVideos = [
         titulo: "iHeartRadio Wango Tango",
         categoria: "Shows",
         data: "4 de junho de 2022",
-        capa: "https://media.gettyimages.com/id/1401261095/pt/foto/carson-california-singer-camila-cabello-performing-at-the-iheartradio-concert-at-wango-tango.jpg?s=612x612&w=0&k=20&c=0bBQ-fmV1_t-RyM1_uBtrY4M_zYdWZBp51PyaJhIApw=",
+        capa: "https://drive.google.com/file/d/1xHB2Nt1pIU63EbVeRxYiAENKXLTr_B5-/view?usp=sharing",
         banner: "https://media.gettyimages.com/id/1401260356/pt/foto/carson-california-singer-camila-cabello-performing-at-the-iheartradio-concert-at-wango-tango.jpg?s=612x612&w=0&k=20&c=7ricEAvrhF-SlOJZXjL68L95WFKjBEyLDP2HqUPrK8A=",
         descricao: "Show que destacou um mashup surpreendente de No Doubt com Gasolina, muita coreografia e os hits Bam Bam e psychofreak.",
         videoUrl: "https://drive.google.com/file/d/1cWnIDUNJt7O6V9LXKqUqfCzsHYzMW9Pu/view?usp=sharing",
