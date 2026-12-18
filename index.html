@@ -17,30 +17,28 @@
 
 <body oncontextmenu="return false;">
 
- <header class="navbar">
+<header class="navbar">
     <div class="nav-left">
-       <a href="#" onclick="clicarLogoAdmin(); return false;" class="logo-link">
-           <img src="https://lh3.googleusercontent.com/d/1slAzvZHQXsDZcjXh91hVYA2_JDh4Ay4N" alt="Camila TV+" class="logo-img"></a>
-            
-        <nav class="categories">
-           <button class="cat-btn active" onclick="filtrarCategoria('todos', this)">Início</button>
-           <button class="cat-btn" onclick="filtrarCategoria('Shows', this)">Shows</button>
-           <button class="cat-btn" onclick="filtrarCategoria('Performances', this)">Performances</button>
-           <button class="cat-btn" onclick="filtrarCategoria('Entrevistas', this)">Entrevistas</button>
-           <button class="cat-btn" onclick="filtrarCategoria('Vlogs', this)">Extras</button>
-           <button class="cat-btn" onclick="filtrarCategoria('Movie & Series', this)">Movies & Series</button>
-           <button class="cat-btn" onclick="abrirHojeNaHistoria(this)">📅 Flashback CC</button>
-           <button class="cat-btn" onclick="abrirChatModal()">💬 Chat</button>
-        </nav>
-   </div>
+        <a href="#" onclick="clicarLogoAdmin(); return false;" class="logo-link">
+            <img src="https://lh3.googleusercontent.com/d/1slAzvZHQXsDZcjXh91hVYA2_JDh4Ay4N" alt="Camila TV+" class="logo-img">
+        </a>
 
-     <div class="nav-right">
-         <button class="live-btn" onclick="abrirTransmissaoAoVivo()">
-                <span class="live-dot"></span> AO VIVO</button>
-            <input type="text" id="searchInput" placeholder="Pesquisar..." oninput="filtrarPorBusca()">
-            <button class="btn-auth-trigger" onclick="abrirAuthModal()" id="userAuthBtn">Entrar</button>
-     </div>
- </header>
+        <nav class="categories">
+            <button class="cat-btn" onclick="abrirHojeNaHistoria(this)">📅 Flashback CC</button>
+            <button class="cat-btn" onclick="abrirChatModal()">💬 Chat</button>
+        </nav>
+    </div>
+
+    <div class="nav-right">
+        <button class="live-btn" onclick="abrirTransmissaoAoVivo()">
+            <span class="live-dot"></span> AO VIVO
+        </button>
+        <input type="text" id="searchInput" placeholder="Pesquisar..." oninput="filtrarPorBusca()">
+        <button class="btn-auth-trigger" onclick="abrirAuthModal()" id="userAuthBtn">Entrar</button>
+    </div>
+</header>
+
+
 
     <section class="hero" id="heroBanner">
      <div class="hero-content">
