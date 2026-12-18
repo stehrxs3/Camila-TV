@@ -330,7 +330,7 @@ const listaDeVideos = [
         capa: "",
         banner: "",
         descricao: "",
-        videoUrl: "",
+        videoUrl: "https://drive.google.com/file/d/15H8yyufz6ALLAdBClw1tF2dDv_UjJ9VA/view?usp=sharing",
         destaque: false,
         isVip: false
     },   
