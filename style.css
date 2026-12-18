@@ -1257,3 +1257,248 @@ body {
     }
 }
 
+/* --- CHAT & COMUNIDADES --- */
+.chat-modal-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 520px;
+    width: 100%;
+    height: 82dvh;
+    max-height: 640px;
+    padding: 18px;
+    background: #0f172a;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.chat-header {
+    flex-shrink: 0;
+    margin-bottom: 10px;
+    padding-right: 32px;
+}
+
+.chat-header h3 {
+    font-size: 1.15rem;
+    color: #fff;
+}
+
+.chat-rooms-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 2px 10px;
+    flex-shrink: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 10px;
+}
+
+.chat-rooms-bar::-webkit-scrollbar {
+    display: none;
+}
+
+#listaComunidadesExtras {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.chat-tab {
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.chat-tab.active {
+    background: #2b39d2;
+    border-color: #38bdf8;
+    color: #fff;
+}
+
+.chat-tab-add {
+    background: rgba(250, 204, 21, 0.15);
+    border-color: rgba(250, 204, 21, 0.5);
+    color: #facc15;
+}
+
+.chat-messages-box,
+#chatMessages {
+    flex: 1 1 auto;
+    min-height: 150px;
+    overflow-y: auto;
+    padding: 8px 4px;
+    margin-bottom: 10px;
+}
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    color: #fff;
+    outline: none;
+}
+
+.chat-form .btn-submit {
+    width: auto;
+    margin-top: 0;
+    padding: 10px 16px;
+    flex-shrink: 0;
+}
+
+/* --- PLAYER DE VÍDEO --- */
+#videoModal .modal-clean {
+    display: flex;
+    flex-direction: column;
+    max-height: 90dvh;
+    overflow-y: auto;
+}
+
+#videoModal .iframe-container {
+    flex-shrink: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+#videoModal .close-btn {
+    position: sticky;
+    top: 8px;
+    align-self: flex-end;
+    margin-bottom: -36px;
+    margin-right: 10px;
+    z-index: 30;
+    background: rgba(0, 0, 0, 0.65);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+/* --- AJUSTES EXCLUSIVOS PARA CELULAR (<= 768px) --- */
+@media screen and (max-width: 768px) {
+    /* 1) Cabeçalho em linha única */
+    .navbar {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 10px;
+        gap: 6px;
+        height: 54px;
+    }
+
+    .nav-left {
+        width: auto;
+        flex: 0 1 auto;
+        min-width: 0;
+        justify-content: flex-start;
+        gap: 6px;
+    }
+
+    .nav-right {
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: flex-end;
+        gap: 5px;
+    }
+
+    .logo-link {
+        margin: 0;
+        height: 24px;
+    }
+
+    .logo-img {
+        height: 20px;
+        transform: none;
+    }
+
+    .categories {
+        padding: 2px 4px;
+        gap: 2px;
+    }
+
+    .cat-btn {
+        padding: 4px 7px;
+        font-size: 0.66rem;
+    }
+
+    .live-btn {
+        padding: 4px 7px;
+        font-size: 0.65rem;
+        gap: 4px;
+    }
+
+    .nav-right input {
+        width: 72px;
+        max-width: 90px;
+        padding: 5px 8px;
+        font-size: 0.72rem;
+    }
+
+    .nav-right input:focus {
+        width: 96px;
+    }
+
+    /* 2) Espaçamento do banner e do Flashback CC */
+    .hero {
+        min-height: 430px;
+        height: 70vh;
+        padding: 70px 16px 28px 16px;
+    }
+
+    .historia-section {
+        padding: 72px 4% 64px;
+    }
+
+    /* 3) Esconde o aviso vermelho do reCAPTCHA no canto inferior direito */
+    .grecaptcha-badge {
+        display: none !important;
+    }
+
+    /* 4) Chat e Player ajustados na tela do celular */
+    #chatModal {
+        padding: 10px;
+    }
+
+    .chat-modal-box {
+        height: 86dvh;
+        padding: 14px;
+    }
+
+    #videoModal {
+        padding: 10px;
+    }
+
+    #videoModal .modal-info-body {
+        padding: 14px 16px 20px;
+    }
+
+    #videoModal .video-info-title {
+        font-size: 1.25rem;
+    }
+}
+
