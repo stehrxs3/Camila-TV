@@ -1074,6 +1074,117 @@ body {
     background: #2b39d2;
     border-color: #60a5fa;
 }
+
+
+#chatModal .modal-clean,
+#chatModal .chat-modal-box {
+    display: flex !important;
+    flex-direction: column !important;
+    width: min(680px, 92vw) !important;
+    max-width: 680px !important;
+    height: min(76vh, 620px) !important;
+    max-height: 86dvh !important;
+    padding: 20px 22px !important;
+    background: #0b101d !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+}
+
+#chatModal .chat-header {
+    flex-shrink: 0;
+    padding-right: 40px;
+    margin-bottom: 10px;
+}
+
+#chatModal .chat-rooms-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    padding: 6px 2px 10px !important;
+    margin-bottom: 12px !important;
+    flex-shrink: 0 !important;
+}
+
+#chatModal #listaComunidadesExtras {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+}
+
+#chatModal .chat-tab {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+}
+
+#chatModal #chatMessages,
+#chatModal .chat-messages-box {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    padding: 12px !important;
+    margin-bottom: 12px !important;
+    background: rgba(3, 7, 18, 0.55) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px !important;
+}
+
+#chatModal .chat-form,
+#chatModal form {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    flex-shrink: 0 !important;
+}
+
+#chatModal .chat-form input,
+#chatModal #chatInput {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 12px 14px !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
+}
+
+#chatModal .chat-form .btn-submit,
+#chatModal form button[type="submit"] {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 110px !important;
+    margin-top: 0 !important;
+    padding: 12px 20px !important;
+    white-space: nowrap !important;
+}
+
+@media screen and (max-width: 768px) {
+    #chatModal .modal-clean,
+    #chatModal .chat-modal-box {
+        width: 100% !important;
+        height: 86dvh !important;
+        padding: 14px !important;
+    }
+
+    #chatModal .chat-form .btn-submit,
+    #chatModal form button[type="submit"] {
+        min-width: 84px !important;
+        padding: 10px 14px !important;
+    }
+}
 @media screen and (max-width: 768px) {
     .navbar {
         flex-wrap: wrap;
