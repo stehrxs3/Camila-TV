@@ -444,6 +444,117 @@ body {
     gap: 8px;
     margin: 12px 0;
 }
+/* =========================================
+   AJUSTE DO FLASHBACK CC (PC E CELULAR)
+   ========================================= */
+#historiaSection,
+.historia-section {
+    padding: 96px 5% 64px;
+    min-height: 85vh;
+    background-color: #07090f;
+}
+
+.flashback-grid-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 24px;
+    max-width: 1240px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.flashback-date-banner {
+    padding: 18px 22px;
+    margin-bottom: 20px;
+}
+
+.flashback-date-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.flashback-date-controls h2 {
+    font-size: clamp(1.25rem, 2.5vw, 1.95rem);
+    line-height: 1.15;
+    margin: 0;
+}
+
+.flashback-timeline-feed {
+    min-width: 0;
+    padding-left: 24px;
+    gap: 16px;
+}
+
+.timeline-card-item {
+    padding: 18px 20px;
+}
+
+.flashback-sidebar-widgets {
+    min-width: 0;
+    position: sticky;
+    top: 96px;
+}
+
+.fb-select-row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+}
+
+@media screen and (max-width: 960px) {
+    .flashback-grid-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .flashback-sidebar-widgets {
+        position: static;
+        top: auto;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #historiaSection,
+    .historia-section {
+        padding: 74px 14px 56px;
+    }
+
+    .flashback-date-banner {
+        padding: 14px 16px;
+        margin-bottom: 16px;
+    }
+
+    .flashback-date-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .flashback-date-controls h2 {
+        order: -1;
+        width: 100%;
+        font-size: 1.25rem;
+    }
+
+    .btn-nav-banner {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+
+    .flashback-timeline-feed {
+        padding-left: 18px;
+    }
+
+    .timeline-card-item {
+        padding: 15px 16px;
+    }
+
+    .fb-select-row {
+        grid-template-columns: 70px minmax(0, 1fr);
+    }
+}
 
 .fb-select-row select {
     background: #07090f;
