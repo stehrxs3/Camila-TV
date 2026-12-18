@@ -59,23 +59,32 @@
       <div class="video-grid" id="videoGrid"></div>
  </main>
 
- <div id="videoModal" class="modal">
-   <div class="modal-content modal-clean">
-         <span class="close-btn" onclick="fecharVideo()">×</span>
-            
-   <div class="iframe-container" id="videoContainer">
-          <iframe id="videoPlayer" src="https://drive.google.com/file/d/SEU_ID_DO_VIDEO/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
-    </div>
-    <div class="modal-info-body">
-         <h2 id="modalVideoTitle" class="video-info-title">Título do Vídeo</h2>
-     <div class="video-meta-tags">
-          <span id="modalVideoCategory" class="badge-category">Shows</span>
-          <span class="meta-divider">•</span>
-          <span id="modalVideoDate" class="meta-item">2025</span>
-    </div>
+<div id="videoModal" class="modal">
+    <div class="modal-content modal-clean">
+        <div class="modal-video-topbar">
+            <span class="modal-video-badge-top">Camila TV+</span>
+            <button type="button" class="close-btn" onclick="fecharVideo()" aria-label="Fechar">×</button>
+        </div>
+
+        <div class="iframe-container" id="videoContainer">
+            <iframe
+                id="videoPlayer"
+                src=""
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="modal-info-body">
+            <h2 id="modalVideoTitle" class="video-info-title">Título do Vídeo</h2>
+            <div class="video-meta-tags">
+                <span id="modalVideoCategory" class="badge-category">Shows</span>
+                <span class="meta-divider">•</span>
+                <span id="modalVideoDate" class="meta-item">2025</span>
+            </div>
             <p id="modalVideoDesc" class="video-info-desc">Descrição completa do conteúdo.</p>
-  </div>
- </div>
+        </div>
+    </div>
 </div>
 
  <div id="liveModal" class="modal">
