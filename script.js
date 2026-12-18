@@ -224,7 +224,7 @@ const listaDeVideos = [
         descricao: "Show inesquecível que abriu o festival no lotado Estádio de Wembley para 80 mil pessoas com os maiores sucessos do álbum Camila.",
         videoUrl: "https://drive.google.com/file/d/1oN_5bD8RtJgWJ6vwtgjOtSXU16sE_NSy/view?usp=sharing",
         destaque: false,
-        isVip: false
+        isVip: true
     },
     {
         id: 17,
