@@ -32,6 +32,42 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
+// Coloque no topo do script.js (logo após inicializar auth e db)
+const USUARIOS_AUTORIZADOS = [
+  "usuario1@exemplo.com",
+  "usuario2@exemplo.com"
+].map(e => e.toLowerCase());
+
+function usuarioEstaAutorizado(user) {
+  const email = (user?.email || "").toLowerCase();
+  return Boolean(email && USUARIOS_AUTORIZADOS.includes(email));
+}
+
+function aplicarModoPrivado() {
+  const usuarioSalvo = JSON.parse(localStorage.getItem("usuarioLogado") || "null");
+  const emailSalvo = (usuarioSalvo?.emailAuth || usuarioSalvo?.contato || "").toLowerCase();
+
+  if (!USUARIOS_AUTORIZADOS.includes(emailSalvo)) {
+    const hero = document.getElementById("heroBanner");
+    const main = document.querySelector("main.container");
+    const hist = document.getElementById("historiaSection");
+    if (hero) hero.style.display = "none";
+    if (main) main.style.display = "none";
+    if (hist) hist.style.display = "none";
+    abrirAuthModal();
+  }
+}
+
+auth.onAuthStateChanged((user) => {
+  if (user && !usuarioEstaAutorizado(user)) {
+    localStorage.removeItem("usuarioLogado");
+    auth.signOut();
+    alert("Acesso restrito no momento.");
+    aplicarModoPrivado();
+  }
+});
+
+
 const listaDeVideos = [
   //Shows//
     {
