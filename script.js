@@ -1331,7 +1331,6 @@ const listaDeVideos = [
       
   
 ];
-
 let videoDestaqueAtual = null;
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1349,7 +1348,7 @@ function converterImagemDrive(url) {
             return `https://lh3.googleusercontent.com/d/${match[1]}`;
         }
     }
-    return url; 
+    return url;
 }
 
 function converterParaEmbedDrive(url) {
@@ -1369,45 +1368,93 @@ function configurarDestaque() {
     document.getElementById("heroBadge").innerText = destaque.categoria || "EM DESTAQUE";
 }
 
+function criarCardVideo(video) {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    card.onclick = () => abrirVideo(video);
+
+    const imagemCapa = converterImagemDrive(video.capa);
+    const seloVipHtml = video.isVip
+        ? `<span style="position: absolute; top: 8px; right: 8px; background: #facc15; color: #000; font-size: 0.7rem; font-weight: bold; padding: 2px 8px; border-radius: 4px; z-index: 2;">VIP 👑</span>`
+        : "";
+
+    card.innerHTML = `
+        ${seloVipHtml}
+        <img src="${imagemCapa}" alt="${video.titulo}">
+        <div class="card-info">
+            <div class="card-title">${video.titulo}</div>
+            <div class="card-category">${video.categoria}</div>
+        </div>
+    `;
+    return card;
+}
+
 function carregarVideos(videos) {
     const videoGrid = document.getElementById("videoGrid");
-    videoGrid.innerHTML = "";
+    const sectionTitle = document.getElementById("sectionTitle");
+    if (!videoGrid) return;
 
+    videoGrid.innerHTML = "";
     const videosValidos = videos.filter(v => v && v.titulo);
 
     if (videosValidos.length === 0) {
+        videoGrid.className = "video-grid";
+        if (sectionTitle) sectionTitle.style.display = "block";
         videoGrid.innerHTML = "<p style='color: #888;'>Nenhum vídeo encontrado.</p>";
         return;
     }
 
-    videosValidos.forEach((video) => {
-        const card = document.createElement("div");
-        card.classList.add("card");
-        card.onclick = () => abrirVideo(video);
+    const inputBusca = document.getElementById("searchInput");
+    const estaBuscando = inputBusca && inputBusca.value.trim().length > 0;
 
-        const imagemCapa = converterImagemDrive(video.capa);
-        
-        // Cria um selo visual se o vídeo for VIP
-        const seloVipHtml = video.isVip 
-            ? `<span style="position: absolute; top: 8px; right: 8px; background: #facc15; color: #000; font-size: 0.7rem; font-weight: bold; padding: 2px 8px; border-radius: 4px; z-index: 2;">VIP 👑</span>` 
-            : "";
+    if (estaBuscando) {
+        videoGrid.className = "video-grid";
+        if (sectionTitle) sectionTitle.style.display = "block";
+        videosValidos.forEach(video => videoGrid.appendChild(criarCardVideo(video)));
+        return;
+    }
 
-        card.innerHTML = `
-            ${seloVipHtml}
-            <img src="${imagemCapa}" alt="${video.titulo}">
-            <div class="card-info">
-                <div class="card-title">${video.titulo}</div>
-                <div class="card-category">${video.categoria}</div>
-            </div>
-        `;
+    videoGrid.className = "categories-rows-wrapper";
+    if (sectionTitle) sectionTitle.style.display = "none";
 
-        videoGrid.appendChild(card);
+    const ordemCategorias = ["Shows", "Performances", "Entrevistas", "Movies & Series", "Vlogs"];
+    const grupos = {};
+
+    videosValidos.forEach(video => {
+        const cat = (video.categoria || "Outros").trim();
+        if (!grupos[cat]) grupos[cat] = [];
+        grupos[cat].push(video);
+    });
+
+    Object.keys(grupos).forEach(cat => {
+        if (!ordemCategorias.includes(cat)) ordemCategorias.push(cat);
+    });
+
+    ordemCategorias.forEach(categoria => {
+        const lista = grupos[categoria];
+        if (!lista || lista.length === 0) return;
+
+        const rowSection = document.createElement("div");
+        rowSection.className = "category-row-section";
+
+        const tituloFileira = document.createElement("h3");
+        tituloFileira.className = "category-row-title";
+        tituloFileira.innerText = categoria === "Vlogs" ? "Extras" : categoria;
+
+        const rowTrack = document.createElement("div");
+        rowTrack.className = "category-row-track";
+
+        lista.forEach(video => rowTrack.appendChild(criarCardVideo(video)));
+
+        rowSection.appendChild(tituloFileira);
+        rowSection.appendChild(rowTrack);
+        videoGrid.appendChild(rowSection);
     });
 }
 
 function filtrarCategoria(cat, btn) {
     document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+    if (btn) btn.classList.add("active");
 
     const title = document.getElementById("sectionTitle");
     title.innerText = cat === "todos" ? "Todos os Conteúdos" : cat;
@@ -1445,7 +1492,6 @@ function filtrarPorBusca() {
 function abrirVideo(video) {
     const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
 
-    // 1. Se o vídeo for VIP, exige login e plano VIP ativo
     if (video.isVip) {
         if (!usuarioLogado) {
             alert("Este é um conteúdo exclusivo VIP. Faça login ou cadastre-se para continuar!");
@@ -1454,12 +1500,10 @@ function abrirVideo(video) {
         }
 
         if (usuarioLogado.plano !== "VIP") {
-            // Abre o modal de assinatura VIP que você já tem estruturado
             abrirVipModal(video);
             return;
         }
     } else {
-        // Se não for VIP, exige apenas que esteja logado (como já era no seu código)
         if (!usuarioLogado) {
             alert("Você precisa fazer login ou se cadastrar para assistir aos vídeos!");
             abrirAuthModal();
@@ -1467,7 +1511,6 @@ function abrirVideo(video) {
         }
     }
 
-    // 2. Se passou pelas validações, abre o modal do player normalmente
     const modal = document.getElementById("videoModal");
     const container = document.getElementById("videoContainer");
 
@@ -1526,9 +1569,9 @@ function abrirTransmissaoAoVivo() {
 
     const liveModal = document.getElementById("liveModal");
     const livePlayer = document.getElementById("livePlayer");
-    
+
     if (liveModal && livePlayer) {
-        livePlayer.src = "https://player.kick.com/camilatvplus"; 
+        livePlayer.src = urlTransmissaoAoVivo;
         liveModal.style.display = "flex";
     } else {
         console.error("Erro: Elementos do modal da live não encontrados no HTML.");
@@ -1610,7 +1653,7 @@ function realizarCadastro(event) {
         feedback.innerText = "Você precisa aceitar os termos da LGPD para continuar.";
         return;
     }
-     
+
     const nickname = document.getElementById("regNickname").value.trim();
     const contato = document.getElementById("regContato").value.trim();
     const senha = document.getElementById("regPass").value;
@@ -1622,7 +1665,7 @@ function realizarCadastro(event) {
     auth.createUserWithEmailAndPassword(emailAuth, senha)
         .then((userCredential) => {
             const user = userCredential.user;
-            
+
             db.ref('users/' + user.uid).set({
                 uid: user.uid,
                 nickname: nickname,
@@ -1660,7 +1703,7 @@ function onSubmit(token) {
         const event = new Event('submit', { cancelable: true });
         formElement.dispatchEvent(event);
     }
-} 
+}
 
 function realizarLogin(event) {
     event.preventDefault();
@@ -1692,14 +1735,13 @@ function realizarLogin(event) {
                 feedback.style.color = "#22c55e";
                 feedback.innerText = `Bem-vindo(a), ${userData.nickname || 'Usuário'}!`;
 
-                localStorage.setItem("usuarioLogado", JSON.stringify({ 
+                localStorage.setItem("usuarioLogado", JSON.stringify({
                     contato: userData.contato || contatoInput,
                     nickname: userData.nickname || "Usuário",
                     avatar: userData.avatar || "https://i.pinimg.com/1200x/7d/ef/02/7def02d4b167cc8d963c023b4174b360.jpg",
-                    plano: userData.plano || "FREE" // Lê o plano real do banco de dados (FREE ou VIP)
+                    plano: userData.plano || "FREE"
                 }));
 
-              
                 setTimeout(() => {
                     fecharAuthModal();
                     verificarSessaoUsuario();
@@ -1733,9 +1775,8 @@ function solicitarRedefinicaoFirebase(event) {
     feedback.style.color = "#38bdf8";
     feedback.innerText = "A enviar o link de redefinição...";
 
-    // Configurações do redirecionamento
     const actionCodeSettings = {
-        url: 'https://camilatv.vercel.app', // Substitua pelo seu domínio da Vercel
+        url: 'https://camilatv.vercel.app',
         handleCodeInApp: true
     };
 
@@ -1743,7 +1784,7 @@ function solicitarRedefinicaoFirebase(event) {
     .then(() => {
         feedback.style.color = "#22c55e";
         feedback.innerText = "E-mail enviado com sucesso! Verifique a caixa de entrada e o SPAM.";
-        
+
         setTimeout(() => {
             document.getElementById("resetForm").reset();
             mudarAba('login');
@@ -1787,7 +1828,7 @@ function abrirProfileModal() {
 
     document.getElementById("editNickname").value = usuarioLogado.nickname;
     document.getElementById("profileModalAvatar").src = usuarioLogado.avatar;
-    
+
     fotoTempPerfil = usuarioLogado.avatar;
 
     const planoDiv = document.getElementById("profileUserPlano");
@@ -1797,13 +1838,13 @@ function abrirProfileModal() {
     if (usuarioLogado.plano === "VIP") {
         planoDiv.innerText = "VIP 👑";
         planoDiv.style.color = "#22c55e";
-        if (btnUpgrade) btnUpgrade.style.display = "none";    // Esconde o botão de upgrade para VIPs
-        if (divCancelar) divCancelar.style.display = "block"; // Mostra o link discreto de cancelar
+        if (btnUpgrade) btnUpgrade.style.display = "none";
+        if (divCancelar) divCancelar.style.display = "block";
     } else {
         planoDiv.innerText = "FREE 👤";
         planoDiv.style.color = "#facc15";
-        if (btnUpgrade) btnUpgrade.style.display = "block";    // Mostra o botão chamativo para os utilizadores FREE
-        if (divCancelar) divCancelar.style.display = "none";  // Esconde o link de cancelar
+        if (btnUpgrade) btnUpgrade.style.display = "block";
+        if (divCancelar) divCancelar.style.display = "none";
     }
 
     document.getElementById("mensagemProfileFeedback").innerText = "";
@@ -1873,7 +1914,7 @@ function abrirVipModal(video) {
     videoTentandoAssistir = video;
     const feedback = document.getElementById("mensagemVipFeedback");
     if (feedback) feedback.innerText = "";
-    
+
     const vipModal = document.getElementById("vipModal");
     if (vipModal) {
         vipModal.style.display = "flex";
@@ -1890,7 +1931,7 @@ function fecharVipModal() {
 
 function realizarAssinaturaVIP() {
     const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
-    
+
     if (!usuarioLogado) {
         alert("Precisa de iniciar sessão para fazer o upgrade!");
         fecharVipModal();
@@ -1904,7 +1945,6 @@ function realizarAssinaturaVIP() {
         feedback.innerText = "A redirecionar para o pagamento seguro...";
     }
 
-    // Link oficial do Mercado Pago integrado
     const linkPagamentoMercadoPago = "https://mpago.la/2GdDyS9";
 
     setTimeout(() => {
@@ -1917,7 +1957,6 @@ function verificarExpiracaoVip(userId, userData) {
         const dataAtual = new Date();
         const dataExpiracao = new Date(userData.dataExpiracao);
 
-        // Se o prazo venceu, revoga o VIP automaticamente
         if (dataAtual > dataExpiracao) {
             db.ref('users/' + userId).update({
                 plano: "FREE"
@@ -1940,7 +1979,7 @@ function cancelarAssinaturaVIP() {
     }
 
     let usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
-    
+
     if (usuarioLogado) {
         usuarioLogado.plano = "FREE";
         localStorage.setItem("usuarioLogado", JSON.stringify(usuarioLogado));
@@ -2005,19 +2044,6 @@ function abrirHojeNaHistoria(btn) {
 
     irParaHojeHistoria();
 }
-
-const filtrarCategoriaOriginal = filtrarCategoria;
-filtrarCategoria = function(cat, btn) {
-    const hero = document.getElementById("heroBanner");
-    const main = document.querySelector("main.container");
-    const hist = document.getElementById("historiaSection");
-
-    if (hero) hero.style.display = "flex";
-    if (main) main.style.display = "block";
-    if (hist) hist.style.display = "none";
-
-    filtrarCategoriaOriginal(cat, btn);
-};
 
 function sincronizarSelectsHistoria() {
     const mes = String(dataHistoriaAtual.getMonth() + 1).padStart(2, "0");
@@ -2100,7 +2126,6 @@ function carregarEventosDoDia() {
         container.innerHTML = `<p style="color:#64748b; padding: 20px;">Buscando registros de ${dia}/${mes}...</p>`;
     }
 
-    // Busca direto do seu nó no Firebase: hoje_na_historia/MM-DD
     db.ref(`hoje_na_historia/${chave}`).once("value", (snapshot) => {
         const dados = snapshot.val();
         eventosDiaCache = dados ? Object.values(dados).sort((a, b) => Number(a.ano) - Number(b.ano)) : [];
@@ -2125,7 +2150,6 @@ function carregarEventosDoDia() {
             return;
         }
 
-        // Atualiza widget lateral "NESTA DATA (ANOS)"
         if (widgetAnos) {
             const anosUnicos = [...new Set(eventosDiaCache.map(item => item.ano))];
             widgetAnos.innerHTML = `
@@ -2135,7 +2159,6 @@ function carregarEventosDoDia() {
             `;
         }
 
-        // Renderiza os cards na linha do tempo
         if (container) {
             container.innerHTML = "";
             eventosDiaCache.forEach((ev, idx) => {
@@ -2222,9 +2245,7 @@ function salvarEventoHistoria(event) {
         atualizadoEm: new Date().toISOString()
     };
 
-    // Caso esteja editando uma ficha existente
     if (editKey) {
-        // Se mudou o dia/mês (ex: de 12-07 para 12-08), move o registro para a nova data
         if (mesDiaOriginal && mesDiaOriginal !== mesDia) {
             db.ref(`hoje_na_historia/${mesDiaOriginal}/${editKey}`).remove()
                 .then(() => db.ref(`hoje_na_historia/${mesDia}/${editKey}`).set(payload))
@@ -2238,7 +2259,6 @@ function salvarEventoHistoria(event) {
         return;
     }
 
-    // Caso seja uma nova ficha
     payload.criadoEm = new Date().toISOString();
     db.ref(`hoje_na_historia/${mesDia}`).push(payload)
         .then(() => finalizarSalvamentoHistoria(mesDia, "Evento adicionado com sucesso ao Hoje na História!"))
@@ -2252,6 +2272,7 @@ function finalizarSalvamentoHistoria(mesDia, mensagem) {
     carregarFichasHistoriaAdmin();
     carregarEventosDoDia();
 }
+
 function carregarFichasHistoriaAdmin() {
     const inputFiltro = document.getElementById("filtroAdminHistMesDia");
     const listaDiv = document.getElementById("listaFichasHistoriaAdmin");
@@ -2347,6 +2368,7 @@ function excluirFichaHistoria(mesDia, key) {
         })
         .catch((err) => alert("Erro ao excluir: " + err.message));
 }
+
 // --- LÓGICA DE COMUNIDADES E RESTRIÇÃO VIP POR SALA ---
 let salaAtual = "global";
 let chatListenerAtual = null;
@@ -2432,9 +2454,9 @@ function iniciarEscutaChat() {
         Object.values(mensagensObj).forEach(msg => {
             const msgElement = document.createElement("div");
             msgElement.style.cssText = "margin-bottom: 12px; display: flex; gap: 10px; align-items: flex-start;";
-            
-            const badgeVip = msg.plano === "VIP" 
-                ? `<span style="background: #facc15; color: #000; font-size: 0.65rem; font-weight: bold; padding: 1px 6px; border-radius: 4px;">VIP 👑</span>` 
+
+            const badgeVip = msg.plano === "VIP"
+                ? `<span style="background: #facc15; color: #000; font-size: 0.65rem; font-weight: bold; padding: 1px 6px; border-radius: 4px;">VIP 👑</span>`
                 : `<span style="background: rgba(255,255,255,0.1); color: #94a3b8; font-size: 0.65rem; padding: 1px 6px; border-radius: 4px;">FREE</span>`;
 
             msgElement.innerHTML = `
@@ -2517,6 +2539,7 @@ function pedirCriacaoComunidade() {
         iniciarEscutaChat();
     });
 }
+
 // --- PAINEL ADMIN PUXANDO DO FIREBASE ---
 function abrirPainelAdmin() {
     const senhaAdmin = prompt("Digite a senha de Administrador:");
@@ -2525,7 +2548,6 @@ function abrirPainelAdmin() {
         return;
     }
 
-    // Preenche o filtro de fichas com a data de hoje automaticamente
     const hoje = new Date();
     const mesHoje = String(hoje.getMonth() + 1).padStart(2, "0");
     const diaHoje = String(hoje.getDate()).padStart(2, "0");
@@ -2578,7 +2600,6 @@ function fecharAdminModal() {
     if (adminModal) adminModal.style.display = "none";
 }
 
-// 1. Atalhos de teclado: F8 ou Ctrl + Shift + A
 document.addEventListener("keydown", (event) => {
     if (event.code === "F8" || (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "a")) {
         event.preventDefault();
@@ -2586,7 +2607,6 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
-// 2. Gatilho por 5 toques rápidos no logo (agora com a imagem dentro do <a>)
 let cliquesLogo = 0;
 let tempoUltimoClique = 0;
 
@@ -2608,7 +2628,6 @@ function clicarLogoAdmin() {
 function verificarGatilhoUrlAdmin() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("admin") === "1" || window.location.hash.toLowerCase() === "#admin") {
-        // Limpa o #admin ou ?admin=1 da barra de endereço sem recarregar
         history.replaceState(null, "", window.location.pathname);
         abrirPainelAdmin();
     }
@@ -2622,7 +2641,6 @@ document.addEventListener("DOMContentLoaded", () => {
     sincronizarSelectsHistoria();
     verificarGatilhoUrlAdmin();
 
-    // Segurar o dedo (long press) na logo por 1.5s no celular
     const logoTrigger = document.getElementById("logoAdminTrigger");
     if (logoTrigger) {
         let timerPress = null;
@@ -2633,8 +2651,7 @@ document.addEventListener("DOMContentLoaded", () => {
         logoTrigger.addEventListener("touchmove", () => clearTimeout(timerPress));
     }
 });
-// Expõe globalmente
-// Expõe funções globalmente
+
 window.abrirAuthModal = abrirAuthModal;
 window.fecharAuthModal = fecharAuthModal;
 window.fecharVideo = fecharVideo;
