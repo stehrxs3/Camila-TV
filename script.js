@@ -1,4 +1,4 @@
-const firebaseConfig = {
+const firebaseConfig = 
   apiKey: "AIzaSyAN9_GKVO_dOnh11QLvOkpektMYcIhEZHo",
   authDomain: "camilatv-e6782.firebaseapp.com",
   databaseURL: "https://camilatv-e6782-default-rtdb.firebaseio.com",
