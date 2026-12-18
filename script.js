@@ -1,4 +1,4 @@
-const firebaseConfig = 
+const firebaseConfig = {
   apiKey: "AIzaSyAN9_GKVO_dOnh11QLvOkpektMYcIhEZHo",
   authDomain: "camilatv-e6782.firebaseapp.com",
   databaseURL: "https://camilatv-e6782-default-rtdb.firebaseio.com",
@@ -83,7 +83,7 @@ const listaDeVideos = [
         isVip: false
     },
     {
-        id: ,
+        id: 5,
         titulo: "Rock in Rio Lisboa",
         categoria: "Shows",
         data: "23 de junho de 2024",
