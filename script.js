@@ -754,7 +754,7 @@ const listaDeVideos = [
   {
         id: 60,
         titulo: "Rob Peace",
-        categoria: "Movies & Series",
+        categoria: "Vlogs",
         data: "",
         capa: "",
         banner: "",
