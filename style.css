@@ -1534,3 +1534,40 @@ body {
         display: none !important;
     }
 }
+
+/* =========================================
+   BOTÃO X COBRINDO O ÍCONE EXTERNO DO DRIVE
+   ========================================= */
+#videoModal .iframe-container .close-over-drive {
+    position: absolute !important;
+    top: 6px !important;
+    right: 6px !important;
+    width: 48px !important;
+    height: 48px !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 10px !important;
+    font-size: 26px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 9999 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8) !important;
+    transition: background 0.2s !important;
+}
+
+#videoModal .iframe-container .close-over-drive:hover {
+    background: #e50914 !important;
+}
+
+@media screen and (max-width: 768px) {
+    #videoModal .iframe-container .close-over-drive {
+        top: 4px !important;
+        right: 4px !important;
+        width: 52px !important;
+        height: 52px !important;
+    }
+}
