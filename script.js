@@ -2313,6 +2313,33 @@ function fecharArtigoModal() {
     if (modal) modal.style.display = "none";
 }
 
+function voltarParaHome(btn) {
+    const hero = document.getElementById("heroBanner");
+    const main = document.querySelector("main.container");
+    const hist = document.getElementById("historiaSection");
+    const searchInput = document.getElementById("searchInput");
+
+    if (hist) {
+        hist.classList.add("hidden");
+        hist.style.display = "none";
+    }
+    if (hero) hero.style.display = "";
+    if (main) main.style.display = "";
+
+    if (searchInput) searchInput.value = "";
+
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+
+    const sectionTitle = document.getElementById("sectionTitle");
+    if (sectionTitle) sectionTitle.innerText = "Todos os Conteúdos";
+
+    carregarVideos(listaDeVideos);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+ 
 function salvarEventoHistoria(event) {
     event.preventDefault();
 
@@ -2772,7 +2799,7 @@ window.enviarMensagemChat = enviarMensagemChat;
 window.pedirCriacaoComunidade = pedirCriacaoComunidade;
 window.cancelarAssinaturaVIP = cancelarAssinaturaVIP;
 window.toggleMinhaListaHero = toggleMinhaListaHero;
-
+window.voltarParaHome = voltarParaHome;
 window.abrirHojeNaHistoria = abrirHojeNaHistoria;
 window.irParaHojeHistoria = irParaHojeHistoria;
 window.voltarHojeHistoria = voltarHojeHistoria;
