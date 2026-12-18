@@ -41,7 +41,7 @@ const listaDeVideos = [
         data: "13 de setembro de 2025",
         capa: "https://drive.google.com/file/d/14zEeyPXmt9DFqf-QKNmoZ-H-6eu653l3/view?usp=sharing",
         banner: "https://drive.google.com/file/d/1nSZi9zZD9gAFKfIq-HuodyjBQx48S1r6/view?usp=sharing",
-        descricao: "Apresentação inesquecível que marcou o encerramento oficial da Yours' C Tour com direito a violão em Ai Se Eu Te Pego, funk no palco e muita proximidade com os fãs na grade.",
+        descricao: "Camila Cabello sobe ao palco do The Town, em São Paulo, para realizar o último show da aclamada Yours, C Tour. Uma apresentação especial que marca o encerramento de uma era, reunindo grandes sucessos, performances marcantes e toda a energia da artista.",
         videoUrl: " https://drive.google.com/file/d/14VgC6saKwAidhWpka3TlRvhvio8dXPZn/view?usp=drive_link",
         destaque: true,
         isVip: false
