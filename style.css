@@ -32,12 +32,12 @@ body {
 .logo-link {
     display: inline-flex;
     align-items: center;
-    height: 38px;
+    height: 40px;
     cursor: pointer;
     text-decoration: none;
     flex-shrink: 0;
     margin-right: 30px;
-    margin-left: -25px;
+    margin-left: -10px;
 }
 
 .logo-img {
