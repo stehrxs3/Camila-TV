@@ -1366,6 +1366,58 @@ function configurarDestaque() {
     document.getElementById("heroTitle").innerText = destaque.titulo || "";
     document.getElementById("heroDesc").innerText = destaque.descricao || "";
     document.getElementById("heroBadge").innerText = destaque.categoria || "EM DESTAQUE";
+    atualizarBotaoHeroLista();
+}
+
+function obterMinhaLista() {
+    try {
+        const salvo = JSON.parse(localStorage.getItem("camilatv_minha_lista"));
+        return Array.isArray(salvo) ? salvo : [];
+    } catch {
+        return [];
+    }
+}
+
+function salvarMinhaLista(ids) {
+    localStorage.setItem("camilatv_minha_lista", JSON.stringify(ids));
+    if (typeof auth !== "undefined" && auth.currentUser && typeof db !== "undefined") {
+        db.ref(`users/${auth.currentUser.uid}/minhaLista`).set(ids).catch(() => {});
+    }
+}
+
+function estaNaMinhaLista(videoId) {
+    return obterMinhaLista().includes(videoId);
+}
+
+function toggleMinhaLista(video, event) {
+    if (event) event.stopPropagation();
+    if (!video || video.id === undefined) return;
+
+    const lista = obterMinhaLista();
+    const idx = lista.indexOf(video.id);
+
+    if (idx >= 0) {
+        lista.splice(idx, 1);
+    } else {
+        lista.unshift(video.id);
+    }
+
+    salvarMinhaLista(lista);
+    atualizarBotaoHeroLista();
+    carregarVideos(listaDeVideos);
+}
+
+function toggleMinhaListaHero() {
+    if (!videoDestaqueAtual) return;
+    toggleMinhaLista(videoDestaqueAtual);
+}
+
+function atualizarBotaoHeroLista() {
+    const btn = document.getElementById("heroListaBtn");
+    if (!btn || !videoDestaqueAtual) return;
+    const salvo = estaNaMinhaLista(videoDestaqueAtual.id);
+    btn.textContent = salvo ? "✓ Na Minha Lista" : "+ Minha Lista";
+    btn.classList.toggle("in-list", salvo);
 }
 
 function criarCardVideo(video) {
@@ -1374,11 +1426,13 @@ function criarCardVideo(video) {
     card.onclick = () => abrirVideo(video);
 
     const imagemCapa = converterImagemDrive(video.capa);
+    const salvo = estaNaMinhaLista(video.id);
     const seloVipHtml = video.isVip
         ? `<span style="position: absolute; top: 8px; right: 8px; background: #facc15; color: #000; font-size: 0.7rem; font-weight: bold; padding: 2px 8px; border-radius: 4px; z-index: 2;">VIP 👑</span>`
         : "";
 
     card.innerHTML = `
+        <button type="button" class="card-btn-lista ${salvo ? "saved" : ""}" title="${salvo ? "Remover da Minha Lista" : "Adicionar à Minha Lista"}">${salvo ? "✓ Lista" : "+ Lista"}</button>
         ${seloVipHtml}
         <img src="${imagemCapa}" alt="${video.titulo}">
         <div class="card-info">
@@ -1386,6 +1440,11 @@ function criarCardVideo(video) {
             <div class="card-category">${video.categoria}</div>
         </div>
     `;
+
+    const btnLista = card.querySelector(".card-btn-lista");
+    if (btnLista) {
+        btnLista.onclick = (e) => toggleMinhaLista(video, e);
+    }
     return card;
 }
 
@@ -1394,6 +1453,7 @@ function carregarVideos(videos) {
     const sectionTitle = document.getElementById("sectionTitle");
     if (!videoGrid) return;
 
+    atualizarBotaoHeroLista();
     videoGrid.innerHTML = "";
     const videosValidos = videos.filter(v => v && v.titulo);
 
@@ -1417,11 +1477,34 @@ function carregarVideos(videos) {
     videoGrid.className = "categories-rows-wrapper";
     if (sectionTitle) sectionTitle.style.display = "none";
 
-    const ordemCategorias = ["Shows", "Performances", "Entrevistas", "Movies & Series", "Vlogs"];
+    const idsMinhaLista = obterMinhaLista();
+    const videosMinhaLista = idsMinhaLista
+        .map(id => listaDeVideos.find(v => v && v.id === id && v.titulo))
+        .filter(Boolean);
+
+    if (videosMinhaLista.length > 0) {
+        const rowSection = document.createElement("div");
+        rowSection.className = "category-row-section";
+
+        const tituloFileira = document.createElement("h3");
+        tituloFileira.className = "category-row-title";
+        tituloFileira.innerText = "Minha Lista";
+
+        const rowTrack = document.createElement("div");
+        rowTrack.className = "category-row-track";
+        videosMinhaLista.forEach(video => rowTrack.appendChild(criarCardVideo(video)));
+
+        rowSection.appendChild(tituloFileira);
+        rowSection.appendChild(rowTrack);
+        videoGrid.appendChild(rowSection);
+    }
+
+    const ordemCategorias = ["Shows", "Performances", "Entrevistas", "Movies & Series", "Extras"];
     const grupos = {};
 
     videosValidos.forEach(video => {
-        const cat = (video.categoria || "Outros").trim();
+        let cat = (video.categoria || "Extras").trim();
+        if (cat.toLowerCase() === "vlogs") cat = "Extras";
         if (!grupos[cat]) grupos[cat] = [];
         grupos[cat].push(video);
     });
@@ -1439,11 +1522,10 @@ function carregarVideos(videos) {
 
         const tituloFileira = document.createElement("h3");
         tituloFileira.className = "category-row-title";
-        tituloFileira.innerText = categoria === "Vlogs" ? "Extras" : categoria;
+        tituloFileira.innerText = categoria;
 
         const rowTrack = document.createElement("div");
         rowTrack.className = "category-row-track";
-
         lista.forEach(video => rowTrack.appendChild(criarCardVideo(video)));
 
         rowSection.appendChild(tituloFileira);
@@ -2021,9 +2103,6 @@ function cancelarAssinaturaVIP() {
     }
 }
 
-// ==========================================
-// HOJE NA HISTÓRIA (CURIOSIDADES, FOTOS E ARTIGOS)
-// ==========================================
 let dataHistoriaAtual = new Date();
 let eventosDiaCache = [];
 
@@ -2369,7 +2448,6 @@ function excluirFichaHistoria(mesDia, key) {
         .catch((err) => alert("Erro ao excluir: " + err.message));
 }
 
-// --- LÓGICA DE COMUNIDADES E RESTRIÇÃO VIP POR SALA ---
 let salaAtual = "global";
 let chatListenerAtual = null;
 
@@ -2540,7 +2618,6 @@ function pedirCriacaoComunidade() {
     });
 }
 
-// --- PAINEL ADMIN PUXANDO DO FIREBASE ---
 function abrirPainelAdmin() {
     const senhaAdmin = prompt("Digite a senha de Administrador:");
     if (senhaAdmin !== "blogomelhor") {
@@ -2679,6 +2756,7 @@ window.mudarSalaChat = mudarSalaChat;
 window.enviarMensagemChat = enviarMensagemChat;
 window.pedirCriacaoComunidade = pedirCriacaoComunidade;
 window.cancelarAssinaturaVIP = cancelarAssinaturaVIP;
+window.toggleMinhaListaHero = toggleMinhaListaHero;
 
 window.abrirHojeNaHistoria = abrirHojeNaHistoria;
 window.irParaHojeHistoria = irParaHojeHistoria;
