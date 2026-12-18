@@ -33,7 +33,7 @@ body {
 .logo-link {
     display: inline-flex;
     align-items: center;
-    height: 38px; /* Mesma altura que o texto antigo tinha */
+    height: 38px;
     cursor: pointer;
     text-decoration: none;
     flex-shrink: 0;
@@ -42,7 +42,7 @@ body {
 }
 
 .logo-img {
-    height: 38px; /* Altura perfeita para ficar proporcional ao menu */
+    height: 38px;
     width: auto;
     object-fit: contain;
     display: block;
@@ -155,6 +155,7 @@ body {
         transform: scale(1);
     }
 }
+
 .cat-btn {
     background: none;
     border: none;
@@ -164,6 +165,7 @@ body {
     border-radius: 20px;
     cursor: pointer;
     transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
 .cat-btn:hover {
@@ -195,6 +197,7 @@ body {
     gap: 8px;
     font-size: 0.85rem;
     transition: background 0.3s, transform 0.2s;
+    white-space: nowrap;
 }
 
 .live-btn:hover {
@@ -216,11 +219,7 @@ body {
     50% { opacity: 0.2; }
 }
 
-
-/* === HOJE NA HISTÓRIA (TIMELINE) === */
-/* =========================================================
-   FLASHBACK CC (LAYOUT IMAGEM 1 + TIMELINE IMAGEM 2)
-   ========================================================= */
+/* === HOJE NA HISTÓRIA (TIMELINE / FLASHBACK CC) === */
 .historia-section {
     padding: 105px 6% 70px;
     min-height: 88vh;
@@ -236,7 +235,6 @@ body {
     align-items: start;
 }
 
-/* Banner Superior de Data (Estilo Imagem 1) */
 .flashback-date-banner {
     background: linear-gradient(135deg, #0d1322 0%, #090d16 100%);
     border: 1px solid rgba(59, 130, 246, 0.22);
@@ -292,7 +290,6 @@ body {
     color: #fff;
 }
 
-/* Feed Linha do Tempo Vertical (Pegada Imagem 2) */
 .flashback-timeline-feed {
     position: relative;
     padding-left: 26px;
@@ -325,7 +322,6 @@ body {
     border-color: rgba(59, 130, 246, 0.45);
 }
 
-/* Bolinha conectora na linha vertical */
 .timeline-card-item::before {
     content: "";
     position: absolute;
@@ -346,7 +342,6 @@ body {
     margin-bottom: 10px;
 }
 
-/* Pílula do Ano com borda neon roxa/azul (Estilo Imagem 2) */
 .pill-ano-neon {
     display: inline-block;
     padding: 4px 16px;
@@ -409,7 +404,6 @@ body {
     color: #fff;
 }
 
-/* Widgets Laterais (Idênticos à Imagem 1) */
 .flashback-sidebar-widgets {
     display: flex;
     flex-direction: column;
@@ -495,48 +489,12 @@ body {
     font-weight: 700;
 }
 
-/* Responsivo Flashback CC */
 @media screen and (max-width: 960px) {
     .flashback-grid-layout {
         grid-template-columns: 1fr;
     }
 
     .flashback-date-controls h2 {
-        font-size: 1.4rem;
-    }
-}
-@media screen and (max-width: 768px) {
-    .historia-nav-date h1 {
-        font-size: 1.45rem;
-    }
-
-    .timeline-wrapper {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-}
-
-/* Responsivo Mobile */
-@media screen and (max-width: 768px) {
-    .timeline-wrapper::before {
-        left: 20px;
-    }
-
-    .timeline-item {
-        width: 100%;
-        left: 0 !important;
-        padding: 15px 10px 15px 55px;
-    }
-
-    .timeline-item.left .timeline-year,
-    .timeline-item.right .timeline-year {
-        left: -6px;
-        right: auto;
-        font-size: 0.78rem;
-        padding: 3px 8px;
-    }
-
-    .historia-nav-date h1 {
         font-size: 1.4rem;
     }
 }
@@ -678,6 +636,45 @@ body {
     gap: 20px;
 }
 
+/* === FILEIRAS HORIZONTAIS POR CATEGORIA === */
+.categories-rows-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+}
+
+.category-row-section {
+    width: 100%;
+}
+
+.category-row-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    padding-left: 10px;
+    border-left: 4px solid #2b39d2;
+}
+
+.category-row-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.category-row-track .card {
+    flex: 0 0 195px;
+    scroll-snap-align: start;
+}
+
+.category-row-track .card img {
+    height: 280px;
+}
+
 .card {
     background-color: #0b1329;
     border-radius: 10px;
@@ -772,7 +769,6 @@ body {
     border: none;
 }
 
-/* Camada bloqueadora de cliques do Google Drive */
 .video-overlay-blocker {
     position: absolute;
     top: 0;
@@ -784,7 +780,6 @@ body {
     pointer-events: none;
 }
 
-/* Botão de Sair / Fechar do Vídeo */
 .btn-sair-video {
     position: absolute;
     top: 15px;
@@ -1053,49 +1048,39 @@ body {
     border-color: #38bdf8;
 }
 
-
 @media screen and (max-width: 768px) {
     .navbar {
-        padding: 8px 10px;
-        gap: 6px;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .nav-left {
-        display: flex;
-        align-items: center;
+        flex-wrap: wrap;
+        padding: 8px 12px;
         gap: 8px;
-        flex: 1;
-        min-width: 0;
+    }
 
+    .nav-left,
+    .nav-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+        min-width: 0;
     }
-    
-.logo-link {
+
+    .logo-link {
+        margin: 0;
         height: 26px;
-        margin-left: -12px;
-        margin-right: 10px;
     }
-    
-  .logo-img {
+
+    .logo-img {
         height: 22px;
-        transform: scale(1.5);
-        transform-origin: center;
+        transform: scale(1.25);
+        transform-origin: left center;
     }
-    
+
     .categories {
-        display: flex;
+        max-width: none;
         overflow-x: auto;
-        white-space: nowrap;
-        scrollbar-width: none; 
+        scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
-        padding: 3px 6px;
+        padding: 3px 5px;
         gap: 4px;
-        background: rgba(255, 255, 255, 0.12); 
-        border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        max-width: 140px;
     }
 
     .categories::-webkit-scrollbar {
@@ -1104,39 +1089,34 @@ body {
 
     .cat-btn {
         flex-shrink: 0;
-        padding: 4px 10px; 
+        padding: 4px 10px;
         font-size: 0.75rem;
         font-weight: 600;
         border-radius: 12px;
     }
 
-    .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        flex-shrink: 0;
-    }
-
     .live-btn {
-        padding: 4px 6px;
-        font-size: 0.65rem;
-        gap: 3px;
+        padding: 5px 8px;
+        font-size: 0.7rem;
+        gap: 4px;
     }
 
     .live-dot {
-        width: 5px;
-        height: 5px;
+        width: 6px;
+        height: 6px;
     }
 
     .nav-right input {
-        width: 55px;
-        padding: 5px 6px;
-        font-size: 0.7rem;
-        border-radius: 10px;
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        padding: 6px 10px;
+        font-size: 0.78rem;
+        border-radius: 12px;
     }
 
     .nav-right input:focus {
-        width: 85px;
+        width: auto;
     }
 
     .user-profile-btn {
@@ -1149,11 +1129,12 @@ body {
         display: none !important;
     }
 
-    .user-profile-btn img, .btn-auth-trigger {
+    .user-profile-btn img,
+    .btn-auth-trigger {
         width: 30px;
         height: 30px;
         border-radius: 50%;
-        border: 2px solid #2b39d2; 
+        border: 2px solid #2b39d2;
         box-shadow: 0 0 6px rgba(43, 57, 210, 0.6);
         object-fit: cover;
     }
@@ -1166,25 +1147,55 @@ body {
     }
 
     .hero {
-        padding: 0 20px 40px 20px;
-        min-height: 400px;
-        height: 75vh;
+        min-height: 410px;
+        height: 68vh;
+        padding: 0 18px 34px 18px;
     }
 
     .hero h2 {
-        font-size: 2.1rem;
+        font-size: 1.85rem;
+    }
+
+    .hero p {
+        font-size: 0.88rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 10px 16px;
+        font-size: 0.88rem;
     }
 
     .container {
-        padding: 0 20px 40px 20px;
+        padding: 16px 14px 40px 14px;
     }
 
-    .card img {
-        width: 100%;
-        height: 331.1px;
-        object-fit: cover;
+    .category-row-title {
+        font-size: 1.15rem;
+        margin-bottom: 10px;
     }
-    
+
+    .category-row-track {
+        gap: 12px;
+    }
+
+    .category-row-track .card {
+        flex: 0 0 148px;
+    }
+
+    .category-row-track .card img {
+        height: 215px;
+    }
+
     .video-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
@@ -1203,7 +1214,7 @@ body {
 
     .avatar-options {
         display: flex;
-        flex-wrap: wrap; 
+        flex-wrap: wrap;
         gap: 8px;
         justify-content: center;
     }
@@ -1214,8 +1225,9 @@ body {
     }
 
     .auth-container {
-        max-height: 85vh; 
-        overflow-y: auto;  
+        max-height: 85vh;
+        overflow-y: auto;
         padding: 20px 16px;
     }
 }
+
