@@ -750,6 +750,21 @@ const listaDeVideos = [
         destaque: false,
         isVip: false
    },
+  //Extras//
+  {
+        id: 60,
+        titulo: "Rob Peace",
+        categoria: "Movies & Series",
+        data: "",
+        capa: "",
+        banner: "",
+        descricao: "",
+        videoUrl: "",
+        destaque: false,
+        isVip: false
+    },
+  
+  
       
   //Movies & Series//
         {
