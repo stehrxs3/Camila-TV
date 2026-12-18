@@ -11,6 +11,9 @@ body {
     overflow-x: hidden;
 }
 
+/* =========================================
+   NAVBAR (CABEÇALHO)
+   ========================================= */
 .navbar {
     background: linear-gradient(to bottom, rgba(3, 7, 18, 0.95), rgba(3, 7, 18, 0.7));
     padding: 20px 50px;
@@ -58,102 +61,6 @@ body {
     border-radius: 30px;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Container de fundo escuro com desfoque */
-#vipModal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(5px);
-    justify-content: center;
-    align-items: center;
-}
-
-/* Caixa principal do Modal */
-#vipModal .modal-content {
-    background: linear-gradient(145deg, #1e293b, #0f172a);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    padding: 30px 24px;
-    width: 90%;
-    max-width: 400px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
-    position: relative;
-    color: #ffffff;
-    animation: modalFadeIn 0.3s ease-out;
-}
-
-/* Botão de Fechar (X) */
-#vipModal .close {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 1.5rem;
-    color: #94a3b8;
-    cursor: pointer;
-    transition: color 0.2s;
-}
-
-#vipModal .close:hover {
-    color: #ffffff;
-}
-
-/* Cartão do Plano */
-#vipModal .plan-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(250, 204, 21, 0.3);
-    border-radius: 12px;
-    padding: 16px;
-    margin: 20px 0;
-    text-align: center;
-}
-
-#vipModal .plan-card h3 {
-    margin: 0 0 8px 0;
-    font-size: 1.1rem;
-    color: #cbd5e1;
-}
-
-/* Botão Principal de Ativação */
-#btnUpgradeVIP {
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    color: #ffffff;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 1rem;
-    width: 100%;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-#btnUpgradeVIP:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.6);
-}
-
-#btnUpgradeVIP:active {
-    transform: translateY(0);
-}
-
-/* Animação de Entrada */
-@keyframes modalFadeIn {
-    from {
-        opacity: 0;
-        transform: scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
 }
 
 .cat-btn {
@@ -219,18 +126,170 @@ body {
     50% { opacity: 0.2; }
 }
 
-/* === HOJE NA HISTÓRIA (TIMELINE / FLASHBACK CC) === */
+.nav-right input {
+    background-color: rgba(255, 255, 255, 0.155);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 17px;
+    outline: none;
+    font-size: 0.85rem;
+    transition: width 0.3s;
+}
+
+.nav-right input:focus {
+    border-color: #38bdf8;
+}
+
+.btn-auth-trigger {
+    background-color: #2b39d2;
+    color: #ffffff;
+    border: none;
+    padding: 9px 18px;
+    font-size: 0.85rem;
+    border-radius: 17px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-auth-trigger:hover {
+    background-color: #1e289f;
+}
+
+.user-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 4px 12px 4px 6px;
+    border-radius: 20px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.user-profile-btn img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* =========================================
+   MODAL VIP
+   ========================================= */
+#vipModal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+#vipModal .modal-content {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 30px 24px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+    position: relative;
+    color: #ffffff;
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+#vipModal .close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5rem;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#vipModal .close:hover {
+    color: #ffffff;
+}
+
+#vipModal .plan-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+#vipModal .plan-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    color: #cbd5e1;
+}
+
+#btnUpgradeVIP {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#btnUpgradeVIP:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.6);
+}
+
+#btnUpgradeVIP:active {
+    transform: translateY(0);
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================================
+   HOJE NA HISTÓRIA / FLASHBACK CC
+   ========================================= */
+#historiaSection,
 .historia-section {
-    padding: 105px 6% 70px;
-    min-height: 88vh;
+    padding: 96px 5% 64px;
+    min-height: 85vh;
     background-color: #07090f;
+}
+
+#historiaSection.hidden {
+    display: none !important;
 }
 
 .flashback-grid-layout {
     display: grid;
-    grid-template-columns: 1fr 310px;
-    gap: 28px;
-    max-width: 1280px;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 24px;
+    max-width: 1240px;
     margin: 0 auto;
     align-items: start;
 }
@@ -240,8 +299,8 @@ body {
     border: 1px solid rgba(59, 130, 246, 0.22);
     border-left: 4px solid #2563eb;
     border-radius: 14px;
-    padding: 22px 28px;
-    margin-bottom: 26px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
@@ -259,11 +318,13 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .flashback-date-controls h2 {
-    font-size: 2rem;
+    font-size: clamp(1.25rem, 2.5vw, 1.95rem);
+    line-height: 1.15;
+    margin: 0;
     font-weight: 900;
     letter-spacing: 1px;
     color: #ffffff;
@@ -292,10 +353,11 @@ body {
 
 .flashback-timeline-feed {
     position: relative;
-    padding-left: 26px;
+    min-width: 0;
+    padding-left: 24px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
 }
 
 .flashback-timeline-feed::before {
@@ -313,7 +375,7 @@ body {
     background: #0c101b;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 14px;
-    padding: 20px 22px;
+    padding: 18px 20px;
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
@@ -408,6 +470,9 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    min-width: 0;
+    position: sticky;
+    top: 96px;
 }
 
 .fb-widget-card {
@@ -440,120 +505,9 @@ body {
 
 .fb-select-row {
     display: grid;
-    grid-template-columns: 75px 1fr;
-    gap: 8px;
-    margin: 12px 0;
-}
-/* =========================================
-   AJUSTE DO FLASHBACK CC (PC E CELULAR)
-   ========================================= */
-#historiaSection,
-.historia-section {
-    padding: 96px 5% 64px;
-    min-height: 85vh;
-    background-color: #07090f;
-}
-
-.flashback-grid-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 310px;
-    gap: 24px;
-    max-width: 1240px;
-    margin: 0 auto;
-    align-items: start;
-}
-
-.flashback-date-banner {
-    padding: 18px 22px;
-    margin-bottom: 20px;
-}
-
-.flashback-date-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.flashback-date-controls h2 {
-    font-size: clamp(1.25rem, 2.5vw, 1.95rem);
-    line-height: 1.15;
-    margin: 0;
-}
-
-.flashback-timeline-feed {
-    min-width: 0;
-    padding-left: 24px;
-    gap: 16px;
-}
-
-.timeline-card-item {
-    padding: 18px 20px;
-}
-
-.flashback-sidebar-widgets {
-    min-width: 0;
-    position: sticky;
-    top: 96px;
-}
-
-.fb-select-row {
-    display: grid;
     grid-template-columns: 78px minmax(0, 1fr);
     gap: 8px;
     margin: 12px 0;
-}
-
-@media screen and (max-width: 960px) {
-    .flashback-grid-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .flashback-sidebar-widgets {
-        position: static;
-        top: auto;
-    }
-}
-
-@media screen and (max-width: 768px) {
-    #historiaSection,
-    .historia-section {
-        padding: 74px 14px 56px;
-    }
-
-    .flashback-date-banner {
-        padding: 14px 16px;
-        margin-bottom: 16px;
-    }
-
-    .flashback-date-controls {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .flashback-date-controls h2 {
-        order: -1;
-        width: 100%;
-        font-size: 1.25rem;
-    }
-
-    .btn-nav-banner {
-        padding: 7px 12px;
-        font-size: 0.8rem;
-    }
-
-    .flashback-timeline-feed {
-        padding-left: 18px;
-    }
-
-    .timeline-card-item {
-        padding: 15px 16px;
-    }
-
-    .fb-select-row {
-        grid-template-columns: 70px minmax(0, 1fr);
-    }
 }
 
 .fb-select-row select {
@@ -600,47 +554,9 @@ body {
     font-weight: 700;
 }
 
-@media screen and (max-width: 960px) {
-    .flashback-grid-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .flashback-date-controls h2 {
-        font-size: 1.4rem;
-    }
-}
-
-.nav-right input {
-    background-color: rgba(255, 255, 255, 0.155);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #fff;
-    padding: 11px 18px;
-    border-radius: 17px;
-    outline: none;
-    font-size: 0.85rem;
-    transition: width 0.3s;
-}
-
-.nav-right input:focus {
-    border-color: #38bdf8;
-}
-
-.btn-auth-trigger {
-    background-color: #2b39d2;
-    color: #ffffff;
-    border: none;
-    padding: 9px 18px;
-    font-size: 0.85rem;
-    border-radius: 17px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: background 0.2s;
-}
-
-.btn-auth-trigger:hover {
-    background-color: #1e289f;
-}
-
+/* =========================================
+   HERO / BANNER PRINCIPAL
+   ========================================= */
 .hero {
     position: relative;
     width: 100%;
@@ -711,6 +627,11 @@ body {
     transition: transform 0.2s, background-color 0.2s;
 }
 
+.btn-primary:hover {
+    background-color: #1e289f;
+    transform: scale(1.03);
+}
+
 .btn-secondary {
     background: rgba(255, 255, 255, 0.15);
     color: #ffffff;
@@ -724,11 +645,15 @@ body {
     transition: transform 0.2s, background-color 0.2s;
 }
 
-.btn-primary:hover {
-    background-color: #1e289f;
-    transform: scale(1.03);
+.btn-secondary.in-list {
+    background: rgba(43, 57, 210, 0.35);
+    border-color: #38bdf8;
+    color: #ffffff;
 }
 
+/* =========================================
+   CATÁLOGO / CARDS
+   ========================================= */
 .container {
     padding: 30px 50px 60px 50px;
     position: relative;
@@ -747,7 +672,6 @@ body {
     gap: 20px;
 }
 
-/* === FILEIRAS HORIZONTAIS POR CATEGORIA === */
 .categories-rows-wrapper {
     display: flex;
     flex-direction: column;
@@ -825,6 +749,31 @@ body {
     margin-top: 2px;
 }
 
+.card-btn-lista {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 3;
+    background: rgba(3, 7, 18, 0.85);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.card-btn-lista:hover,
+.card-btn-lista.saved {
+    background: #2b39d2;
+    border-color: #60a5fa;
+}
+
+/* =========================================
+   MODAIS E PLAYER DE VÍDEO
+   ========================================= */
 .modal {
     display: none;
     position: fixed;
@@ -866,18 +815,60 @@ body {
     color: #e50914;
 }
 
-.iframe-container {
+/* PLAYER DE VÍDEO LIMPO (PC E CELULAR) */
+#videoModal .modal-clean {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 820px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding-top: 48px;
+}
+
+#videoModal .close-btn,
+#videoModal .btn-sair-video {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    left: auto;
+    margin: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 50;
+}
+
+#videoModal .btn-sair-video:hover {
+    background-color: #e50914;
+    transform: scale(1.05);
+}
+
+#videoModal .iframe-container {
     position: relative;
+    flex: 0 0 auto;
     width: 100%;
     aspect-ratio: 16 / 9;
+    height: auto;
+    max-height: none;
     background-color: #000000;
 }
 
-.iframe-container iframe,
-.iframe-container video {
+#videoModal .iframe-container iframe,
+#videoModal .iframe-container video {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    border: none;
+    border: 0;
 }
 
 .video-overlay-blocker {
@@ -889,30 +880,6 @@ body {
     z-index: 5;
     background: transparent;
     pointer-events: none;
-}
-
-.btn-sair-video {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    z-index: 10;
-    background-color: rgba(0, 0, 0, 0.7);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s, transform 0.2s;
-}
-
-.btn-sair-video:hover {
-    background-color: #e50914;
-    transform: scale(1.05);
 }
 
 .modal-info-body {
@@ -961,6 +928,9 @@ body {
     line-height: 1.6;
 }
 
+/* =========================================
+   AUTENTICAÇÃO / CONTATO
+   ========================================= */
 .auth-container {
     position: relative;
     background-color: #0b0f19;
@@ -1067,27 +1037,6 @@ body {
     box-shadow: 0 0 10px rgba(43, 57, 210, 0.5);
 }
 
-.user-profile-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 4px 12px 4px 6px;
-    border-radius: 20px;
-    cursor: pointer;
-    color: #fff;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-.user-profile-btn img {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
 .btn-submit {
     width: 100%;
     background-color: #2b39d2;
@@ -1111,7 +1060,6 @@ body {
     text-align: center;
 }
 
-/* Seção de Contato */
 .contact-section {
     background-color: #0f172a;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -1158,35 +1106,10 @@ body {
 .contact-form textarea:focus {
     border-color: #38bdf8;
 }
-.btn-secondary.in-list {
-    background: rgba(43, 57, 210, 0.35);
-    border-color: #38bdf8;
-    color: #ffffff;
-}
 
-.card-btn-lista {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    z-index: 3;
-    background: rgba(3, 7, 18, 0.85);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 6px;
-    padding: 3px 8px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
-}
-
-.card-btn-lista:hover,
-.card-btn-lista.saved {
-    background: #2b39d2;
-    border-color: #60a5fa;
-}
-
-
+/* =========================================
+   CHAT & COMUNIDADES (PC E CELULAR)
+   ========================================= */
 #chatModal .modal-clean,
 #chatModal .chat-modal-box {
     display: flex !important;
@@ -1208,6 +1131,11 @@ body {
     margin-bottom: 10px;
 }
 
+#chatModal .chat-header h3 {
+    font-size: 1.15rem;
+    color: #fff;
+}
+
 #chatModal .chat-rooms-bar {
     display: flex !important;
     flex-direction: row !important;
@@ -1216,9 +1144,17 @@ body {
     gap: 8px !important;
     width: 100% !important;
     overflow-x: auto !important;
+    overflow-y: hidden !important;
     padding: 6px 2px 10px !important;
     margin-bottom: 12px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     flex-shrink: 0 !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+#chatModal .chat-rooms-bar::-webkit-scrollbar {
+    display: none;
 }
 
 #chatModal #listaComunidadesExtras {
@@ -1235,6 +1171,26 @@ body {
     width: auto !important;
     flex: 0 0 auto !important;
     white-space: nowrap !important;
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#chatModal .chat-tab.active {
+    background: #2b39d2;
+    border-color: #38bdf8;
+    color: #fff;
+}
+
+#chatModal .chat-tab-add {
+    background: rgba(250, 204, 21, 0.15);
+    border-color: rgba(250, 204, 21, 0.5);
+    color: #facc15;
 }
 
 #chatModal #chatMessages,
@@ -1270,6 +1226,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     border-radius: 10px !important;
     color: #ffffff !important;
+    outline: none;
 }
 
 #chatModal .chat-form .btn-submit,
@@ -1282,345 +1239,23 @@ body {
     white-space: nowrap !important;
 }
 
-@media screen and (max-width: 768px) {
-    #chatModal .modal-clean,
-    #chatModal .chat-modal-box {
-        width: 100% !important;
-        height: 86dvh !important;
-        padding: 14px !important;
+/* =========================================
+   RESPONSIVO: TABLET (<= 960px)
+   ========================================= */
+@media screen and (max-width: 960px) {
+    .flashback-grid-layout {
+        grid-template-columns: 1fr;
     }
 
-    #chatModal .chat-form .btn-submit,
-    #chatModal form button[type="submit"] {
-        min-width: 84px !important;
-        padding: 10px 14px !important;
-    }
-}
-@media screen and (max-width: 768px) {
-    .navbar {
-        flex-wrap: wrap;
-        padding: 8px 12px;
-        gap: 8px;
-    }
-
-    .nav-left,
-    .nav-right {
-        width: 100%;
-        justify-content: space-between;
-        gap: 6px;
-        min-width: 0;
-    }
-
-    .logo-link {
-        margin: 0;
-        height: 26px;
-    }
-
-    .logo-img {
-        height: 22px;
-        transform: scale(1.25);
-        transform-origin: left center;
-    }
-
-    .categories {
-        max-width: none;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        padding: 3px 5px;
-        gap: 4px;
-    }
-
-    .categories::-webkit-scrollbar {
-        display: none;
-    }
-
-    .cat-btn {
-        flex-shrink: 0;
-        padding: 4px 10px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        border-radius: 12px;
-    }
-
-    .live-btn {
-        padding: 5px 8px;
-        font-size: 0.7rem;
-        gap: 4px;
-    }
-
-    .live-dot {
-        width: 6px;
-        height: 6px;
-    }
-
-    .nav-right input {
-        flex: 1;
-        width: auto;
-        min-width: 0;
-        padding: 6px 10px;
-        font-size: 0.78rem;
-        border-radius: 12px;
-    }
-
-    .nav-right input:focus {
-        width: auto;
-    }
-
-    .user-profile-btn {
-        padding: 0;
-        background: transparent;
-        border: none;
-    }
-
-    .user-profile-btn span {
-        display: none !important;
-    }
-
-    .user-profile-btn img,
-    .btn-auth-trigger {
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        border: 2px solid #2b39d2;
-        box-shadow: 0 0 6px rgba(43, 57, 210, 0.6);
-        object-fit: cover;
-    }
-
-    .btn-auth-trigger {
-        padding: 4px 8px;
-        font-size: 0.7rem;
-        width: auto;
-        border-radius: 12px;
-    }
-
-    .hero {
-        min-height: 410px;
-        height: 68vh;
-        padding: 0 18px 34px 18px;
-    }
-
-    .hero h2 {
-        font-size: 1.85rem;
-    }
-
-    .hero p {
-        font-size: 0.88rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    .hero-buttons {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .btn-primary,
-    .btn-secondary {
-        padding: 10px 16px;
-        font-size: 0.88rem;
-    }
-
-    .container {
-        padding: 16px 14px 40px 14px;
-    }
-
-    .category-row-title {
-        font-size: 1.15rem;
-        margin-bottom: 10px;
-    }
-
-    .category-row-track {
-        gap: 12px;
-    }
-
-    .category-row-track .card {
-        flex: 0 0 148px;
-    }
-
-    .category-row-track .card img {
-        height: 215px;
-    }
-
-    .video-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .modal {
-        padding: 15px;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .modal-clean {
-        max-height: 85vh;
-        overflow-y: auto;
-    }
-
-    .avatar-options {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        justify-content: center;
-    }
-
-    .avatar-option img {
-        width: 40px;
-        height: 40px;
-    }
-
-    .auth-container {
-        max-height: 85vh;
-        overflow-y: auto;
-        padding: 20px 16px;
+    .flashback-sidebar-widgets {
+        position: static;
+        top: auto;
     }
 }
 
-/* --- CHAT & COMUNIDADES --- */
-.chat-modal-box {
-    display: flex;
-    flex-direction: column;
-    max-width: 520px;
-    width: 100%;
-    height: 82dvh;
-    max-height: 640px;
-    padding: 18px;
-    background: #0f172a;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    overflow: hidden;
-}
-
-.chat-header {
-    flex-shrink: 0;
-    margin-bottom: 10px;
-    padding-right: 32px;
-}
-
-.chat-header h3 {
-    font-size: 1.15rem;
-    color: #fff;
-}
-
-.chat-rooms-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 6px 2px 10px;
-    flex-shrink: 0;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: 10px;
-}
-
-.chat-rooms-bar::-webkit-scrollbar {
-    display: none;
-}
-
-#listaComunidadesExtras {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-}
-
-.chat-tab {
-    flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.08);
-    color: #cbd5e1;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 16px;
-    padding: 6px 12px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.chat-tab.active {
-    background: #2b39d2;
-    border-color: #38bdf8;
-    color: #fff;
-}
-
-.chat-tab-add {
-    background: rgba(250, 204, 21, 0.15);
-    border-color: rgba(250, 204, 21, 0.5);
-    color: #facc15;
-}
-
-.chat-messages-box,
-#chatMessages {
-    flex: 1 1 auto;
-    min-height: 150px;
-    overflow-y: auto;
-    padding: 8px 4px;
-    margin-bottom: 10px;
-}
-
-.chat-form {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
-}
-
-.chat-form input {
-    flex: 1;
-    min-width: 0;
-    padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 10px;
-    color: #fff;
-    outline: none;
-}
-
-.chat-form .btn-submit {
-    width: auto;
-    margin-top: 0;
-    padding: 10px 16px;
-    flex-shrink: 0;
-}
-
-/* --- PLAYER DE VÍDEO --- */
-#videoModal .modal-clean {
-    display: flex;
-    flex-direction: column;
-    max-height: 90dvh;
-    overflow-y: auto;
-}
-
-#videoModal .iframe-container {
-    flex-shrink: 0;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000;
-}
-
-#videoModal .close-btn {
-    position: sticky;
-    top: 8px;
-    align-self: flex-end;
-    margin-bottom: -36px;
-    margin-right: 10px;
-    z-index: 30;
-    background: rgba(0, 0, 0, 0.65);
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-}
-
-/* --- AJUSTES EXCLUSIVOS PARA CELULAR (<= 768px) --- */
+/* =========================================
+   RESPONSIVO: CELULAR (<= 768px)
+   ========================================= */
 @media screen and (max-width: 768px) {
     /* 1) Cabeçalho em linha única */
     .navbar {
@@ -1661,11 +1296,21 @@ body {
     .categories {
         padding: 2px 4px;
         gap: 2px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .categories::-webkit-scrollbar {
+        display: none;
     }
 
     .cat-btn {
+        flex-shrink: 0;
         padding: 4px 7px;
         font-size: 0.66rem;
+        font-weight: 600;
+        border-radius: 12px;
     }
 
     .live-btn {
@@ -1674,96 +1319,179 @@ body {
         gap: 4px;
     }
 
+    .live-dot {
+        width: 6px;
+        height: 6px;
+    }
+
     .nav-right input {
         width: 72px;
         max-width: 90px;
         padding: 5px 8px;
         font-size: 0.72rem;
+        border-radius: 12px;
     }
 
     .nav-right input:focus {
         width: 96px;
     }
 
-    /* 2) Espaçamento do banner e do Flashback CC */
+    .user-profile-btn {
+        padding: 0;
+        background: transparent;
+        border: none;
+    }
+
+    .user-profile-btn span {
+        display: none !important;
+    }
+
+    .user-profile-btn img,
+    .btn-auth-trigger {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2px solid #2b39d2;
+        box-shadow: 0 0 6px rgba(43, 57, 210, 0.6);
+        object-fit: cover;
+    }
+
+    .btn-auth-trigger {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+        width: auto;
+        border-radius: 12px;
+    }
+
+    /* 2) Banner principal */
     .hero {
         min-height: 430px;
         height: 70vh;
         padding: 70px 16px 28px 16px;
     }
 
+    .hero h2 {
+        font-size: 1.85rem;
+    }
+
+    .hero p {
+        font-size: 0.88rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 10px 16px;
+        font-size: 0.88rem;
+    }
+
+    /* 3) Flashback CC */
+    #historiaSection,
     .historia-section {
-        padding: 72px 4% 64px;
+        padding: 74px 14px 56px;
     }
 
-    /* 3) Esconde o aviso vermelho do reCAPTCHA no canto inferior direito */
-    .grecaptcha-badge {
-        display: none !important;
+    .flashback-date-banner {
+        padding: 14px 16px;
+        margin-bottom: 16px;
     }
 
-    /* 4) Chat e Player ajustados na tela do celular */
-    #chatModal {
-        padding: 10px;
+    .flashback-date-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
     }
 
-    .chat-modal-box {
-        height: 86dvh;
-        padding: 14px;
-    }
-
-    #videoModal {
-        padding: 10px;
-    }
-
-    #videoModal .modal-info-body {
-        padding: 14px 16px 20px;
-    }
-
-    #videoModal .video-info-title {
+    .flashback-date-controls h2 {
+        order: -1;
+        width: 100%;
         font-size: 1.25rem;
     }
-}
-/* =========================================
-   PLAYER DE VÍDEO NO CELULAR (<= 768px)
-   ========================================= */
-@media screen and (max-width: 768px) {
-    #videoModal {
+
+    .btn-nav-banner {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+
+    .flashback-timeline-feed {
+        padding-left: 18px;
+    }
+
+    .timeline-card-item {
+        padding: 15px 16px;
+    }
+
+    .fb-select-row {
+        grid-template-columns: 70px minmax(0, 1fr);
+    }
+
+    /* 4) Catálogo */
+    .container {
+        padding: 16px 14px 40px 14px;
+    }
+
+    .category-row-title {
+        font-size: 1.15rem;
+        margin-bottom: 10px;
+    }
+
+    .category-row-track {
+        gap: 12px;
+    }
+
+    .category-row-track .card {
+        flex: 0 0 148px;
+    }
+
+    .category-row-track .card img {
+        height: 215px;
+    }
+
+    .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    /* 5) Modais, Chat e Player */
+    .modal {
         padding: 10px;
         align-items: center;
         justify-content: center;
     }
 
+    #chatModal .modal-clean,
+    #chatModal .chat-modal-box {
+        width: 100% !important;
+        height: 86dvh !important;
+        padding: 14px !important;
+    }
+
+    #chatModal .chat-form .btn-submit,
+    #chatModal form button[type="submit"] {
+        min-width: 84px !important;
+        padding: 10px 14px !important;
+    }
+
+    #videoModal {
+        padding: 10px 8px;
+    }
+
     #videoModal .modal-clean {
-        width: 100%;
-        max-width: 100%;
         max-height: 92dvh;
-        overflow-y: auto;
+        padding-top: 46px;
         border-radius: 14px;
     }
 
     #videoModal .iframe-container {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        min-height: 210px;
-        max-height: 45dvh;
-        flex-shrink: 0;
-    }
-
-    #videoModal .iframe-container iframe,
-    #videoModal .iframe-container video {
-        width: 100%;
-        height: 100%;
-        display: block;
-    }
-
-    #videoModal .close-btn,
-    #videoModal .btn-sair-video {
-        top: 8px;
-        right: 8px;
-        width: 34px;
-        height: 34px;
-        font-size: 20px;
-        z-index: 35;
+        min-height: 215px;
     }
 
     #videoModal .modal-info-body {
@@ -1785,47 +1513,28 @@ body {
         font-size: 0.9rem;
         line-height: 1.5;
     }
-}
-@media screen and (max-width: 768px) {
-    #videoModal {
-        padding: 8px;
+
+    /* 6) Auth / Avatares */
+    .avatar-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
     }
 
-    #videoModal .modal-clean {
-        position: relative;
-        width: 100%;
-        max-height: 92dvh;
+    .avatar-option img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .auth-container {
+        max-height: 85vh;
         overflow-y: auto;
-        display: block;
+        padding: 20px 16px;
     }
 
-    #videoModal .iframe-container {
-        position: relative;
-        width: 100%;
-        height: 230px;
-        max-height: none;
-        aspect-ratio: auto;
-        background: #000;
-    }
-
-    #videoModal .iframe-container iframe,
-    #videoModal .iframe-container video {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-    }
-
-    #videoModal .close-btn,
-    #videoModal .btn-sair-video {
-        position: absolute;
-        top: 8px;
-        right: 8px;
-        margin: 0;
-        z-index: 40;
-    }
-
-    #videoModal .video-overlay-blocker {
-        pointer-events: none;
+    /* 7) Esconde aviso do reCAPTCHA no celular */
+    .grecaptcha-badge {
+        display: none !important;
     }
 }
