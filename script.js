@@ -719,7 +719,7 @@ const listaDeVideos = [
         capa: "",
         banner: "",
         descricao: "",
-        videoUrl: "https://drive.google.com/file/d/1atx-q5AOiKTlO23dNMjaG40BE_rXgXNW/view?usp=sharing",
+        videoUrl: "https://player.mediadelivery.net/play/847871/5212be1f-0f9d-4e71-bd50-7f41b1224e23",
         destaque: false,
         isVip: false
     },   
