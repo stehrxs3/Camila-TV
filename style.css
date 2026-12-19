@@ -33,20 +33,17 @@ body {
     display: inline-flex;
     align-items: center;
     height: 40px;
-    cursor: pointer;
     text-decoration: none;
     flex-shrink: 0;
-    margin-right: 20px;
-    margin-left: -10px;
+    margin-right: 14px;
 }
 
 .logo-img {
-    height: 38px;
+    height: 30px;
     width: auto;
+    max-width: 170px;
     object-fit: contain;
     display: block;
-    transform: scale(1.95);
-    transform-origin: center;
 }
 
 .categories {
@@ -1282,20 +1279,16 @@ body {
     }
 
     .logo-link {
-        margin: 0;
-        height: 24px;
-        flex-shrink: 0;
-        display: inline-flex;
-        align-items: center;
+        height: 30px;
+        margin-right: 6px;
     }
 
     .logo-img {
-        height: 18px;
-        width: auto;
+        height: 24px;
+        max-width: 108px;
         transform: none;
-        max-width: 96px;
-        object-fit: contain;
     }
+}
 
     .categories {
         flex: 1 1 auto;
