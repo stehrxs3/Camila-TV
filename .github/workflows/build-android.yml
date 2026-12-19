@@ -131,7 +131,11 @@ jobs:
       - name: Configurar SDK Android
         run: |
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          sdkmanager --sdk_root="$SDK" "platforms;android-36" "build-tools;36.0.0"
+
+          sdkmanager --sdk_root="$SDK" \
+            "platforms;android-36" \
+            "build-tools;36.0.0"
+
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
 
       - name: Compilar APK
@@ -140,7 +144,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
 
-            - name: Assinar APK
+      - name: Assinar APK
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -153,16 +157,20 @@ jobs:
           fi
 
           KEYSTORE="$RUNNER_TEMP/camilatv-release.p12"
+
           trap 'rm -f "$KEYSTORE"' EXIT
 
           echo "Decodificando chave de assinatura..."
+
           if ! printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"; then
             echo "ERRO: ANDROID_KEYSTORE_BASE64 invalido."
             exit 1
           fi
+
           chmod 600 "$KEYSTORE"
 
           echo "Verificando chave e senha..."
+
           if ! keytool -list \
             -keystore "$KEYSTORE" \
             -storetype PKCS12 \
@@ -175,6 +183,7 @@ jobs:
           echo "Chave e senha verificadas."
 
           BT="$ANDROID_HOME/build-tools/36.0.0"
+
           APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
 
           if [ ! -f "$APK" ]; then
@@ -185,11 +194,13 @@ jobs:
           mkdir -p output-apk
 
           echo "Alinhando APK..."
+
           "$BT/zipalign" -P 16 -f 4 \
             "$APK" \
             "$RUNNER_TEMP/aligned.apk"
 
           echo "Assinando aplicativo..."
+
           "$BT/apksigner" sign \
             --ks "$KEYSTORE" \
             --ks-type PKCS12 \
@@ -200,13 +211,14 @@ jobs:
             "$RUNNER_TEMP/aligned.apk"
 
           echo "Verificando assinatura..."
+
           "$BT/apksigner" verify \
             --verbose \
             --print-certs \
             output-apk/Camila-TV-Plus.apk
 
           echo "APK assinado com sucesso!"
-          
+
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
