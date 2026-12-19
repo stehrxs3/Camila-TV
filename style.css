@@ -1285,12 +1285,16 @@ body {
         margin: 0;
         height: 24px;
         flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
     }
 
     .logo-img {
         height: 18px;
         width: auto;
         transform: none;
+        max-width: 96px;
+        object-fit: contain;
     }
 
     .categories {
