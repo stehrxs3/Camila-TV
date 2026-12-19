@@ -1261,38 +1261,45 @@ body {
         padding: 8px 10px;
         gap: 6px;
         height: 54px;
+        overflow: hidden;
     }
 
     .nav-left {
-        width: auto;
+        display: flex;
+        align-items: center;
         flex: 0 1 auto;
         min-width: 0;
-        justify-content: flex-start;
+        overflow: hidden;
         gap: 6px;
     }
 
     .nav-right {
-        width: auto;
-        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
         min-width: 0;
-        justify-content: flex-end;
         gap: 5px;
     }
 
     .logo-link {
         margin: 0;
-        height: 20px;
+        height: 24px;
+        flex-shrink: 0;
     }
 
     .logo-img {
-        height: 15px;
+        height: 18px;
+        width: auto;
         transform: none;
     }
 
     .categories {
+        flex: 1 1 auto;
+        min-width: 0;
         padding: 2px 4px;
-        gap: 2px;
+        gap: 3px;
         overflow-x: auto;
+        overflow-y: hidden;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
     }
@@ -1303,15 +1310,16 @@ body {
 
     .cat-btn {
         flex-shrink: 0;
-        padding: 4px 7px;
+        padding: 4px 8px;
         font-size: 0.66rem;
         font-weight: 600;
         border-radius: 12px;
     }
 
     .live-btn {
-        padding: 4px 7px;
-        font-size: 0.65rem;
+        flex-shrink: 0;
+        padding: 5px 8px;
+        font-size: 0.66rem;
         gap: 4px;
     }
 
@@ -1319,20 +1327,12 @@ body {
         width: 6px;
         height: 6px;
     }
-
-    .nav-right input {
-        width: 72px;
-        max-width: 90px;
-        padding: 5px 8px;
-        font-size: 0.72rem;
-        border-radius: 12px;
-    }
-
-    .nav-right input:focus {
-        width: 96px;
+     .nav-right input {
+        display: none;
     }
 
     .user-profile-btn {
+        flex-shrink: 0;
         padding: 0;
         background: transparent;
         border: none;
@@ -1358,36 +1358,8 @@ body {
         width: auto;
         border-radius: 12px;
     }
-
-    /* 2) Banner principal */
-    .hero {
-        min-height: 430px;
-        height: 70vh;
-        padding: 70px 16px 28px 16px;
-    }
-
-    .hero h2 {
-        font-size: 1.85rem;
-    }
-
-    .hero p {
-        font-size: 0.88rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    .hero-buttons {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .btn-primary,
-    .btn-secondary {
-        padding: 10px 16px;
-        font-size: 0.88rem;
-    }
+}
+   
 
     /* 3) Flashback CC */
     #historiaSection,
