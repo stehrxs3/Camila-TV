@@ -1359,7 +1359,66 @@ body {
         border-radius: 12px;
     }
 }
-   
+   .mobile-search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .mobile-search-bar {
+    position: fixed;
+    top: 54px;
+    left: 0;
+    right: 0;
+    z-index: 120;
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #070b16;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .mobile-search-bar.hidden {
+    display: none;
+  }
+
+  .mobile-search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+  }
+
+  .mobile-search-bar button {
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    cursor: pointer;
+  }
+}
+
+@media screen and (min-width: 769px) {
+  .mobile-search-btn,
+  .mobile-search-bar {
+    display: none !important;
+  }
+}
 
     /* 3) Flashback CC */
     #historiaSection,
