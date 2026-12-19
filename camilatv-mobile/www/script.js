@@ -1,0 +1,42 @@
+window.clicarLogoAdmin = clicarLogoAdmin;
+window.realizarCadastro = realizarCadastro;
+window.onSubmit = onSubmit;
+window.realizarLogin = realizarLogin;
+window.fazerLogout = fazerLogout;
+window.atualizarPerfil = atualizarPerfil;
+window.selecionarAvatarCadastro = selecionarAvatarCadastro;
+window.carregarFotoCadastro = carregarFotoCadastro;
+window.solicitarRedefinicaoFirebase = solicitarRedefinicaoFirebase;
+window.abrirTransmissaoAoVivo = abrirTransmissaoAoVivo;
+window.abrirVipModal = abrirVipModal;
+window.fecharVipModal = fecharVipModal;
+window.abrirChatModal = abrirChatModal;
+window.fecharChatModal = fecharChatModal;
+window.realizarAssinaturaVIP = realizarAssinaturaVIP;
+window.mudarSalaChat = mudarSalaChat;
+window.enviarMensagemChat = enviarMensagemChat;
+window.pedirCriacaoComunidade = pedirCriacaoComunidade;
+window.cancelarAssinaturaVIP = cancelarAssinaturaVIP;
+window.toggleMinhaListaHero = toggleMinhaListaHero;
+window.voltarParaHome = voltarParaHome;
+window.abrirHojeNaHistoria = abrirHojeNaHistoria;
+window.irParaHojeHistoria = irParaHojeHistoria;
+window.voltarHojeHistoria = voltarHojeHistoria;
+window.mudarDiaHistoria = mudarDiaHistoria;
+window.selecionarDiaMesSelect = selecionarDiaMesSelect;
+window.sincronizarSelectsHistoria = sincronizarSelectsHistoria;
+window.selecionarDataPicker = selecionarDataPicker;
+window.abrirArtigoPorIndice = abrirArtigoPorIndice;
+window.abrirArtigoModal = abrirArtigoModal;
+window.fecharArtigoModal = fecharArtigoModal;
+window.salvarEventoHistoria = salvarEventoHistoria;
+window.carregarFichasHistoriaAdmin = carregarFichasHistoriaAdmin;
+window.prepararEdicaoHistoria = prepararEdicaoHistoria;
+window.cancelarEdicaoHistoria = cancelarEdicaoHistoria;
+window.excluirFichaHistoria = excluirFichaHistoria;
+
+window.enviarMensagemContato = function(event) {
+    event.preventDefault();
+    document.getElementById("mensagemContatoFeedback").textContent =
+        "O envio direto pelo aplicativo ainda não foi configurado. Nenhuma mensagem foi enviada.";
+};
