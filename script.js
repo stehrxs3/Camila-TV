@@ -2739,6 +2739,40 @@ document.addEventListener("keydown", (event) => {
         abrirPainelAdmin();
     }
 });
+document.addEventListener("DOMContentLoaded", () => {
+    const mqMobile = window.matchMedia("(max-width: 768px)");
+    const mobileSearchToggle = document.getElementById("mobileSearchToggle");
+    const mobileSearchBar = document.getElementById("mobileSearchBar");
+    const mobileSearchInput = document.getElementById("mobileSearchInput");
+    const mobileSearchClose = document.getElementById("mobileSearchClose");
+    const desktopSearchInput = document.getElementById("searchInput");
+
+    function isMobileBusca() {
+        return mqMobile.matches;
+    }
+
+    mobileSearchToggle?.addEventListener("click", () => {
+        if (!isMobileBusca()) return;
+        mobileSearchBar?.classList.toggle("hidden");
+        if (mobileSearchBar && !mobileSearchBar.classList.contains("hidden")) {
+            mobileSearchInput?.focus();
+        }
+    });
+
+    mobileSearchInput?.addEventListener("input", (e) => {
+        if (!isMobileBusca() || !desktopSearchInput) return;
+        desktopSearchInput.value = e.target.value;
+        filtrarPorBusca();
+    });
+
+    mobileSearchClose?.addEventListener("click", () => {
+        if (!isMobileBusca()) return;
+        if (mobileSearchInput) mobileSearchInput.value = "";
+        if (desktopSearchInput) desktopSearchInput.value = "";
+        mobileSearchBar?.classList.add("hidden");
+        carregarVideos(listaDeVideos);
+    });
+});
 
 let cliquesLogo = 0;
 let tempoUltimoClique = 0;
