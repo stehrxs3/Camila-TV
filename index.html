@@ -40,6 +40,12 @@
  </div>
 
  <div class="nav-right">
+  <button type="button" id="mobileSearchToggle" class="mobile-search-btn" aria-label="Buscar">🔍
+  </button>
+<div id="mobileSearchBar" class="mobile-search-bar hidden">
+  <input type="search" id="mobileSearchInput" placeholder="Buscar vídeos..." />
+  <button type="button" id="mobileSearchClose" aria-label="Fechar busca">✕</button>
+</div>
    <button class="live-btn" onclick="abrirTransmissaoAoVivo()">
       <span class="live-dot"></span> LIVE
    </button>
