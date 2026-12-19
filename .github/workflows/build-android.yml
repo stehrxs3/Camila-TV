@@ -1,0 +1,174 @@
+name: Camila TV+ Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: camilatv-mobile
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar Capacitor
+        run: |
+          if [ ! -f package.json ]; then npm init -y; fi
+
+          npm install --save-exact \
+            @capacitor/core@8.3.10 \
+            @capacitor/cli@8.3.10 \
+            @capacitor/android@8.3.10 \
+            @capacitor/app@8.1.2 \
+            @capacitor/browser@8.0.5
+
+          python -m pip install Pillow
+
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "com.camilatvplus.app",
+            "appName": "Camila TV+",
+            "webDir": "www"
+          }
+          JSON
+
+          if [ ! -f android/gradlew ]; then
+            npx cap add android
+          fi
+
+      - name: Personalizar icone
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import re
+          import os
+
+          img = ImageOps.exif_transpose(
+              Image.open("www/IMG_0416.JPEG")
+          ).convert("RGBA")
+
+          def icon(size, factor=1, transparent=False):
+              side = int(size * factor)
+              logo = ImageOps.contain(img, (side, side))
+              background = (0, 0, 0, 0) if transparent else "#030712"
+              result = Image.new("RGBA", (size, size), background)
+              result.alpha_composite(logo, (
+                  (size-logo.width)//2,
+                  (size-logo.height)//2
+              ))
+              return result
+
+          icon(1024).convert("RGB").save("www/brand-icon.png")
+
+          res = Path("android/app/src/main/res")
+
+          for path in res.glob("mipmap-*/*.png"):
+              size = Image.open(path).size[0]
+
+              if "foreground" in path.name:
+                  icon(size, 0.55, True).save(path)
+
+              elif path.name in ("ic_launcher.png", "ic_launcher_round.png"):
+                  icon(size).convert("RGB").save(path)
+
+          color_file = res / "values/ic_launcher_background.xml"
+
+          if color_file.exists():
+              color_file.write_text(
+                  '<resources><color name="ic_launcher_background">#030712</color></resources>'
+              )
+
+          gradle = Path("android/app/build.gradle")
+          content = gradle.read_text()
+          version = os.environ["GITHUB_RUN_NUMBER"]
+
+          content = re.sub(
+              r"versionCode\s+\d+",
+              f"versionCode {version}",
+              content
+          )
+
+          content = re.sub(
+              r'versionName\s+"[^"]+"',
+              f'versionName "1.0.{version}"',
+              content
+          )
+
+          gradle.write_text(content)
+          PY
+
+      - name: Sincronizar aplicativo
+        run: npx cap sync android
+
+      - name: Configurar SDK Android
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Compilar APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+
+      - name: Assinar APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          KEYSTORE="$RUNNER_TEMP/camilatv-release.p12"
+          trap 'rm -f "$KEYSTORE"' EXIT
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          chmod 600 "$KEYSTORE"
+
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+
+          mkdir -p output-apk
+
+          "$BT/zipalign" -P 16 -f 4 \
+            android/app/build/outputs/apk/release/app-release-unsigned.apk \
+            "$RUNNER_TEMP/aligned.apk"
+
+          "$BT/apksigner" sign \
+            --ks "$KEYSTORE" \
+            --ks-type PKCS12 \
+            --ks-key-alias camilatvplus \
+            --ks-pass env:KEYSTORE_PASSWORD \
+            --key-pass env:KEYSTORE_PASSWORD \
+            --out output-apk/Camila-TV-Plus.apk \
+            "$RUNNER_TEMP/aligned.apk"
+
+          "$BT/apksigner" verify --verbose output-apk/Camila-TV-Plus.apk
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Camila-TV-Plus
+          path: camilatv-mobile/output-apk/Camila-TV-Plus.apk
+          if-no-files-found: error
