@@ -69,7 +69,7 @@ jobs:
           import os
 
           img = ImageOps.exif_transpose(
-              Image.open("www/IMG-0416.JPEG")
+              Image.open("www/IMG_0416.webp")
           ).convert("RGBA")
 
           def icon(size, factor=1, transparent=False):
