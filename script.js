@@ -42,7 +42,7 @@ const listaDeVideos = [
         capa: "https://drive.google.com/file/d/14zEeyPXmt9DFqf-QKNmoZ-H-6eu653l3/view?usp=sharing",
         banner: "https://drive.google.com/file/d/1nSZi9zZD9gAFKfIq-HuodyjBQx48S1r6/view?usp=sharing",
         descricao: "Camila Cabello sobe ao palco do The Town, em São Paulo, para realizar o último show da aclamada Yours, C Tour. Uma apresentação especial que marca o encerramento de uma era, reunindo grandes sucessos, performances marcantes e toda a energia da artista.",
-        videoUrl: " https://drive.google.com/file/d/14VgC6saKwAidhWpka3TlRvhvio8dXPZn/view?usp=drive_link",
+        videoUrl: "https://player.mediadelivery.net/play/847849/85abbe99-93e4-4076-9647-21df0d4e12d7 ",
         destaque: true,
         isVip: false
     },
