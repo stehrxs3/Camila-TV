@@ -2720,6 +2720,14 @@ function abrirPainelAdmin() {
     });
 }
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js").catch((err) => {
+      console.error("Erro ao registrar Service Worker:", err);
+    });
+  });
+}
+
 function fecharAdminModal() {
     const adminModal = document.getElementById("adminModal");
     if (adminModal) adminModal.style.display = "none";
