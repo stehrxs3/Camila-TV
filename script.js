@@ -54,7 +54,7 @@ const listaDeVideos = [
         capa: "https://drive.google.com/file/d/14hD0E8yvv6OuNbHMx5X-bpzmw6hHOLrW/view?usp=sharing",
         banner: "https://www.summersonic.com/wp/wp-content/uploads/2025/08/005-196.jpg?v=1755512287",
         descricao: "Show que fechou a passagem da cantora pelo festival japonês com chave de ouro e entregou um dos momentos mais aclamados da edição.",
-        videoUrl: "https://drive.google.com/file/d/1P0VHYWdp7C_XX-4aSCZ4RVQYKwYrOXDr/view?usp=sharing ",
+        videoUrl: "https://player.mediadelivery.net/play/847941/79282acd-59cd-495a-a9ea-3b29f18bf5fe",
         destaque: false,
         isVip: false
     },
