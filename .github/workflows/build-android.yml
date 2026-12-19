@@ -125,8 +125,14 @@ jobs:
       - name: Sincronizar aplicativo
         run: npx cap sync android
 
+      - name: Instalar SDK Android
+        uses: android-actions/setup-android@v4
+
       - name: Configurar SDK Android
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          sdkmanager --sdk_root="$SDK" "platforms;android-36" "build-tools;36.0.0"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
 
       - name: Compilar APK
         run: |
