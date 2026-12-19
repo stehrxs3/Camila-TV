@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+   <title>Camila TV+</title>
+   <link rel="stylesheet" href="style.css">
+
+ <meta name="theme-color" content="#030712">
+
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Camila TV+">
+
+</head>
+
+<body oncontextmenu="return false;">
+
+<header class="navbar">
+    <div class="nav-left">
+      <a href="#" onclick="clicarLogoAdmin(); return false;" class="logo-link" id="logoAdminTrigger">
+         <img src="brand-icon.png" alt="Camila TV+" class="logo-img">
+      </a>
+
+    <nav class="categories">
+        <button class="cat-btn active" onclick="voltarParaHome(this)">Início</button>
+         <button class="cat-btn" onclick="abrirHojeNaHistoria(this)">📅 Flashback</button>
+         <button class="cat-btn" onclick="abrirChatModal()">💬 Chat</button>
+   </nav>
+ </div>
+
+ <div class="nav-right">
+   <button class="live-btn" onclick="abrirTransmissaoAoVivo()">
+      <span class="live-dot"></span> LIVE
+   </button>
+      <input type="text" id="searchInput" placeholder="Buscar..." oninput="filtrarPorBusca()">
+      <button class="btn-auth-trigger" onclick="abrirAuthModal()" id="userAuthBtn">Entrar</button>
+   </div>
+</header>
+
+
+
+    <section class="hero" id="heroBanner">
+     <div class="hero-content">
+        <span class="badge" id="heroBadge">Em Destaque</span>
+        <h2 id="heroTitle">Título do Destaque</h2>
+        <p id="heroDesc">Descrição breve do conteúdo que está em destaque.</p>
+
+    <div class="hero-buttons">
+    <button class="btn-primary" onclick="playHeroVideo()">▶ Assistir</button>
+    <button class="btn-secondary" id="heroListaBtn" onclick="toggleMinhaListaHero()">+ Minha Lista</button>
+</div>
+ </div>
+</section>
+
+  <main class="container">
+      <h2 class="section-title" id="sectionTitle">Todos os Conteúdos</h2>
+      <div class="video-grid" id="videoGrid"></div>
+ </main>
+
+<div id="videoModal" class="modal">
+    <div class="modal-content modal-clean">
+        <div class="iframe-container" id="videoContainer">
+            <button type="button" class="close-btn close-over-drive" onclick="fecharVideo()" aria-label="Fechar">×</button>
+            <iframe
+                id="videoPlayer"
+                src=""
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="modal-info-body">
+            <h2 id="modalVideoTitle" class="video-info-title">Título do Vídeo</h2>
+            <div class="video-meta-tags">
+                <span id="modalVideoCategory" class="badge-category">Shows</span>
+                <span class="meta-divider">•</span>
+                <span id="modalVideoDate" class="meta-item">2025</span>
+            </div>
+            <p id="modalVideoDesc" class="video-info-desc">Descrição completa do conteúdo.</p>
+        </div>
+    </div>
+</div>
+
+ <div id="liveModal" class="modal">
+     <div class="modal-content modal-clean">
+          <span class="close-btn" onclick="fecharLive()">×</span>
+     <div class="modal-header-info" style="padding: 15px 20px; font-weight: bold;">
+          <span class="modal-video-title">🔴 Transmissão Ao Vivo - Camila TV</span>
+ </div>
+     <div class="iframe-container">
+            <iframe id="livePlayer" src="" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+   </div>
+  </div>
+ </div>
+
+  <div id="authModal" class="modal">
+    <div class="auth-container">
+         <span class="close-btn" onclick="fecharAuthModal()">×</span>
+
+    <div class="auth-tabs">
+        <button id="tabLogin" class="tab-btn active" onclick="mudarAba('login')">Entrar</button>
+        <button id="tabRegister" class="tab-btn" onclick="mudarAba('register')">Cadastrar</button>
+    </div>
+ 
+  <form id="loginForm" class="auth-form" onsubmit="realizarLogin(event)">
+         <h2>Bem-vindo de volta!</h2>
+     <div class="input-group">
+         <label>E-mail ou Telefone</label>
+         <input type="text" id="loginUser" required placeholder="Digite seu e-mail ou telefone">
+ </div>
+     <div class="input-group">
+          <label>Senha</label>
+          <input type="password" id="loginPass" required placeholder="Sua senha">
+    </div>
+     <div style="text-align: right; margin-bottom: 12px;">
+            <a href="#" onclick="mudarAba('reset')" style="color: #38bdf8; font-size: 0.8rem; text-decoration: none;">Esqueceu a senha?</a>
+    </div>
+        <button type="submit" class="btn-submit">Entrar</button>
+</form>
+            
+ <form id="registerForm" class="auth-form" onsubmit="realizarCadastro(event)" style="display: none;">
+        <h2>Crie sua conta</h2>
+    <div class="input-group">
+        <label>Nickname (Nome Público)</label>
+        <input type="text" id="regNickname" required placeholder="Ex: CamilaFan2026">
+    </div>
+
+    <div class="input-group">
+         <label>Escolha seu Avatar</label>
+      <div class="avatar-options">
+            <label class="avatar-option">
+                <input type="radio" name="avatarSelect" value="https://www.who2.com/wp-content/uploads/2015/10/cabello-instagram-2-686x730.png" checked onchange="selecionarAvatarCadastro(this.value)">
+                <img src="https://www.who2.com/wp-content/uploads/2015/10/cabello-instagram-2-686x730.png" alt="Avatar 1">
+            </label>
+            <label class="avatar-option">
+                <input type="radio" name="avatarSelect" value="https://static.wikia.nocookie.net/karlacamilacabello/images/4/43/CC-2.jpg/revision/latest/scale-to-width-down/1000?cb=20200218012811" onchange="selecionarAvatarCadastro(this.value)">
+                <img src="https://static.wikia.nocookie.net/karlacamilacabello/images/4/43/CC-2.jpg/revision/latest/scale-to-width-down/1000?cb=20200218012811" alt="Avatar 2">
+            </label>
+            <label class="avatar-option">
+                <input type="radio" name="avatarSelect" value="https://i.pinimg.com/1200x/ac/e3/b9/ace3b9c2aa9e5c23a83d5117bb63e633.jpg" onchange="selecionarAvatarCadastro(this.value)">
+                <img src="https://i.pinimg.com/1200x/ac/e3/b9/ace3b9c2aa9e5c23a83d5117bb63e633.jpg" alt="Avatar 3">
+            </label>
+            <label class="avatar-option">
+                 <input type="radio" name="avatarSelect" value="https://i.pinimg.com/1200x/55/8c/fb/558cfb5f998f61779102ba68df18a4f5.jpg" onchange="selecionarAvatarCadastro(this.value)">
+                 <img src="https://i.pinimg.com/1200x/55/8c/fb/558cfb5f998f61779102ba68df18a4f5.jpg" alt="Avatar 4">
+            </label>
+            <label class="avatar-option">
+                 <input type="radio" name="avatarSelect" value="https://static.wikia.nocookie.net/karlacamilacabello/images/d/d9/Cxoxopromo3.jpg/revision/latest/scale-to-width-down/1000?cb=20261004230735" onchange="selecionarAvatarCadastro(this.value)">
+                 <img src="https://static.wikia.nocookie.net/karlacamilacabello/images/d/d9/Cxoxopromo3.jpg/revision/latest/scale-to-width-down/1000?cb=20261004230735" alt="Avatar 5">
+            </label>
+            <label class="avatar-option">
+                 <input type="radio" name="avatarSelect" value="https://static.wikia.nocookie.net/karlacamilacabello/images/9/94/YoursCTour.jpg/revision/latest?cb=20260125221426" onchange="selecionarAvatarCadastro(this.value)">
+                 <img src="https://static.wikia.nocookie.net/karlacamilacabello/images/9/94/YoursCTour.jpg/revision/latest?cb=20260125221426" alt="Avatar 6">
+            </label>
+ </div>
+</div>
+
+      <div class="input-group">
+           <label>Ou envie uma Foto do Dispositivo</label>
+               <input type="file" id="regAvatarFile" accept="image/*" onchange="carregarFotoCadastro(event)">
+     </div>
+
+     <div class="input-group">
+          <label>E-mail ou Telefone</label>
+             <input type="text" id="regContato" required placeholder="Seu e-mail ou número">
+    </div>
+
+     <div class="input-group">
+          <label>Senha</label>
+             <input type="password" id="regPass" required placeholder="Crie uma senha segura">
+    </div>
+                
+     <div class="input-group" style="display: flex; align-items: flex-start; gap: 8px; margin-top: 10px;">
+             <input type="checkbox" id="regLgpd" required style="width: auto; cursor: pointer; margin-top: 3px;">
+          <label for="regLgpd" style="font-size: 0.75rem; color: #94a3b8; cursor: pointer; line-height: 1.4;">
+                    Li e concordo com os 
+                <a href="#" onclick="alert('Termos de Uso e Política de Privacidade (Camila TV+)\nÚltima atualização: Novembro de 2026\n\nBem-vindo(a) ao Camila TV+. Ao utilizar nossa plataforma, criar uma conta ou realizar uma assinatura, você concorda com os termos descritos abaixo, elaborados em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).\n\n1. Coleta e Uso de Dados (LGPD)\n- Quais dados coletamos: Recolhemos apenas o estritamente necessário para o funcionamento da sua conta: endereço de e-mail, nome de exibição (nickname) e foto de perfil.\n- Para que utilizamos: Os dados servem exclusivamente para gerenciar o seu acesso à plataforma, autenticação via Firebase, personalização do perfil e controle do seu plano de assinatura (FREE ou VIP).\n- Seus Direitos: De acordo com a LGPD, você pode, a qualquer momento, solicitar a visualização, alteração ou exclusão definitiva dos seus dados pessoais e histórico de acesso enviando uma solicitação através do nosso suporte ou cancelando a sua conta.\n\n2. Uso de Cookies\nO Camila TV+ utiliza cookies estritamente necessários para garantir a sua autenticação, manter a sessão ativa de forma segura e lembrar as suas preferências de navegação. Ao continuar navegando em nosso site, você concorda com o uso desses cookies de sessão.'); return false;" style="color: #38bdf8; text-decoration: underline;">Termos de Uso e Privacidade</a>, a 
+                <a href="#" onclick="alert('Política de Pagamentos, Assinaturas e Renovação\n\n- Formas de Pagamento: Oferecemos opções de assinatura recorrente via cartão de crédito e pagamentos avulsos (Pix, Boleto, Débito e PayPal) através de gateways de pagamento seguros e terceirizados (Mercado Pago e PayPal).\n\n- Cancelamento: O usuário VIP tem total liberdade para gerenciar ou solicitar o cancelamento de sua assinatura a qualquer momento diretamente através das configurações do seu Perfil. Caso possua uma cobrança recorrente ativa em cartão, o usuário também é responsável por pausar a recorrência diretamente na sua conta do Mercado Pago ou PayPal para evitar novas cobranças futuras. O acesso VIP permanece ativo até o fim do período já pago/vigente.'); return false;" style="color: #38bdf8; text-decoration: underline;">Política de Renovação e Pagamentos</a> e o 
+                <a href="#" onclick="alert('Compromisso Social (Fundo de Doações)\n\n- Transparência Solidária: O Camila TV+ tem um compromisso com o impacto social positivo. Informamos que 10% (dez por cento) do valor líquido arrecadado de todas as assinaturas da plataforma são direcionados para um Fundo de Doações dedicado a causas beneficentes e apoio social. Ao assinar o plano VIP, você também apoia indiretamente esta iniciativa solidária.'); return false;" style="color: #38bdf8; text-decoration: underline;">Compromisso Social</a>.
+             </label>
+         </div>
+            <button type="submit" class="btn-submit">Cadastrar</button>
+ </form>
+
+    <form id="resetForm" onsubmit="solicitarRedefinicaoFirebase(event)" style="display: none;">
+          <h3>Recuperar Senha</h3>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 15px;">
+                 Digite o seu e-mail cadastrado para receber o link de redefinição de senha.
+            </p>
+     <div class="input-group">
+             <input type="email" id="resetEmail" placeholder="Digite seu e-mail" required>
+    </div>
+        <button type="submit" class="btn-submit">Enviar Link de Recuperação</button>
+            <p style="text-align: center; margin-top: 15px;">
+            <a href="#" onclick="mudarAba('login')" style="color: #38bdf8; font-size: 0.85rem;">Voltar para o Login</a>
+            </p>
+</form>
+
+            <div id="mensagemFeedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="auth-container">
+            <span class="close-btn" onclick="fecharProfileModal()">×</span>
+            <h2>Meu Perfil</h2>
+            
+            <form id="profileForm" onsubmit="atualizarPerfil(event)" style="margin-top: 20px;">
+                <div style="text-align: center; margin-bottom: 15px;">
+                    <img id="profileModalAvatar" onclick="clicarLogoAdmin()" src="" alt="Avatar Atual" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #2b39d2; cursor: pointer;">
+                </div>
+
+                <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px; text-align: center;">
+                    <span style="font-size: 0.85rem; color: #94a3b8;">Plano Atual:</span>
+                    <div id="profileUserPlano" style="font-size: 1.1rem; font-weight: bold; color: #facc15; margin: 4px 0;">FREE 👤</div>
+                    
+                    <button type="button" id="btnUpgradePerfil" data-purchase onclick="abrirVipModal()" style="background: linear-gradient(135deg, #e50914, #ff2233); color: #fff; border: none; padding: 12px 20px; border-radius: 6px; font-size: 0.95rem; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; box-shadow: 0 4px 12px rgba(229, 9, 20, 0.4);">
+                        👑 FAZER UPGRADE PARA VIP AGORA
+                    </button>
+
+                    <div id="divCancelarAssinatura" style="display: none; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px;">
+                        <a href="#" onclick="cancelarAssinaturaVIP(); return false;" style="font-size: 0.7rem; color: #475569; text-decoration: none;" onmouseover="this.style.color='#94a3b8'" onmouseout="this.style.color='#475569'">
+                            Gerenciar ou cancelar assinatura
+                        </a>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Nickname (Nome Público)</label>
+                    <input type="text" id="editNickname" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Escolha um Avatar Pré-definido</label>
+                    <div class="avatar-options">
+                        <label class="avatar-option">
+                            <input type="radio" name="editAvatarSelect" value="https://www.who2.com/wp-content/uploads/2015/10/cabello-instagram-2-686x730.png" onchange="selecionarAvatarPredefinido(this.value)">
+                            <img src="https://www.who2.com/wp-content/uploads/2015/10/cabello-instagram-2-686x730.png" alt="Avatar 1">
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="editAvatarSelect" value="https://static.wikia.nocookie.net/karlacamilacabello/images/4/43/CC-2.jpg/revision/latest/scale-to-width-down/1000?cb=20200218012811" onchange="selecionarAvatarPredefinido(this.value)">
+                            <img src="https://static.wikia.nocookie.net/karlacamilacabello/images/4/43/CC-2.jpg/revision/latest/scale-to-width-down/1000?cb=20200218012811" alt="Avatar 2">
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="editAvatarSelect" value="https://i.pinimg.com/1200x/ac/e3/b9/ace3b9c2aa9e5c23a83d5117bb63e633.jpg" onchange="selecionarAvatarPredefinido(this.value)">
+                            <img src="https://i.pinimg.com/1200x/ac/e3/b9/ace3b9c2aa9e5c23a83d5117bb63e633.jpg" alt="Avatar 3">
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="editAvatarSelect" value="https://i.pinimg.com/1200x/55/8c/fb/558cfb5f998f61779102ba68df18a4f5.jpg" onchange="selecionarAvatarPredefinido(this.value)">
+                            <img src="https://i.pinimg.com/1200x/55/8c/fb/558cfb5f998f61779102ba68df18a4f5.jpg" alt="Avatar 4">
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="editAvatarSelect" value="https://static.wikia.nocookie.net/karlacamilacabello/images/d/d9/Cxoxopromo3.jpg/revision/latest/scale-to-width-down/1000?cb=20261004230735" onchange="selecionarAvatarPredefinido(this.value)">
+                            <img src="https://static.wikia.nocookie.net/karlacamilacabello/images/d/d9/Cxoxopromo3.jpg/revision/latest/scale-to-width-down/1000?cb=20261004230735" alt="Avatar 5">
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="editAvatarSelect" value="https://static.wikia.nocookie.net/karlacamilacabello/images/9/94/YoursCTour.jpg/revision/latest?cb=20260125221426" onchange="selecionarAvatarPredefinido(this.value)">
+                            <img src="https://static.wikia.nocookie.net/karlacamilacabello/images/9/94/YoursCTour.jpg/revision/latest?cb=20260125221426" alt="Avatar 6">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Ou envie uma Foto do Dispositivo</label>
+                    <input type="file" id="editAvatarFile" accept="image/*" onchange="carregarFotoArquivo(event)">
+                </div>
+
+                <button type="submit" class="btn-submit" style="margin-top: 10px;">Salvar Alterações</button>
+                <button type="button" class="btn-secondary" onclick="fazerLogout()" style="width: 100%; margin-top: 10px; background-color: #e50914; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer;">Sair da Conta</button>
+            </form>
+            <div id="mensagemProfileFeedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <section class="historia-section hidden" id="historiaSection" style="display: none;">
+        <div class="flashback-grid-layout">
+            
+            <div class="flashback-main-column">
+                <div class="flashback-date-banner">
+                    <span class="flashback-kicker">FLASHBACK CC</span>
+                    <div class="flashback-date-controls">
+                        <button class="btn-nav-banner" onclick="mudarDiaHistoria(-1)">« Anterior</button>
+                        <h2 id="historiaDataTitulo">08 DE DEZEMBRO</h2>
+                        <button class="btn-nav-banner" onclick="mudarDiaHistoria(1)">Próximo »</button>
+                    </div>
+                </div>
+
+                <div id="timelineContainer" class="flashback-timeline-feed"></div>
+            </div>
+
+            <aside class="flashback-sidebar-widgets">
+                <div class="fb-widget-card">
+                    <div class="fb-widget-header">
+                        <i class="far fa-calendar-alt"></i> NAVEGAR PELO CALENDÁRIO
+                    </div>
+                    <div class="fb-widget-body">
+                        <p>Selecione qualquer dia do ano para explorar a linha do tempo:</p>
+                        <div class="fb-select-row">
+                            <select id="selectDiaHistoria" onchange="selecionarDiaMesSelect()" aria-label="Dia">
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                                <option value="21">21</option>
+                                <option value="22">22</option>
+                                <option value="23">23</option>
+                                <option value="24">24</option>
+                                <option value="25">25</option>
+                                <option value="26">26</option>
+                                <option value="27">27</option>
+                                <option value="28">28</option>
+                                <option value="29">29</option>
+                                <option value="30">31</option>
+                            </select>
+                            <select id="selectMesHistoria" onchange="selecionarDiaMesSelect()" aria-label="Mês">
+                                <option value="01">Janeiro</option>
+                                <option value="02">Fevereiro</option>
+                                <option value="03">Março</option>
+                                <option value="04">Abril</option>
+                                <option value="05">Maio</option>
+                                <option value="06">Junho</option>
+                                <option value="07">Julho</option>
+                                <option value="08">Agosto</option>
+                                <option value="09">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                        </div>
+                        <button class="btn-fb-hoje" onclick="voltarHojeHistoria()">Ir para Hoje</button>
+                    </div>
+                </div>
+
+                <div class="fb-widget-card">
+                    <div class="fb-widget-header">
+                        <i class="fas fa-thumbtack"></i> NESTA DATA (ANOS)
+                    </div>
+                    <div class="fb-widget-body" id="widgetAnosLista">
+                        <span class="texto-muted">Carregando...</span>
+                    </div>
+                </div>
+
+                <div class="fb-widget-card">
+                    <div class="fb-widget-header">
+                        <i class="fas fa-sparkles"></i> SOBRE O FLASHBACK CC
+                    </div>
+                    <div class="fb-widget-body">
+                        <p>Nossa linha do tempo editorial com fotos raras, curiosidades e artigos completos de cada marco da carreira da Camila.</p>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </section>
+
+    <div id="artigoModal" class="modal">
+        <div class="modal-clean artigo-mobile" role="dialog" aria-modal="true" aria-labelledby="artigoModalTitulo">
+            <button type="button" class="close-btn" aria-label="Fechar artigo" onclick="fecharArtigoModal()">×</button>
+            <img id="artigoModalImg" alt="" style="display:none">
+            <div class="artigo-meta">
+                <span class="pill-categoria-tag" id="artigoModalEra">HISTÓRIA</span>
+                <span id="artigoModalData"></span>
+            </div>
+            <h2 id="artigoModalTitulo"></h2>
+            <p id="artigoModalTexto"></p>
+        </div>
+    </div>
+    <div id="vipModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center;">
+        <div class="modal-content">
+            <span class="close" onclick="fecharVipModal()">×</span>
+            <div style="font-size: 3rem; text-align: center;">👑</div>
+            <h2 style="text-align: center;">Assinatura VIP Camila TV+</h2>
+            <p style="text-align: center;">Desbloqueie chats exclusivos e transmissões ao vivo.</p>
+            <p id="storeVipNotice" hidden style="margin: 18px 0; text-align:center">Seu acesso VIP existente é reconhecido ao entrar com a sua conta. Não oferecemos compras nesta versão.</p>
+
+            <div class="plan-card" data-purchase style="text-align: center; margin: 20px 0;">
+                <h3>Plano VIP Mensal</h3>
+                <p class="price" style="font-size: 1.5rem; font-weight: bold; color: #facc15;">R$ 5,00 <span style="font-size: 0.9rem; color: #888;">/mês</span></p>
+            </div>
+
+            <p id="mensagemVipFeedback" style="text-align: center; font-weight: bold; margin-bottom: 15px;"></p>
+            
+            <button id="btnUpgradeVIP" data-purchase onclick="realizarAssinaturaVIP()" style="background-color: #2b39d2; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; font-size: 0.95rem; margin-bottom: 10px;">
+                💳 Assinatura Mensal (Cartão de Crédito)
+            </button>
+
+            <a href="https://mpago.la/1FHpKL1" data-purchase target="_blank" rel="noopener noreferrer" style="display: block; background-color: #009ee3; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; text-decoration: none; font-size: 0.95rem; margin-bottom: 10px;">
+                💠 Pagar 1 Mês com Pix, Boleto ou Débito
+            </a>
+        </div>
+    </div>
+   
+    <div id="chatModal" class="modal">
+    <div class="modal-clean chat-modal-box">
+        <span class="close-btn" onclick="fecharChatModal()">×</span>
+
+        <div class="chat-header">
+            <h3>💬 Chat & Comunidades</h3>
+        </div>
+
+        <div class="chat-rooms-bar">
+            <button class="chat-tab active" onclick="mudarSalaChat('global', this)">#global</button>
+            <div id="listaComunidadesExtras"></div>
+            <button class="chat-tab chat-tab-add" onclick="pedirCriacaoComunidade()">+ Nova Sala</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages-box"></div>
+
+        <form class="chat-form" onsubmit="enviarMensagemChat(event)">
+            <input type="text" id="chatInput" placeholder="Escreva a sua mensagem..." required>
+            <button type="submit" class="btn-submit">Enviar</button>
+        </form>
+    </div>
+</div>
+    
+    <footer class="contact-section" id="contato">
+        <div class="contact-container">
+            <h2>Entre em Contato</h2>
+            <p>Dúvidas, sugestões ou suporte? Mande uma mensagem para a equipe do Camila TV+.</p>
+
+            <form id="contactForm" onsubmit="enviarMensagemContato(event)" class="contact-form">
+                <div class="input-group">
+                    <label for="contactName">Nome</label>
+                    <input type="text" id="contactName" placeholder="Seu nome" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="contactEmail">E-mail</label>
+                    <input type="email" id="contactEmail" placeholder="Seu e-mail" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="contactMessage">Mensagem</label>
+                    <textarea id="contactMessage" rows="4" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar Mensagem</button>
+            </form>
+            <div id="mensagemContatoFeedback" class="feedback"></div>
+        </div>
+    </footer>
+    
+    <div id="adminModal" class="modal">
+        <div class="auth-container" style="max-width: 720px;">
+            <span class="close-btn" onclick="fecharAdminModal()">×</span>
+            <h2>Painel do Administrador</h2>
+            <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;">Gerenciamento de fichas do Hoje na História e usuários:</p>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+            <h3 id="tituloFormHistoriaAdmin">📅 Adicionar Evento — Hoje na História</h3>
+
+            <form id="formHistoriaAdmin" onsubmit="salvarEventoHistoria(event)" style="margin-top: 15px;">
+                <input type="hidden" id="histEditKey" value="">
+                <input type="hidden" id="histEditMesDiaOriginal" value="">
+
+                <div style="display: flex; gap: 10px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>Dia e Mês (Ex: 12-07 para 07/Dez)</label>
+                        <input type="text" id="histMesDia" placeholder="MM-DD (ex: 12-07)" required pattern="\d{2}-\d{2}">
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>Ano</label>
+                        <input type="number" id="histAno" placeholder="Ex: 2018" required>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label>Era / Tag</label>
+                        <input type="text" id="histEra" placeholder="Ex: CAMILA, ROMANCE, C,XOXO" required>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label>Cor da Tag</label>
+                        <input type="color" id="histCor" value="#2b39d2" style="height: 42px; padding: 2px;">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Título (para o artigo)</label>
+                    <input type="text" id="histTitulo" placeholder="Ex: Show no iHeartRadio Jingle Ball" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Resumo curto (aparece no card da linha do tempo)</label>
+                    <input type="text" id="histResumo" placeholder="Resumo rápido do que aconteceu nesse dia..." required>
+                </div>
+
+                <div class="input-group">
+                    <label>URL da Foto (opcional — aceita link do Google Drive)</label>
+                    <input type="url" id="histFoto" placeholder="https://...">
+                </div>
+
+                <div class="input-group">
+                    <label>Artigo Completo (opcional — abre ao clicar em Ler Artigo)</label>
+                    <textarea id="histArtigo" rows="4" placeholder="Escreva a matéria completa, curiosidades extras, setlist..." style="width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;"></textarea>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" id="btnSalvarHistoriaAdmin" class="btn-submit" style="flex: 2;">Salvar no Hoje na História</button>
+                    <button type="button" id="btnCancelarEdicaoHistoria" onclick="cancelarEdicaoHistoria()" style="display: none; flex: 1; margin-top: 10px; background: #475569; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Cancelar Edição</button>
+                </div>
+            </form>
+
+            <div style="margin-top: 25px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 15px;">
+                <h4 style="margin-bottom: 10px; color: #38bdf8;">🗂️ Editar ou Excluir Fichas Salvas</h4>
+                <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                    <input type="text" id="filtroAdminHistMesDia" placeholder="MM-DD (ex: 12-13)" maxlength="5" style="flex: 1; padding: 9px 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;">
+                    <button type="button" onclick="carregarFichasHistoriaAdmin()" style="padding: 9px 16px; background: #2b39d2; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Buscar Data</button>
+                </div>
+                <div id="listaFichasHistoriaAdmin" style="display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto;">
+                    <p style="color: #64748b; font-size: 0.85rem;">Digite uma data (MM-DD) para listar e editar as fichas.</p>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+            <h3 style="margin-bottom: 10px;">👥 Usuários Cadastrados</h3>
+            <div style="max-height: 300px; overflow-y: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; color: #fff; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid #475569; background: rgba(255,255,255,0.05);">
+                            <th style="padding: 10px;">Nickname</th>
+                            <th style="padding: 10px;">E-mail / Telefone</th>
+                            <th style="padding: 10px;">Data de Cadastro</th>
+                            <th style="padding: 10px;">Acessos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUserTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="distribution.js"></script>
+    <script src="platform.js"></script>
+    <script src="script.js"></script>
+    <script src="mobile.js"></script>
+</body>
+</html>
+
