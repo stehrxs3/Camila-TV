@@ -175,7 +175,7 @@ jobs:
             -keystore "$KEYSTORE" \
             -storetype PKCS12 \
             -storepass:env KEYSTORE_PASSWORD \
-            -alias camilatvplus > /dev/null; then
+            -alias camilatvplus; then
             echo "ERRO: Confira a chave, a senha e o alias."
             exit 1
           fi
