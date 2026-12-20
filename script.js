@@ -799,7 +799,7 @@ const listaDeVideos = [
         capa: "",
         banner: "",
         descricao: "Cinderela (2021) é uma releitura musical moderna do conto de fadas clássico, estrelada por Camila Cabello e dirigida por Kay Cannon. Na trama, Ella (Cinderela) é uma jovem ambiciosa que sonha em ter seu próprio negócio como estilista e conquistar independência, mas vive sob o controle da madrasta Vivian e das meias-irmãs",
-        videoUrl: "https://drive.google.com/file/d/11Os2dBcvtaSjU1DbTDGIyPNZzJvsMNKK/view?usp=sharing",
+        videoUrl: "https://player.mediadelivery.net/play/848103/8a80e425-3c7f-4a40-9bb6-67ee74f5b551",
         destaque: false,
         isVip: true
     },
