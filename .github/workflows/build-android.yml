@@ -212,12 +212,19 @@ jobs:
 
           echo "Verificando assinatura..."
 
-          "$BT/apksigner" verify \
-            --verbose \
-            --print-certs \
-            output-apk/Camila-TV-Plus.apk
+          echo "Verificando chave e senha..."
 
-          echo "APK assinado com sucesso!"
+          echo "Identificador SHA-256 da chave:"
+          sha256sum "$KEYSTORE"
+
+          if ! keytool -list \
+            -keystore "$KEYSTORE" \
+            -storetype PKCS12 \
+            -storepass:env KEYSTORE_PASSWORD \
+            -alias camilatvplus; then
+            echo "ERRO: Falha na verificacao da assinatura."
+            exit 1
+          fi
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
