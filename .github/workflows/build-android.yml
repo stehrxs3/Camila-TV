@@ -144,91 +144,18 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
 
-      - name: Assinar APK
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      - name: Preparar APK
         run: |
-          set -euo pipefail
-
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "ERRO: Secrets da assinatura nao configurados."
-            exit 1
-          fi
-
-          KEYSTORE="$RUNNER_TEMP/camilatv-release.p12"
-
-          trap 'rm -f "$KEYSTORE"' EXIT
-
-          echo "Decodificando chave de assinatura..."
-
-          if ! printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"; then
-            echo "ERRO: ANDROID_KEYSTORE_BASE64 invalido."
-            exit 1
-          fi
-
-          chmod 600 "$KEYSTORE"
-
-          echo "Verificando chave e senha..."
-
-          if ! keytool -list \
-            -keystore "$KEYSTORE" \
-            -storetype PKCS12 \
-            -storepass:env KEYSTORE_PASSWORD \
-            -alias camilatvplus; then
-            echo "ERRO: Confira a chave, a senha e o alias."
-            exit 1
-          fi
-
-          echo "Chave e senha verificadas."
-
-          BT="$ANDROID_HOME/build-tools/36.0.0"
-
-          APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
-
-          if [ ! -f "$APK" ]; then
-            echo "ERRO: APK compilado nao encontrado."
-            exit 1
-          fi
-
           mkdir -p output-apk
 
-          echo "Alinhando APK..."
-
-          "$BT/zipalign" -P 16 -f 4 \
-            "$APK" \
-            "$RUNNER_TEMP/aligned.apk"
-
-          echo "Assinando aplicativo..."
-
-          "$BT/apksigner" sign \
-            --ks "$KEYSTORE" \
-            --ks-type PKCS12 \
-            --ks-key-alias camilatvplus \
-            --ks-pass env:KEYSTORE_PASSWORD \
-            --key-pass env:KEYSTORE_PASSWORD \
-            --out output-apk/Camila-TV-Plus.apk \
-            "$RUNNER_TEMP/aligned.apk"
-
-          echo "Verificando assinatura..."
-
-          echo "Verificando chave e senha..."
-
-          echo "Identificador SHA-256 da chave:"
-          sha256sum "$KEYSTORE"
-
-          if ! keytool -list \
-            -keystore "$KEYSTORE" \
-            -storetype PKCS12 \
-            -storepass:env KEYSTORE_PASSWORD \
-            -alias camilatvplus; then
-            echo "ERRO: Falha na verificacao da assinatura."
-            exit 1
-          fi
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" \
+            -P 16 -f 4 \
+            android/app/build/outputs/apk/release/app-release-unsigned.apk \
+            output-apk/Camila-TV-Plus-unsigned.apk
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
           name: Camila-TV-Plus
-          path: camilatv-mobile/output-apk/Camila-TV-Plus.apk
+          path: camilatv-mobile/output-apk/Camila-TV-Plus-unsigned.apk
           if-no-files-found: error
