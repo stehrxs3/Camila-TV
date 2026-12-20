@@ -137,8 +137,26 @@ jobs:
           sdkmanager --sdk_root="$SDK" \
             "platforms;android-36" \
             "build-tools;36.0.0"
+      - name: Validar chave de assinatura
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
 
-          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          KEYSTORE=$(mktemp)
+          trap 'rm -f "$KEYSTORE"' EXIT
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+
+          keytool -list \
+            -keystore "$KEYSTORE" \
+            -storetype PKCS12 \
+            -storepass:env KEYSTORE_PASSWORD \
+            -alias camilatvplus
+
+          echo "Chave e senha validadas com sucesso!"
 
       - name: Compilar APK
         run: |
@@ -146,18 +164,47 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
 
-      - name: Preparar APK
+      - name: Assinar APK automaticamente
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
+          set -euo pipefail
+          umask 077
+
+          KEYSTORE=$(mktemp)
+          trap 'rm -f "$KEYSTORE"' EXIT
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+
           mkdir -p output-apk
 
-          "$ANDROID_HOME/build-tools/36.0.0/zipalign" \
-            -P 16 -f 4 \
+          "$BT/zipalign" -P 16 -f 4 \
             android/app/build/outputs/apk/release/app-release-unsigned.apk \
-            output-apk/Camila-TV-Plus-unsigned.apk
+            "$RUNNER_TEMP/aligned.apk"
+
+          "$BT/apksigner" sign \
+            --ks "$KEYSTORE" \
+            --ks-type PKCS12 \
+            --ks-key-alias camilatvplus \
+            --ks-pass env:KEYSTORE_PASSWORD \
+            --key-pass env:KEYSTORE_PASSWORD \
+            --out output-apk/Camila-TV-Plus.apk \
+            "$RUNNER_TEMP/aligned.apk"
+
+          "$BT/apksigner" verify --verbose --print-certs \
+            output-apk/Camila-TV-Plus.apk
+
+          echo "APK assinado com sucesso!"
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
           name: Camila-TV-Plus
-          path: camilatv-mobile/output-apk/Camila-TV-Plus-unsigned.apk
+          path: camilatv-mobile/output-apk/Camila-TV-Plus.apk
           if-no-files-found: error
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+
+     found: error
