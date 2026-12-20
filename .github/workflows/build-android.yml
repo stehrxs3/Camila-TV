@@ -30,6 +30,32 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Validar chave de assinatura
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "ERRO: Secrets da assinatura nao configurados."
+            exit 1
+          fi
+
+          KEYSTORE=$(mktemp)
+          trap 'rm -f "$KEYSTORE"' EXIT
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+
+          keytool -list \
+            -keystore "$KEYSTORE" \
+            -storetype PKCS12 \
+            -storepass:env KEYSTORE_PASSWORD \
+            -alias camilatvplus
+
+          echo "Chave e senha validadas."
+
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
@@ -133,30 +159,8 @@ jobs:
       - name: Configurar SDK Android
         run: |
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-
-          sdkmanager --sdk_root="$SDK" \
-            "platforms;android-36" \
-            "build-tools;36.0.0"
-      - name: Validar chave de assinatura
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        run: |
-          set -euo pipefail
-          umask 077
-
-          KEYSTORE=$(mktemp)
-          trap 'rm -f "$KEYSTORE"' EXIT
-
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
-
-          keytool -list \
-            -keystore "$KEYSTORE" \
-            -storetype PKCS12 \
-            -storepass:env KEYSTORE_PASSWORD \
-            -alias camilatvplus
-
-          echo "Chave e senha validadas com sucesso!"
+          sdkmanager --sdk_root="$SDK" "platforms;android-36" "build-tools;36.0.0"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
 
       - name: Compilar APK
         run: |
@@ -164,7 +168,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
 
-      - name: Assinar APK automaticamente
+      - name: Assinar APK
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -197,14 +201,9 @@ jobs:
           "$BT/apksigner" verify --verbose --print-certs \
             output-apk/Camila-TV-Plus.apk
 
-          echo "APK assinado com sucesso!"
-
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
           name: Camila-TV-Plus
           path: camilatv-mobile/output-apk/Camila-TV-Plus.apk
           if-no-files-found: error
-          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
-
-     found: error
