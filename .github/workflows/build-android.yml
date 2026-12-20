@@ -123,7 +123,9 @@ jobs:
           PY
 
       - name: Sincronizar aplicativo
-        run: npx cap sync android
+        run: |
+          printf 'window.CAMILA_APP_VERSION = %s;\n' "$GITHUB_RUN_NUMBER" > www/app-version.js
+          npx cap sync android
 
       - name: Instalar SDK Android
         uses: android-actions/setup-android@v4
