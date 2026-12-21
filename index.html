@@ -51,32 +51,29 @@
   <button type="button" id="mobileSearchClose" aria-label="Fechar busca">✕</button>
 </div>
    <button class="live-btn" onclick="abrirTransmissaoAoVivo()">
-      <span class="live-dot"></span> LIVE
-   </button>
+   <span class="live-dot"></span> LIVE </button>
       <input type="text" id="searchInput" placeholder="Buscar..." oninput="filtrarPorBusca()">
       <button class="btn-auth-trigger" onclick="abrirAuthModal()" id="userAuthBtn">Entrar</button>
    </div>
 </header>
 
+<section class="hero" id="heroBanner">
+  <div class="hero-content">
+      <span class="badge" id="heroBadge">Em Destaque</span>
+      <h2 id="heroTitle">Título do Destaque</h2>
+      <p id="heroDesc">Descrição breve do conteúdo que está em destaque.</p>
 
-
-    <section class="hero" id="heroBanner">
-     <div class="hero-content">
-        <span class="badge" id="heroBadge">Em Destaque</span>
-        <h2 id="heroTitle">Título do Destaque</h2>
-        <p id="heroDesc">Descrição breve do conteúdo que está em destaque.</p>
-
-    <div class="hero-buttons">
+  <div class="hero-buttons">
     <button class="btn-primary" onclick="playHeroVideo()">▶ Assistir</button>
     <button class="btn-secondary" id="heroListaBtn" onclick="toggleMinhaListaHero()">+ Minha Lista</button>
-</div>
+  </div>
  </div>
 </section>
 
-  <main class="container">
-      <h2 class="section-title" id="sectionTitle">Todos os Conteúdos</h2>
-      <div class="video-grid" id="videoGrid"></div>
- </main>
+<main class="container">
+   <h2 class="section-title" id="sectionTitle">Todos os Conteúdos</h2>
+  <div class="video-grid" id="videoGrid"></div>
+</main>
 
 <div id="videoModal" class="modal" onclick="if(event.target === this) fecharVideo()">
     <div class="modal-content modal-clean">
@@ -386,7 +383,7 @@
         </div>
     </section>
 
-//painel usuario vip//
+
     <div id="vipModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center;">
         <div class="modal-content">
             <span class="close" onclick="fecharVipModal()">×</span>
