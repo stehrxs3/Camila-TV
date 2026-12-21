@@ -9,8 +9,7 @@
    <link rel="stylesheet" href="marketplace.css">
 
    <link rel="manifest" href="/manifest.json">
- <meta name="theme-color" content="#030712">
-
+  <meta name="theme-color" content="#030712">
 
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -28,24 +27,25 @@
 <body oncontextmenu="return false;">
 
 <header class="navbar">
-    <div class="nav-left">
-        <a href="#" onclick="clicarLogoAdmin(); return false;" class="logo-link">
-    <img src="https://lh3.googleusercontent.com/d/1-rxd38cLPtflrV_e30k5MKA71tdi0J5K"
-         alt="Camila TV+"
-         class="logo-img">
-</a>
+   <div class="nav-left">
+     <a href="#" onclick="clicarLogoAdmin(); return false;" class="logo-link">
+     <img src="https://lh3.googleusercontent.com/d/1-rxd38cLPtflrV_e30k5MKA71tdi0J5K"
+          alt="Camila TV+"
+          class="logo-img">
+ </a>
 
-
-    <nav class="categories">
-        <button class="cat-btn active" onclick="voltarParaHome(this)">Início</button>
-         <button class="cat-btn" onclick="abrirHojeNaHistoria(this)">📅 Flashback</button>
-         <button class="cat-btn" onclick="abrirChatModal()">💬 Chat</button>
-   </nav>
- </div>
+   <nav class="categories">
+     <button class="cat-btn active" onclick="voltarParaHome(this)">Início</button>
+     <button class="cat-btn" onclick="abrirHojeNaHistoria(this)">📅 Flashback</button>
+     <button class="cat-btn" onclick="abrirChatModal()">💬 Chat</button>
+     <button id="micNavButton" class="cat-btn" onclick="abrirMadeInCamilliezers()">🛍️ Made in Camilliezers</button>
+ </nav>
+</div>
 
  <div class="nav-right">
-  <button type="button" id="mobileSearchToggle" class="mobile-search-btn" aria-label="Buscar">🔍
-  </button>
+    <button type="button" id="mobileSearchToggle" class="mobile-search-btn" aria-label="Buscar">🔍
+ </button>
+    
 <div id="mobileSearchBar" class="mobile-search-bar hidden">
   <input type="search" id="mobileSearchInput" placeholder="Buscar vídeos..." />
   <button type="button" id="mobileSearchClose" aria-label="Fechar busca">✕</button>
