@@ -2,9 +2,18 @@ name: Camila TV+ Android
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'camilatv-mobile/**'
 
 permissions:
   contents: read
+
+concurrency:
+  group: camilatv-android
+  cancel-in-progress: false
 
 jobs:
   android:
@@ -53,8 +62,6 @@ jobs:
             -storetype PKCS12 \
             -storepass:env KEYSTORE_PASSWORD \
             -alias camilatvplus
-
-          echo "Chave e senha validadas."
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -207,3 +214,40 @@ jobs:
           name: Camila-TV-Plus
           path: camilatv-mobile/output-apk/Camila-TV-Plus.apk
           if-no-files-found: error
+
+  publicar:
+    needs: android
+    if: ${{ github.ref == 'refs/heads/main' && vars.ANDROID_PUBLICAR == 'true' }}
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Baixar APK assinado
+        uses: actions/download-artifact@v4
+        with:
+          name: Camila-TV-Plus
+          path: release
+
+      - name: Publicar nova versao
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          LATEST=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '[.[] | select(.draft == false and .prerelease == false) | .tag_name | select(test("^android-v1\\.0\\.[0-9]+$")) | split(".")[-1] | tonumber] | max // 0')
+
+          if (( GITHUB_RUN_NUMBER <= LATEST )); then
+            echo "Esta versao ja foi superada ou publicada."
+            exit 0
+          fi
+
+          gh release create "android-v1.0.$GITHUB_RUN_NUMBER" \
+            release/Camila-TV-Plus.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Camila TV+ 1.0.$GITHUB_RUN_NUMBER" \
+            --notes "Nova versao do aplicativo Android." \
+            --latest
