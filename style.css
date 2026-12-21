@@ -1640,3 +1640,82 @@ body {
         display: none !important;
     }
 }
+
+/* =========================================
+   DOWNLOAD DO APLICATIVO CAMILA TV+
+   ========================================= */
+
+.app-download {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 40px 20px;
+    background: #030712;
+    text-align: center;
+}
+
+.app-download h2 {
+    width: 100%;
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.app-download a,
+.app-download button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Botão Android */
+
+.app-download a {
+    background: #2b39d2;
+    color: #ffffff;
+    border: 1px solid #2b39d2;
+}
+
+.app-download a:hover {
+    background: #1e289f;
+}
+
+/* Botão iPhone */
+
+.app-download button {
+    background: #1e293b;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.app-download button:hover {
+    background: #334155;
+}
+
+/* Versão para celular */
+
+@media screen and (max-width: 768px) {
+    .app-download {
+        padding: 30px 20px;
+        gap: 12px;
+    }
+
+    .app-download h2 {
+        font-size: 1.4rem;
+    }
+
+    .app-download a,
+    .app-download button {
+        width: 100%;
+        max-width: 320px;
+    }
+}
