@@ -77,18 +77,21 @@
       <div class="video-grid" id="videoGrid"></div>
  </main>
 
-<div id="videoModal" class="modal">
+<div id="videoModal" class="modal" onclick="if(event.target === this) fecharVideo()">
     <div class="modal-content modal-clean">
-        <div class="iframe-container" id="videoContainer">
-            <button type="button" class="close-btn close-over-drive" onclick="fecharVideo()" aria-label="Fechar">×</button>
-            <iframe
+    <div class="iframe-container" id="videoContainer">
+        <button id="closeVideoBtn" class="close-video-btn" onclick="fecharVideo()" aria-label="Fechar player">
+                &times;
+            </button>
+           <iframe
                 id="videoPlayer"
                 src=""
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowfullscreen>
             </iframe>
         </div>
-
+    </div>
+</div>
         <div class="modal-info-body">
             <h2 id="modalVideoTitle" class="video-info-title">Título do Vídeo</h2>
             <div class="video-meta-tags">
