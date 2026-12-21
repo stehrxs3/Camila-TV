@@ -7,18 +7,16 @@
    <title>Camila TV+</title>
    <link rel="stylesheet" href="style.css">
 
-   <link rel="manifest" href="/manifest.json">
  <meta name="theme-color" content="#030712">
 
 
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Camila TV+">
-  <link rel="apple-touch-icon" sizes="192x192" href="/logo-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="brand-icon.png">
     
-   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+   <script src="distribution.js"></script>
+   <script src="platform.js"></script>
    <script src="https://www.google.com/recaptcha/enterprise.js?render=6LeaMRouAAAAABEbqaSAD7HQI--nlMgaBWKciEZ-"></script>
    <meta name="google-adsense-account" content="ca-pub-1262508678837875">
    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1262508678837875" crossorigin="anonymous"></script>
@@ -31,7 +29,8 @@
         <a href="#" onclick="clicarLogoAdmin(); return false;" class="logo-link">
     <img src="https://lh3.googleusercontent.com/d/1-rxd38cLPtflrV_e30k5MKA71tdi0J5K"
          alt="Camila TV+"
-         class="logo-img">
+         class="logo-img"
+         onerror="this.onerror=null; this.src='brand-icon.png';">
 </a>
 
 
@@ -79,19 +78,18 @@
 
 <div id="videoModal" class="modal" onclick="if(event.target === this) fecharVideo()">
     <div class="modal-content modal-clean">
-    <div class="iframe-container" id="videoContainer">
-        <button id="closeVideoBtn" class="close-video-btn" onclick="fecharVideo()" aria-label="Fechar player">
+        <div class="iframe-container" id="videoContainer">
+            <button type="button" id="closeVideoBtn" class="close-video-btn" onclick="fecharVideo()" aria-label="Fechar player">
                 &times;
             </button>
-           <iframe
+            <iframe
                 id="videoPlayer"
-                src=""
+                src="about:blank"
+                title="Player de vídeo"
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowfullscreen>
             </iframe>
         </div>
-    </div>
-</div>
         <div class="modal-info-body">
             <h2 id="modalVideoTitle" class="video-info-title">Título do Vídeo</h2>
             <div class="video-meta-tags">
@@ -111,7 +109,7 @@
           <span class="modal-video-title">🔴 Transmissão Ao Vivo - Camila TV</span>
  </div>
      <div class="iframe-container">
-            <iframe id="livePlayer" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <iframe id="livePlayer" src="about:blank" title="Transmissão ao vivo" allow="autoplay; fullscreen" allowfullscreen></iframe>
    </div>
   </div>
  </div>
@@ -444,7 +442,6 @@
 </div>
 
     <div style="max-width: 728px; margin: 0 auto 30px auto; text-align: center;">
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1262508678837875" crossorigin="anonymous"></script>
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="ca-pub-1262508678837875"
@@ -458,7 +455,9 @@
 
   <section class="app-download">
     <h2>Baixe o Camila TV+</h2>
-    <a href="/Camila-TV-Plus.apk" download>
+    <a href="https://github.com/stehrxs3/Camila-TV/releases/latest/download/Camila-TV-Plus.apk"
+       target="_blank" rel="noopener noreferrer"
+       onclick="if (window.mobileBridge?.openExternal) { event.preventDefault(); window.mobileBridge.openExternal(this.href).catch(() => alert('Não foi possível abrir o download.')); }">
         Baixar para Android
     </a>
     <button type="button" onclick="alert('Abra o site no Safari, toque em Compartilhar e selecione Adicionar à Tela de Início.')">
@@ -583,11 +582,8 @@
         </div>
     </div>
 
- 
-   <script src="script.js"></script>
-   <script src="app-version.js"></script>
-   <script src="update.js"></script>
-</body>
-</html>
+    <script src="script.js"></script>
+    <script src="app-version.js"></script>
+    <script src="update.js"></script>
 </body>
 </html>
