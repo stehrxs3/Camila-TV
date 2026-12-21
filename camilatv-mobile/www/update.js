@@ -1,22 +1,34 @@
 (async function verificarAtualizacao() {
     const versaoAtual = Number(window.CAMILA_APP_VERSION);
 
-    const firebaseURL = "https://camilatv-e6782-default-rtdb.firebaseio.com/appVersionAndroid.json";
+    const apiURL = "https://api.github.com/repos/stehrxs3/Camila-TV/releases/latest";
 
-    const downloadURL = "https://camilatvplus.com.br/Camila-TV-Plus.apk";
+    const downloadURL = "https://github.com/stehrxs3/Camila-TV/releases/latest/download/Camila-TV-Plus.apk";
 
     try {
-        if (!Number.isInteger(versaoAtual)) return;
+        if (!Number.isSafeInteger(versaoAtual)) return;
 
-        const resposta = await fetch(firebaseURL, {
+        const resposta = await fetch(apiURL, {
             cache: "no-store"
         });
 
         if (!resposta.ok) return;
 
-        const novaVersao = await resposta.json();
+        const release = await resposta.json();
 
-        if (Number.isInteger(novaVersao) && novaVersao > versaoAtual) {
+        const tag = /^android-v1\.0\.(\d+)$/.exec(
+            release.tag_name || ""
+        );
+
+        if (!tag) return;
+
+        const novaVersao = Number(tag[1]);
+
+        const apkDisponivel = release.assets?.some(
+            arquivo => arquivo.name === "Camila-TV-Plus.apk"
+        );
+
+        if (apkDisponivel && novaVersao > versaoAtual) {
             const aviso = document.createElement("dialog");
 
             aviso.style.cssText = `
@@ -27,15 +39,14 @@
                 padding: 25px;
                 width: 85%;
                 max-width: 380px;
-                text-align: center;
                 margin: auto;
+                text-align: center;
             `;
 
             aviso.innerHTML = `
                 <h2>Nova atualização disponível!</h2>
-
                 <p>Uma nova versão do Camila TV+
-                está disponível para download.</p>
+                está disponível.</p>
 
                 <button id="atualizarApp" style="
                     background: #3035dc;
@@ -75,7 +86,6 @@
                 aviso.remove();
             };
         }
-
     } catch (erro) {
         console.error("Erro ao verificar atualização:", erro);
     }
