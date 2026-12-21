@@ -1627,19 +1627,40 @@ function abrirVideo(video) {
     date.innerText = video.data || "2025";
     desc.innerText = video.descricao || "Nenhuma descrição disponível.";
 
-    container.innerHTML = "";
-    let url = video.videoUrl || "";
-
-    if (url.includes("drive.google.com")) {
-        url = converterParaEmbedDrive(url);
+    // Valida o endereço antes de criar o player.
+    let endereco;
+    try {
+        const url = String(video.videoUrl || "").trim();
+        if (!url) throw new Error("Endereço de vídeo vazio.");
+        endereco = new URL(url, document.baseURI);
+        if (endereco.hostname === "drive.google.com") {
+            endereco = new URL(converterParaEmbedDrive(endereco.href));
+        }
+        if (!["http:", "https:"].includes(endereco.protocol)) {
+            throw new Error("Protocolo de vídeo inválido.");
+        }
+    } catch (erro) {
+        alert("Não foi possível abrir este vídeo. Confira o endereço do conteúdo.");
+        return;
     }
 
-    if (url.endsWith(".mp4") || url.endsWith(".webm")) {
-        container.innerHTML = `<video src="${url}" controls autoplay allowfullscreen></video>`;
+    // Substitui somente o conteúdo do player. O X permanece no modal.
+    const arquivoDeVideo = /\.(mp4|webm)$/i.test(endereco.pathname);
+    const player = document.createElement(arquivoDeVideo ? "video" : "iframe");
+    player.id = "videoPlayer";
+    player.src = endereco.href;
+
+    if (arquivoDeVideo) {
+        player.controls = true;
+        player.autoplay = true;
+        player.playsInline = true;
     } else {
-        container.innerHTML = `<iframe src="${url}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        player.title = video.titulo || "Player de vídeo";
+        player.allow = "autoplay; fullscreen; picture-in-picture";
+        player.allowFullscreen = true;
     }
 
+    container.replaceChildren(player);
     modal.style.display = "flex";
 }
 
@@ -1652,8 +1673,13 @@ function playHeroVideo() {
 function fecharVideo() {
     const modal = document.getElementById("videoModal");
     const container = document.getElementById("videoContainer");
-    container.innerHTML = "";
-    modal.style.display = "none";
+    // Remover o player interrompe a reprodução sem remover o botão de fechar.
+    if (container) {
+        const player = container.querySelector("video");
+        if (player) player.pause();
+        container.replaceChildren();
+    }
+    if (modal) modal.style.display = "none";
 }
 
 function abrirTransmissaoAoVivo() {
@@ -2173,7 +2199,9 @@ function selecionarDiaMesSelect() {
 
     const mes = parseInt(selMes.value, 10) - 1;
     const dia = parseInt(selDia.value, 10) || 1;
-    dataHistoriaAtual = new Date(2024, mes, dia);
+    // 2024 é o ano de referência bissexto do calendário editorial.
+    const ultimoDia = new Date(2024, mes + 1, 0).getDate();
+    dataHistoriaAtual = new Date(2024, mes, Math.min(dia, ultimoDia));
     carregarEventosDoDia();
 }
 
@@ -2346,6 +2374,33 @@ function voltarParaHome(btn) {
 
 
  
+// Mantém compatibilidade com versões do HTML sem o campo de artigo.
+function garantirCampoArtigoHistoria() {
+    const campoExistente = document.getElementById("histArtigo");
+    if (campoExistente) return campoExistente;
+
+    const foto = document.getElementById("histFoto");
+    const grupoFoto = foto?.closest(".input-group");
+    if (!grupoFoto) return null;
+
+    const grupo = document.createElement("div");
+    grupo.className = "input-group";
+
+    const label = document.createElement("label");
+    label.htmlFor = "histArtigo";
+    label.textContent = "Artigo Completo (opcional — abre ao clicar em Ler Artigo)";
+
+    const campo = document.createElement("textarea");
+    campo.id = "histArtigo";
+    campo.rows = 4;
+    campo.placeholder = "Escreva a matéria completa, curiosidades extras, setlist...";
+    campo.style.cssText = "width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;";
+
+    grupo.append(label, campo);
+    grupoFoto.insertAdjacentElement("afterend", grupo);
+    return campo;
+}
+
 function salvarEventoHistoria(event) {
     event.preventDefault();
 
@@ -2359,7 +2414,12 @@ function salvarEventoHistoria(event) {
     const titulo = document.getElementById("histTitulo").value.trim();
     const resumo = document.getElementById("histResumo").value.trim();
     const fotoUrl = document.getElementById("histFoto").value.trim();
-    const artigo = document.getElementById("histArtigo").value.trim();
+    const campoArtigo = garantirCampoArtigoHistoria();
+    if (!campoArtigo) {
+        alert("Não foi possível encontrar o campo do artigo. Confira o formulário.");
+        return;
+    }
+    const artigo = campoArtigo.value.trim();
 
     const payload = {
         ano,
@@ -2461,7 +2521,13 @@ function prepararEdicaoHistoria(mesDia, key) {
         document.getElementById("histTitulo").value = item.titulo || "";
         document.getElementById("histResumo").value = item.resumo || "";
         document.getElementById("histFoto").value = item.fotoUrl || "";
-        document.getElementById("histArtigo").value = item.artigo || "";
+        const campoArtigo = garantirCampoArtigoHistoria();
+        if (!campoArtigo) {
+            alert("Não foi possível encontrar o campo do artigo. Confira o formulário.");
+            cancelarEdicaoHistoria();
+            return;
+        }
+        campoArtigo.value = item.artigo || "";
 
         document.getElementById("tituloFormHistoriaAdmin").innerText = `✏️ Editando Ficha (${mesDia} • ${item.ano})`;
         document.getElementById("btnSalvarHistoriaAdmin").innerText = "Salvar Alterações da Ficha";
@@ -2728,12 +2794,61 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+/* =========================================
+   FORMULÁRIO DE CONTATO
+   ========================================= */
+async function enviarMensagemContato(event) {
+    event.preventDefault();
+
+    const form = document.getElementById("contactForm");
+    const feedback = document.getElementById("mensagemContatoFeedback");
+    const botao = form.querySelector('button[type="submit"]');
+    if (botao.disabled) return;
+
+    const nome = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const mensagem = document.getElementById("contactMessage").value.trim();
+
+    if (!nome || !email || !mensagem || !form.checkValidity()) {
+        feedback.style.color = "#f87171";
+        feedback.textContent = "Preencha todos os campos corretamente.";
+        return;
+    }
+
+    botao.disabled = true;
+    feedback.style.color = "#94a3b8";
+    feedback.textContent = "Enviando mensagem...";
+
+    try {
+        await db.ref("mensagens_contato").push({
+            nome,
+            email,
+            mensagem,
+            data: new Date().toISOString()
+        });
+        form.reset();
+        feedback.style.color = "#22c55e";
+        feedback.textContent = "Mensagem enviada com sucesso!";
+    } catch (erro) {
+        feedback.style.color = "#f87171";
+        feedback.textContent = "Não foi possível enviar a mensagem. Tente novamente.";
+        console.error("Erro ao enviar contato:", erro);
+    } finally {
+        botao.disabled = false;
+    }
+}
+
 function fecharAdminModal() {
     const adminModal = document.getElementById("adminModal");
     if (adminModal) adminModal.style.display = "none";
 }
 
 document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.getElementById("videoModal")?.style.display === "flex" && !document.fullscreenElement) {
+        fecharVideo();
+        return;
+    }
+
     if (event.code === "F8" || (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "a")) {
         event.preventDefault();
         abrirPainelAdmin();
@@ -2805,6 +2920,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const hist = document.getElementById("historiaSection");
     if (hist) hist.style.display = "none";
 
+    garantirCampoArtigoHistoria();
     sincronizarSelectsHistoria();
     verificarGatilhoUrlAdmin();
 
@@ -2844,6 +2960,7 @@ window.fecharChatModal = fecharChatModal;
 window.realizarAssinaturaVIP = realizarAssinaturaVIP;
 window.mudarSalaChat = mudarSalaChat;
 window.enviarMensagemChat = enviarMensagemChat;
+window.enviarMensagemContato = enviarMensagemContato;
 window.pedirCriacaoComunidade = pedirCriacaoComunidade;
 window.cancelarAssinaturaVIP = cancelarAssinaturaVIP;
 window.toggleMinhaListaHero = toggleMinhaListaHero;
