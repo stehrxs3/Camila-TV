@@ -852,6 +852,12 @@ body {
     transform: scale(1.05);
 }
 
+#videoModal .btn-sair-video:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+
 #videoModal .iframe-container {
     position: relative;
     flex: 0 0 auto;
@@ -952,6 +958,31 @@ body {
     color: #cbd5e1;
     font-size: 1rem;
     line-height: 1.6;
+}
+
+/* ARTIGO DO FLASHBACK CC */
+#artigoModal .artigo-modal-content {
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding-top: 48px;
+}
+
+#artigoModal .artigo-close-btn {
+    border: 0;
+    background: transparent;
+    line-height: 1;
+}
+
+#artigoModal .artigo-modal-img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+#artigoModalTexto {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 /* =========================================
@@ -1301,7 +1332,8 @@ body {
         padding: 8px 10px;
         gap: 6px;
         height: 54px;
-        overflow: hidden;
+        /* A barra de busca precisa aparecer abaixo do cabeçalho. */
+        overflow: visible;
     }
 
     .nav-left {
@@ -1368,7 +1400,8 @@ body {
         height: 6px;
     }
 
-    .nav-right input {
+    /* Esconder somente o campo da busca de desktop. */
+    .nav-right > #searchInput {
         display: none;
     }
 
@@ -1417,8 +1450,8 @@ body {
     }
 
     .mobile-search-bar {
-        position: fixed;
-        top: 54px;
+        position: absolute;
+        top: 100%;
         left: 0;
         right: 0;
         z-index: 120;
@@ -1434,6 +1467,7 @@ body {
     }
 
     .mobile-search-bar input {
+        display: block;
         flex: 1;
         min-width: 0;
         padding: 9px 12px;
