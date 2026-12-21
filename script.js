@@ -1965,7 +1965,7 @@ function abrirProfileModal() {
     const divCancelar = document.getElementById("divCancelarAssinatura");
 
     if (usuarioLogado.plano === "VIP") {
-        planoDiv.innerText = "VIP 👑";
+        planoDiv.innerText = "VIP 🦋";
         planoDiv.style.color = "#22c55e";
         if (btnUpgrade) btnUpgrade.style.display = "none";
         if (divCancelar) divCancelar.style.display = "block";
