@@ -1,0 +1,45 @@
+/* Made in Camilliezers | Camila TV+ | Estilos isolados do streaming */
+.categories.mic-categories { min-width:0; max-width:100%; overflow-x:auto; scrollbar-width:none; }
+.categories.mic-categories::-webkit-scrollbar { display:none; }
+#micNavButton { flex-shrink:0; white-space:nowrap; }
+#micNavButton .mic-nav-short { display:none; }
+[data-mic-suspended="true"] { display:none !important; }
+body.mic-market-active #searchInput,
+body.mic-market-active #mobileSearchToggle,
+body.mic-market-active #mobileSearchBar { display:none !important; }
+
+#mic-marketplace {
+  --mic-bg:#030712; --mic-panel:#0d1424; --mic-raised:#151f33;
+  --mic-line:#25324b; --mic-text:#f7f8fc; --mic-muted:#a5b1c8;
+  --mic-brand:#394be8; --mic-accent:#a7b3ff; --mic-light:#dce2ff;
+  --mic-nav-height:80px;
+  color:var(--mic-text); background:radial-gradient(ellipse at 12% 0%, #19234a 0%, var(--mic-bg) 34%);
+  min-height:100vh; padding:calc(var(--mic-nav-height) + 26px) 0 50px;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.5; position:relative; isolation:isolate;
+}
+#mic-marketplace[hidden] { display:none !important; }
+#mic-marketplace *, #mic-marketplace *::before, #mic-marketplace *::after { box-sizing:border-box; }
+#mic-marketplace button, #mic-marketplace input, #mic-marketplace textarea, #mic-marketplace select { font:inherit; }
+#mic-marketplace button { cursor:pointer; }
+#mic-marketplace button:focus-visible, #mic-marketplace input:focus-visible, #mic-marketplace select:focus-visible, #mic-marketplace textarea:focus-visible { outline:2px solid #9faaff; outline-offset:3px; }
+#mic-marketplace button:disabled { opacity:.5; cursor:not-allowed; }
+#mic-marketplace h1,#mic-marketplace h2,#mic-marketplace h3,#mic-marketplace p { margin:0; }
+#mic-marketplace .mic-wrap { width:min(1280px,calc(100% - 56px)); margin:0 auto; }
+#mic-marketplace .mic-toolbar { display:flex; gap:13px; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; }
+#mic-marketplace .mic-wordmark { display:flex; align-items:center; gap:12px; min-width:0; }
+#mic-marketplace .mic-mark { width:42px; height:42px; flex-shrink:0; display:grid; place-items:center; border-radius:13px; background:#293bd9; color:white; font-size:21px; font-weight:900; box-shadow:0 6px 22px #263ce52b; }
+#mic-marketplace .mic-brand-name { font-size:19px; line-height:1.16; font-weight:800; letter-spacing:-.5px; }
+#mic-marketplace .mic-muted { color:var(--mic-muted); }
+#mic-marketplace .mic-small { font-size:12px; }
+#mic-marketplace .mic-search { flex:1; min-width:180px; display:flex; align-items:center; gap:9px; border:1px solid var(--mic-line); background:#10192c; padding:0 15px; border-radius:13px; }
+#mic-marketplace .mic-search input { min-width:0; width:100%; border:0; background:transparent; color:var(--mic-text); padding:12px 0; outline:none; }
+#mic-marketplace .mic-search:focus-within { border-color:var(--mic-accent); }
+#mic-marketplace .mic-toolbar-actions { display:flex; align-items:center; gap:8px; }
+#mic-marketplace .mic-btn { min-height:41px; border:1px solid var(--mic-line); color:var(--mic-text); background:var(--mic-raised); padding:10px 15px; border-radius:11px; font-weight:650; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; }
+#mic-marketplace .mic-btn:hover { background:#202e49; border-color:#475c8b; }
+#mic-marketplace .mic-btn-primary { background:var(--mic-brand); border-color:var(--mic-brand); color:white; }
+#mic-marketplace .mic-btn-primary:hover { background:#4a5cf8; border-color:#4a5cf8; }
+#mic-marketplace .mic-btn-plain { background:transparent; border:1px solid transparent; }
+#mic-marketplace .mic-count { background:#303f82; color:white; border-radius:999px; padding:1px 7px; font-size:11px; min-width:20px; text-align:center; }
+#mic-marketplace .mic-notice { display:flex; gap:10px; align-items:flex-start; padding:12px 15px; border:1px solid #39466b; background:#101a37; border-radius:12px; color:#d5dfff; font-size:13px; margin-bottom:19px; }
