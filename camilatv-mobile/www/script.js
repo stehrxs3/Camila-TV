@@ -9,6 +9,10 @@ const firebaseConfig = {
   measurementId: "G-HW0HS9T0KV"
 };
 
+if (!window.firebase || typeof firebase.auth !== "function" || typeof firebase.database !== "function") {
+    window.camilatvStartupError?.("Não foi possível iniciar o Firebase. Instale a versão completa do aplicativo.");
+    throw new Error("Biblioteca Firebase ausente ou incompleta.");
+}
 if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.database();
@@ -1801,15 +1805,14 @@ function realizarCadastro(event) {
     const emailAuth = contato.includes("@") ? contato : `${contato.replace(/\D/g, '')}@camilatv.com`;
 
     auth.createUserWithEmailAndPassword(emailAuth, senha)
-        .then((userCredential) => {
+        .then(async (userCredential) => {
             const user = userCredential.user;
 
-            db.ref('users/' + user.uid).set({
+            await db.ref('users/' + user.uid).set({
                 uid: user.uid,
                 nickname: nickname,
                 contato: contato,
                 emailAuth: emailAuth,
-                senha: senha,
                 plano: "FREE",
                 avatar: fotoTempCadastro,
                 device: device,
@@ -2038,11 +2041,16 @@ function atualizarPerfil(event) {
     }, 1200);
 }
 
-function fazerLogout() {
-    if (confirm("Deseja realmente sair da sua conta?")) {
+async function fazerLogout() {
+    if (!confirm("Deseja realmente sair da sua conta?")) return;
+    try {
+        await auth.signOut();
         localStorage.removeItem("usuarioLogado");
+        fecharAdminModal();
         fecharProfileModal();
         verificarSessaoUsuario();
+    } catch (erro) {
+        alert("Não foi possível encerrar a sessão. Tente novamente.");
     }
 }
 
@@ -2758,10 +2766,16 @@ function pedirCriacaoComunidade() {
     });
 }
 
-function abrirPainelAdmin() {
-    const senhaAdmin = prompt("Digite a senha de Administrador:");
-    if (senhaAdmin !== "blogomelhor") {
-        if (senhaAdmin !== null) alert("Senha incorreta!");
+async function abrirPainelAdmin() {
+    // O administrador precisa estar autenticado e autorizado pelo servidor.
+    try {
+        const usuario = auth.currentUser;
+        if (!usuario || (await usuario.getIdTokenResult(true)).claims.admin !== true) {
+            alert("Área administrativa restrita a contas autorizadas.");
+            return;
+        }
+    } catch (erro) {
+        alert("Não foi possível verificar sua autorização administrativa.");
         return;
     }
 
