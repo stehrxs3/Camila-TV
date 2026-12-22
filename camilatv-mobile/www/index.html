@@ -3,9 +3,10 @@
 
 <head>
    <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
    <title>Camila TV+</title>
    <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="marketplace.css">
 
  <meta name="theme-color" content="#030712">
 
@@ -38,6 +39,10 @@
         <button class="cat-btn active" onclick="voltarParaHome(this)">Início</button>
          <button class="cat-btn" onclick="abrirHojeNaHistoria(this)">📅 Flashback</button>
          <button class="cat-btn" onclick="abrirChatModal()">💬 Chat</button>
+         <button type="button" id="micNavButton" class="cat-btn" onclick="abrirMadeInCamilliezers()">
+            <span class="mic-nav-full">🛍️ Made in Camilliezers</span>
+            <span class="mic-nav-short" aria-hidden="true">🛍️ Made in</span>
+         </button>
    </nav>
  </div>
 
@@ -78,18 +83,8 @@
 
 <div id="videoModal" class="modal" onclick="if(event.target === this) fecharVideo()">
     <div class="modal-content modal-clean">
-        <div class="iframe-container" id="videoContainer">
-            <button type="button" id="closeVideoBtn" class="close-video-btn" onclick="fecharVideo()" aria-label="Fechar player">
-                &times;
-            </button>
-            <iframe
-                id="videoPlayer"
-                src="about:blank"
-                title="Player de vídeo"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowfullscreen>
-            </iframe>
-        </div>
+        <button type="button" id="closeVideoBtn" class="btn-sair-video" onclick="fecharVideo()" aria-label="Fechar player">&times;</button>
+        <div class="iframe-container" id="videoContainer"></div>
         <div class="modal-info-body">
             <h2 id="modalVideoTitle" class="video-info-title">Título do Vídeo</h2>
             <div class="video-meta-tags">
@@ -402,17 +397,18 @@
                 <p class="price" style="font-size: 1.5rem; font-weight: bold; color: #facc15;">R$ 5,00 <span style="font-size: 0.9rem; color: #888;">/mês</span></p>
             </div>
 
+            <p id="storeVipNotice" hidden style="text-align:center; color:#94a3b8; margin-bottom:15px;">As opções de pagamento não estão disponíveis nesta distribuição do aplicativo.</p>
             <p id="mensagemVipFeedback" style="text-align: center; font-weight: bold; margin-bottom: 15px;"></p>
             
-            <button id="btnUpgradeVIP" onclick="realizarAssinaturaVIP()" style="background-color: #2b39d2; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; font-size: 0.95rem; margin-bottom: 10px;">
+            <button type="button" data-purchase id="btnUpgradeVIP" onclick="realizarAssinaturaVIP()" style="background-color: #2b39d2; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; font-size: 0.95rem; margin-bottom: 10px;">
                 💳 Assinatura Mensal (Cartão de Crédito)
             </button>
 
-            <a href="https://mpago.la/1FHpKL1" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #009ee3; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; text-decoration: none; font-size: 0.95rem; margin-bottom: 10px;">
+            <a data-purchase href="https://mpago.la/1FHpKL1" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #009ee3; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; text-decoration: none; font-size: 0.95rem; margin-bottom: 10px;">
                 💠 Pagar 1 Mês com Pix, Boleto ou Débito
             </a>
 
-            <a href="COLE_AQUI_O_LINK_DO_PAYPAL" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #003087; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; text-decoration: none; font-size: 0.95rem;">
+            <a hidden data-purchase data-payment-pending href="COLE_AQUI_O_LINK_DO_PAYPAL" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #003087; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; text-decoration: none; font-size: 0.95rem;">
                 🌍 International Payment (PayPal)
             </a>
         </div>
@@ -583,6 +579,8 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="marketplace.js"></script>
+    <script src="mobile.js"></script>
     <script src="app-version.js"></script>
     <script src="update.js"></script>
 </body>
