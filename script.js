@@ -267,7 +267,7 @@ const listaDeVideos = [
         titulo: "iHeartRadio Festa Latina",
         categoria: "Shows",
         data: "4 de novembro de 2017",
-        capa: "https://media.gettyimages.com/id/870318566/pt/foto/miami-fl-camila-cabello-performs-onstage-during-the-iheartradio-fiesta-latina-celebrating-our.jpg?s=612x612&w=0&k=20&c=2X-C0tgCPMFgLAp8EourmteU5xc1FZd150JamU0VUuw=",
+        capa: "https://drive.google.com/file/d/1yWpyUu0Ltl8olt6Z33amNMU-Opf4OSwE/view?usp=sharing",
         banner: "https://media.gettyimages.com/id/870316968/pt/foto/miami-fl-camila-cabello-performs-onstage-during-the-iheartradio-fiesta-latina-celebrating-our.jpg?s=612x612&w=0&k=20&c=CFSakseKeNi-LeDCb2ttb_9daDS4p_XM6K7dmjw5ECo=",
         descricao: "iHeartRadio Festa Latina em Miami.",
         videoUrl: "https://drive.google.com/file/d/1UwLgz4Q5f2pOGjXd8t6L_Se8pJPCjcsR/view?usp=sharing",
