@@ -1,4 +1,4 @@
-/* Made in Camilliezers | Camila TV+ | Estilos isolados do streaming */
+/* Made in Camilliezers | Identidade visual Camila TV+ */
 .categories.mic-categories { min-width:0; max-width:100%; overflow-x:auto; scrollbar-width:none; }
 .categories.mic-categories::-webkit-scrollbar { display:none; }
 #micNavButton { flex-shrink:0; white-space:nowrap; }
@@ -9,61 +9,61 @@ body.mic-market-active #mobileSearchToggle,
 body.mic-market-active #mobileSearchBar { display:none !important; }
 
 #mic-marketplace {
-  --mic-bg:#030712; --mic-panel:#0d1424; --mic-raised:#151f33;
-  --mic-line:#25324b; --mic-text:#f7f8fc; --mic-muted:#a5b1c8;
-  --mic-brand:#394be8; --mic-accent:#a7b3ff; --mic-light:#dce2ff;
+  --mic-bg:#030712; --mic-panel:#0b1329; --mic-raised:#131a2c;
+  --mic-line:#25324b; --mic-text:#f7f8fc; --mic-muted:#94a3b8;
+  --mic-brand:#2b39d2; --mic-accent:#a7b3ff; --mic-light:#dce2ff;
   --mic-nav-height:80px;
-  color:var(--mic-text); background:radial-gradient(ellipse at 12% 0%, #19234a 0%, var(--mic-bg) 34%);
+  color:var(--mic-text); background:var(--mic-bg);
   min-height:100vh; padding:calc(var(--mic-nav-height) + 26px) 0 50px;
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   line-height:1.5; position:relative; isolation:isolate;
 }
-#mic-marketplace[hidden] { display:none !important; }
+#mic-marketplace [hidden], #mic-marketplace[hidden] { display:none !important; }
 #mic-marketplace *, #mic-marketplace *::before, #mic-marketplace *::after { box-sizing:border-box; }
 #mic-marketplace button, #mic-marketplace input, #mic-marketplace textarea, #mic-marketplace select { font:inherit; }
 #mic-marketplace button { cursor:pointer; }
 #mic-marketplace button:focus-visible, #mic-marketplace input:focus-visible, #mic-marketplace select:focus-visible, #mic-marketplace textarea:focus-visible { outline:2px solid #9faaff; outline-offset:3px; }
 #mic-marketplace button:disabled { opacity:.5; cursor:not-allowed; }
 #mic-marketplace h1,#mic-marketplace h2,#mic-marketplace h3,#mic-marketplace p { margin:0; }
-#mic-marketplace .mic-wrap { width:min(1280px,calc(100% - 56px)); margin:0 auto; }
+#mic-marketplace .mic-wrap { width:calc(100% - 100px); max-width:1600px; margin:0 auto; }
 #mic-marketplace .mic-toolbar { display:flex; gap:13px; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; }
 #mic-marketplace .mic-wordmark { display:flex; align-items:center; gap:12px; min-width:0; }
-#mic-marketplace .mic-mark { width:42px; height:42px; flex-shrink:0; display:grid; place-items:center; border-radius:13px; background:#293bd9; color:white; font-size:21px; font-weight:900; box-shadow:0 6px 22px #263ce52b; }
+#mic-marketplace .mic-mark { width:42px; height:42px; flex-shrink:0; display:grid; place-items:center; border-radius:13px; background:var(--mic-brand); color:white; font-size:21px; font-weight:900; box-shadow:0 6px 22px #263ce52b; }
 #mic-marketplace .mic-brand-name { font-size:19px; line-height:1.16; font-weight:800; letter-spacing:-.5px; }
 #mic-marketplace .mic-muted { color:var(--mic-muted); }
 #mic-marketplace .mic-small { font-size:12px; }
-#mic-marketplace .mic-search { flex:1; min-width:180px; display:flex; align-items:center; gap:9px; border:1px solid var(--mic-line); background:#10192c; padding:0 15px; border-radius:13px; }
+#mic-marketplace .mic-search { flex:1; min-width:180px; display:flex; align-items:center; gap:9px; border:1px solid var(--mic-line); background:rgba(255,255,255,.06); padding:0 15px; border-radius:13px; }
 #mic-marketplace .mic-search input { min-width:0; width:100%; border:0; background:transparent; color:var(--mic-text); padding:12px 0; outline:none; }
 #mic-marketplace .mic-search:focus-within { border-color:var(--mic-accent); }
 #mic-marketplace .mic-toolbar-actions { display:flex; align-items:center; gap:8px; }
 #mic-marketplace .mic-btn { min-height:41px; border:1px solid var(--mic-line); color:var(--mic-text); background:var(--mic-raised); padding:10px 15px; border-radius:11px; font-weight:650; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; }
 #mic-marketplace .mic-btn:hover { background:#202e49; border-color:#475c8b; }
 #mic-marketplace .mic-btn-primary { background:var(--mic-brand); border-color:var(--mic-brand); color:white; }
-#mic-marketplace .mic-btn-primary:hover { background:#4a5cf8; border-color:#4a5cf8; }
+#mic-marketplace .mic-btn-primary:hover { background:#1e289f; border-color:#1e289f; }
 #mic-marketplace .mic-btn-plain { background:transparent; border:1px solid transparent; }
 #mic-marketplace .mic-count { background:#303f82; color:white; border-radius:999px; padding:1px 7px; font-size:11px; min-width:20px; text-align:center; }
 #mic-marketplace .mic-notice { display:flex; gap:10px; align-items:flex-start; padding:12px 15px; border:1px solid #39466b; background:#101a37; border-radius:12px; color:#d5dfff; font-size:13px; margin-bottom:19px; }
-#mic-marketplace .mic-hero { display:grid; grid-template-columns:1.25fr .75fr; min-height:290px; background:linear-gradient(115deg,#263486 0%,#1a2255 44%,#100f26 100%); border:1px solid #465290; border-radius:21px; overflow:hidden; margin-bottom:29px; }
+#mic-marketplace .mic-hero { display:grid; grid-template-columns:1.1fr .9fr; min-height:330px; background:linear-gradient(110deg,#070e20,#101c3b); border:1px solid #25324b; border-radius:12px; overflow:hidden; margin-bottom:29px; }
 #mic-marketplace .mic-hero-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:36px 43px; gap:14px; }
 #mic-marketplace .mic-hero h1 { font-size:clamp(30px,4.4vw,54px); letter-spacing:-1.8px; line-height:1.07; font-weight:850; max-width:650px; }
 #mic-marketplace .mic-hero p { color:#e0e6ff; max-width:490px; font-size:15px; }
-#mic-marketplace .mic-hero .mic-btn { background:#fff; color:#1f2877; border-color:#fff; margin-top:6px; }
-#mic-marketplace .mic-hero .mic-btn:hover { background:#dbe2ff; }
+#mic-marketplace .mic-hero .mic-btn { background:var(--mic-brand); color:#fff; border-color:var(--mic-brand); margin-top:6px; }
+#mic-marketplace .mic-hero .mic-btn:hover { background:#1e289f; }
 #mic-marketplace .mic-hero-visual { position:relative; overflow:hidden; min-width:0; background:#272c5c; }
 #mic-marketplace .mic-hero-visual .mic-hero-img { position:absolute; inset:0; background-image:url("marketplace-produtos.png"),linear-gradient(145deg,#9184c3,#d4c8e5); background-size:300% auto,cover; background-position:50% 8%,center; }
-#mic-marketplace .mic-hero-visual::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#1a2255 0%,transparent 35%); }
+#mic-marketplace .mic-hero-visual::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#101c3b 0%,transparent 45%),linear-gradient(0deg,#03071255,transparent 50%); }
 #mic-marketplace .mic-category-bar { display:flex; align-items:center; gap:9px; overflow:auto; scrollbar-width:thin; padding:2px 1px 10px; margin-bottom:22px; }
 #mic-marketplace .mic-chip { white-space:nowrap; display:inline-flex; align-items:center; gap:7px; border:1px solid var(--mic-line); background:var(--mic-panel); border-radius:999px; padding:9px 16px; color:var(--mic-muted); font-weight:650; font-size:13px; }
-#mic-marketplace .mic-chip:hover, #mic-marketplace .mic-chip[aria-pressed="true"] { background:#283bba; border-color:#5869ff; color:white; }
+#mic-marketplace .mic-chip:hover, #mic-marketplace .mic-chip[aria-pressed="true"] { background:var(--mic-brand); border-color:var(--mic-brand); color:white; }
 #mic-marketplace .mic-section-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
-#mic-marketplace .mic-section-head h2 { font-size:clamp(19px,2.5vw,26px); letter-spacing:-.6px; font-weight:780; }
+#mic-marketplace .mic-section-head h2 { font-size:clamp(19px,2.5vw,26px); letter-spacing:-.4px; font-weight:750; padding-left:10px; border-left:4px solid var(--mic-brand); }
 #mic-marketplace .mic-section-head p { margin-top:4px; font-size:13px; color:var(--mic-muted); }
 #mic-marketplace .mic-featured { margin-bottom:33px; }
 #mic-marketplace #micCatalog { scroll-margin-top:calc(var(--mic-nav-height) + 18px); }
 #mic-marketplace .mic-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
 #mic-marketplace .mic-featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
 #mic-marketplace .mic-featured-grid .mic-product-photo { aspect-ratio:1.45; background-size:300% auto; }
-#mic-marketplace .mic-card { min-width:0; border:1px solid var(--mic-line); border-radius:15px; background:var(--mic-panel); overflow:hidden; display:flex; flex-direction:column; transition:border-color .2s, transform .2s; }
+#mic-marketplace .mic-card { min-width:0; border:1px solid var(--mic-line); border-radius:10px; background:var(--mic-panel); overflow:hidden; display:flex; flex-direction:column; transition:border-color .2s, transform .2s; }
 #mic-marketplace .mic-card:hover { border-color:#5269be; transform:translateY(-3px); }
 #mic-marketplace .mic-photo-wrap { position:relative; background:#7d7fa0; }
 #mic-marketplace .mic-product-photo { display:block; width:100%; aspect-ratio:1; background-color:#b9b7ce; background-image:url("marketplace-produtos.png"); background-size:300% 200%; background-repeat:no-repeat; border:0; padding:0; }
@@ -82,7 +82,7 @@ body.mic-market-active #mobileSearchBar { display:none !important; }
 #mic-marketplace .mic-rating { color:#ffd369; font-size:12px; display:flex; align-items:center; gap:5px; }
 #mic-marketplace .mic-price { color:white; font-size:21px; font-weight:850; letter-spacing:-.5px; }
 #mic-marketplace .mic-card-body .mic-btn { width:100%; margin-top:auto; min-height:39px; font-size:13px; }
-#mic-marketplace .mic-sort { background:#10192c; color:var(--mic-text); border:1px solid var(--mic-line); border-radius:11px; padding:10px; min-width:140px; max-width:100%; }
+#mic-marketplace .mic-sort { background:rgba(255,255,255,.06); color:var(--mic-text); border:1px solid var(--mic-line); border-radius:11px; padding:10px; min-width:140px; max-width:100%; }
 #mic-marketplace .mic-empty { border:1px dashed var(--mic-line); background:#0a1121; text-align:center; padding:40px 20px; border-radius:14px; color:var(--mic-muted); grid-column:1/-1; }
 #mic-marketplace .mic-footer { border-top:1px solid var(--mic-line); display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:36px; padding-top:24px; }
 #mic-marketplace .mic-dialog { background:#0e1628; color:var(--mic-text); border:1px solid #37496e; border-radius:19px; padding:0; width:min(760px,calc(100% - 28px)); max-height:90dvh; overflow:auto; margin:auto; box-shadow:0 24px 90px #0009; }
@@ -123,14 +123,14 @@ body.mic-market-active #mobileSearchBar { display:none !important; }
 @media(max-width:1100px) {
   #mic-marketplace .mic-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
   #mic-marketplace .mic-toolbar-actions .mic-btn { padding:10px 11px; }
-  #mic-marketplace .mic-wrap { width:calc(100% - 36px); }
+  #mic-marketplace .mic-wrap { width:calc(100% - 40px); }
   #mic-marketplace .mic-hero-copy { padding:28px; }
 }
 @media(max-width:768px) {
   #micNavButton .mic-nav-full { display:none; }
   #micNavButton .mic-nav-short { display:inline; }
   #mic-marketplace { padding-top:calc(var(--mic-nav-height) + 16px); padding-bottom:30px; }
-  #mic-marketplace .mic-wrap { width:calc(100% - 24px); }
+  #mic-marketplace .mic-wrap { width:calc(100% - 28px); }
   #mic-marketplace .mic-toolbar { gap:10px; margin-bottom:15px; }
   #mic-marketplace .mic-wordmark { flex:1; }
   #mic-marketplace .mic-brand-name { font-size:16px; }
@@ -143,7 +143,7 @@ body.mic-market-active #mobileSearchBar { display:none !important; }
   #mic-marketplace .mic-hero h1 { font-size:31px; letter-spacing:-1px; }
   #mic-marketplace .mic-hero p { font-size:14px; }
   #mic-marketplace .mic-hero-visual { height:150px; }
-  #mic-marketplace .mic-hero-visual::after { background:linear-gradient(180deg,#1a2255 0%,transparent 35%); }
+  #mic-marketplace .mic-hero-visual::after { background:linear-gradient(180deg,#101c3b,transparent 45%); }
   #mic-marketplace .mic-category-bar { margin-bottom:15px; }
   #mic-marketplace .mic-chip { padding:7px 12px; }
   #mic-marketplace .mic-featured { margin-bottom:24px; }
@@ -175,3 +175,27 @@ body.mic-market-active #mobileSearchBar { display:none !important; }
 
 #mic-marketplace .mic-photo-preview { width:100%; max-width:180px; max-height:180px; object-fit:contain; border:1px solid var(--mic-line); border-radius:10px; }
 #mic-marketplace .mic-photo-preview[hidden] { display:none; }
+
+/* Ajustes finais de responsividade e integração */
+body.mic-market-active .categories .cat-btn.active:not(#micNavButton) { background:transparent; color:#94a3b8; font-weight:400; }
+#mic-marketplace .mic-search input { box-shadow:none; border-radius:0; }
+#mic-marketplace .mic-toolbar-actions { flex-wrap:wrap; }
+#mic-marketplace .mic-card-body .mic-btn { white-space:normal; }
+#mic-marketplace .mic-hero-visual .mic-hero-img { background-repeat:no-repeat; }
+#mic-marketplace .mic-toolbar-actions [aria-pressed="true"] { border-color:var(--mic-brand); background:#2b39d233; }
+@media(max-width:768px) {
+  #mic-marketplace .mic-wordmark { flex-basis:100%; }
+  #mic-marketplace .mic-search { order:1; flex-basis:100%; }
+  #mic-marketplace .mic-toolbar-actions { order:2; width:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  #mic-marketplace .mic-toolbar-actions .mic-btn { white-space:normal; padding:8px 4px; gap:4px; }
+  #mic-marketplace .mic-count { padding:1px 4px; min-width:16px; }
+}
+@media(max-width:350px) {
+  #mic-marketplace .mic-toolbar-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* FIM DO CSS MARKETPLACE */
+
+/* Informação de fase de testes sem faixa no topo. */
+#mic-marketplace .mic-hero-copy .mic-preview-note { font-size:12px; color:#bec8e0; margin:0; }
+#mic-marketplace #micCatalog { scroll-margin-top: 0; }
+#mic-marketplace .mic-dialog { max-height: calc(94dvh - var(--safe-top,0px) - var(--safe-bottom,0px)); }
