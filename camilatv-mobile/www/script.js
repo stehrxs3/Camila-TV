@@ -9,7 +9,7 @@ const firebaseConfig = {
   measurementId: "G-HW0HS9T0KV"
 };
 
-firebase.initializeApp(firebaseConfig);
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.database();
 
@@ -42,7 +42,7 @@ const listaDeVideos = [
         capa: "https://drive.google.com/file/d/14zEeyPXmt9DFqf-QKNmoZ-H-6eu653l3/view?usp=sharing",
         banner: "https://drive.google.com/file/d/1nSZi9zZD9gAFKfIq-HuodyjBQx48S1r6/view?usp=sharing",
         descricao: "Camila Cabello sobe ao palco do The Town, em São Paulo, para realizar o último show da aclamada Yours, C Tour. Uma apresentação especial que marca o encerramento de uma era, reunindo grandes sucessos, performances marcantes e toda a energia da artista.",
-        videoUrl: " https://drive.google.com/file/d/14VgC6saKwAidhWpka3TlRvhvio8dXPZn/view?usp=drive_link",
+        videoUrl: "https://player.mediadelivery.net/play/847902/2703d436-2f94-4988-8517-f73cc0b0129e",
         destaque: true,
         isVip: false
     },
@@ -54,7 +54,7 @@ const listaDeVideos = [
         capa: "https://drive.google.com/file/d/14hD0E8yvv6OuNbHMx5X-bpzmw6hHOLrW/view?usp=sharing",
         banner: "https://www.summersonic.com/wp/wp-content/uploads/2025/08/005-196.jpg?v=1755512287",
         descricao: "Show que fechou a passagem da cantora pelo festival japonês com chave de ouro e entregou um dos momentos mais aclamados da edição.",
-        videoUrl: "https://drive.google.com/file/d/1P0VHYWdp7C_XX-4aSCZ4RVQYKwYrOXDr/view?usp=sharing ",
+        videoUrl: "https://player.mediadelivery.net/play/847941/79282acd-59cd-495a-a9ea-3b29f18bf5fe",
         destaque: false,
         isVip: false
     },
@@ -719,7 +719,7 @@ const listaDeVideos = [
         capa: "",
         banner: "",
         descricao: "",
-        videoUrl: "https://drive.google.com/file/d/1atx-q5AOiKTlO23dNMjaG40BE_rXgXNW/view?usp=sharing",
+        videoUrl: "https://player.mediadelivery.net/play/847871/5212be1f-0f9d-4e71-bd50-7f41b1224e23",
         destaque: false,
         isVip: false
     },   
@@ -799,7 +799,7 @@ const listaDeVideos = [
         capa: "",
         banner: "",
         descricao: "Cinderela (2021) é uma releitura musical moderna do conto de fadas clássico, estrelada por Camila Cabello e dirigida por Kay Cannon. Na trama, Ella (Cinderela) é uma jovem ambiciosa que sonha em ter seu próprio negócio como estilista e conquistar independência, mas vive sob o controle da madrasta Vivian e das meias-irmãs",
-        videoUrl: "https://drive.google.com/file/d/11Os2dBcvtaSjU1DbTDGIyPNZzJvsMNKK/view?usp=sharing",
+        videoUrl: "https://player.mediadelivery.net/play/848103/8a80e425-3c7f-4a40-9bb6-67ee74f5b551",
         destaque: false,
         isVip: true
     },
@@ -1575,6 +1575,15 @@ function filtrarCategoria(cat, btn) {
 function filtrarPorBusca() {
     const inputBusca = document.getElementById("searchInput");
     const termo = inputBusca.value.trim().toLowerCase();
+    const hist = document.getElementById("historiaSection");
+    if (hist && !hist.classList.contains("hidden")) {
+        hist.classList.add("hidden");
+        hist.style.display = "none";
+        document.querySelector("main.container").style.display = "";
+        document.getElementById("heroBanner").style.display = "";
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        document.querySelector(".categories .cat-btn")?.classList.add("active");
+    }
 
     if (termo === "/admin" || termo === "#admin") {
         inputBusca.value = "";
@@ -1627,19 +1636,40 @@ function abrirVideo(video) {
     date.innerText = video.data || "2025";
     desc.innerText = video.descricao || "Nenhuma descrição disponível.";
 
-    container.innerHTML = "";
-    let url = video.videoUrl || "";
-
-    if (url.includes("drive.google.com")) {
-        url = converterParaEmbedDrive(url);
+    // Valida o endereço antes de criar o player.
+    let endereco;
+    try {
+        const url = String(video.videoUrl || "").trim();
+        if (!url) throw new Error("Endereço de vídeo vazio.");
+        endereco = new URL(url, document.baseURI);
+        if (endereco.hostname === "drive.google.com") {
+            endereco = new URL(converterParaEmbedDrive(endereco.href));
+        }
+        if (!["http:", "https:"].includes(endereco.protocol)) {
+            throw new Error("Protocolo de vídeo inválido.");
+        }
+    } catch (erro) {
+        alert("Não foi possível abrir este vídeo. Confira o endereço do conteúdo.");
+        return;
     }
 
-    if (url.endsWith(".mp4") || url.endsWith(".webm")) {
-        container.innerHTML = `<video src="${url}" controls autoplay allowfullscreen></video>`;
+    // Substitui somente o conteúdo do player. O X permanece no modal.
+    const arquivoDeVideo = /\.(mp4|webm)$/i.test(endereco.pathname);
+    const player = document.createElement(arquivoDeVideo ? "video" : "iframe");
+    player.id = "videoPlayer";
+    player.src = endereco.href;
+
+    if (arquivoDeVideo) {
+        player.controls = true;
+        player.autoplay = true;
+        player.playsInline = true;
     } else {
-        container.innerHTML = `<iframe src="${url}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        player.title = video.titulo || "Player de vídeo";
+        player.allow = "autoplay; fullscreen; picture-in-picture";
+        player.allowFullscreen = true;
     }
 
+    container.replaceChildren(player);
     modal.style.display = "flex";
 }
 
@@ -1652,8 +1682,13 @@ function playHeroVideo() {
 function fecharVideo() {
     const modal = document.getElementById("videoModal");
     const container = document.getElementById("videoContainer");
-    container.innerHTML = "";
-    modal.style.display = "none";
+    // Remover o player interrompe a reprodução sem remover o botão de fechar.
+    if (container) {
+        const player = container.querySelector("video");
+        if (player) player.pause();
+        container.replaceChildren();
+    }
+    if (modal) modal.style.display = "none";
 }
 
 function abrirTransmissaoAoVivo() {
@@ -2032,7 +2067,12 @@ function fecharVipModal() {
     videoTentandoAssistir = null;
 }
 
-function realizarAssinaturaVIP() {
+async function realizarAssinaturaVIP() {
+    const bridge = window.mobileBridge;
+    if (bridge && bridge.platform !== "web" && !bridge.canPurchase()) {
+        alert("O pagamento não está disponível nesta distribuição.");
+        return;
+    }
     const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
 
     if (!usuarioLogado) {
@@ -2050,9 +2090,15 @@ function realizarAssinaturaVIP() {
 
     const linkPagamentoMercadoPago = "https://mpago.la/2GdDyS9";
 
-    setTimeout(() => {
-        window.location.href = linkPagamentoMercadoPago;
-    }, 800);
+    try {
+        if (bridge && bridge.platform !== "web") await bridge.openExternal(linkPagamentoMercadoPago);
+        else window.location.href = linkPagamentoMercadoPago;
+    } catch (erro) {
+        if (feedback) {
+            feedback.style.color = "#f87171";
+            feedback.innerText = "Não foi possível abrir o pagamento. Tente novamente.";
+        }
+    }
 }
 
 function verificarExpiracaoVip(userId, userData) {
@@ -2128,6 +2174,8 @@ let dataHistoriaAtual = new Date();
 let eventosDiaCache = [];
 
 function abrirHojeNaHistoria(btn) {
+    window.fecharMadeInCamilliezers?.();
+    document.getElementById("mobileSearchBar")?.classList.add("hidden");
     document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
 
@@ -2173,7 +2221,9 @@ function selecionarDiaMesSelect() {
 
     const mes = parseInt(selMes.value, 10) - 1;
     const dia = parseInt(selDia.value, 10) || 1;
-    dataHistoriaAtual = new Date(2024, mes, dia);
+    // 2024 é o ano de referência bissexto do calendário editorial.
+    const ultimoDia = new Date(2024, mes + 1, 0).getDate();
+    dataHistoriaAtual = new Date(2024, mes, Math.min(dia, ultimoDia));
     carregarEventosDoDia();
 }
 
@@ -2320,6 +2370,10 @@ function fecharArtigoModal() {
 }
 
 function voltarParaHome(btn) {
+    window.fecharMadeInCamilliezers?.();
+    const mobileInput = document.getElementById("mobileSearchInput");
+    if (mobileInput) mobileInput.value = "";
+    document.getElementById("mobileSearchBar")?.classList.add("hidden");
     const hero = document.getElementById("heroBanner");
     const main = document.querySelector("main.container");
     const hist = document.getElementById("historiaSection");
@@ -2346,6 +2400,33 @@ function voltarParaHome(btn) {
 
 
  
+// Mantém compatibilidade com versões do HTML sem o campo de artigo.
+function garantirCampoArtigoHistoria() {
+    const campoExistente = document.getElementById("histArtigo");
+    if (campoExistente) return campoExistente;
+
+    const foto = document.getElementById("histFoto");
+    const grupoFoto = foto?.closest(".input-group");
+    if (!grupoFoto) return null;
+
+    const grupo = document.createElement("div");
+    grupo.className = "input-group";
+
+    const label = document.createElement("label");
+    label.htmlFor = "histArtigo";
+    label.textContent = "Artigo Completo (opcional — abre ao clicar em Ler Artigo)";
+
+    const campo = document.createElement("textarea");
+    campo.id = "histArtigo";
+    campo.rows = 4;
+    campo.placeholder = "Escreva a matéria completa, curiosidades extras, setlist...";
+    campo.style.cssText = "width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff;";
+
+    grupo.append(label, campo);
+    grupoFoto.insertAdjacentElement("afterend", grupo);
+    return campo;
+}
+
 function salvarEventoHistoria(event) {
     event.preventDefault();
 
@@ -2359,7 +2440,12 @@ function salvarEventoHistoria(event) {
     const titulo = document.getElementById("histTitulo").value.trim();
     const resumo = document.getElementById("histResumo").value.trim();
     const fotoUrl = document.getElementById("histFoto").value.trim();
-    const artigo = document.getElementById("histArtigo").value.trim();
+    const campoArtigo = garantirCampoArtigoHistoria();
+    if (!campoArtigo) {
+        alert("Não foi possível encontrar o campo do artigo. Confira o formulário.");
+        return;
+    }
+    const artigo = campoArtigo.value.trim();
 
     const payload = {
         ano,
@@ -2461,7 +2547,13 @@ function prepararEdicaoHistoria(mesDia, key) {
         document.getElementById("histTitulo").value = item.titulo || "";
         document.getElementById("histResumo").value = item.resumo || "";
         document.getElementById("histFoto").value = item.fotoUrl || "";
-        document.getElementById("histArtigo").value = item.artigo || "";
+        const campoArtigo = garantirCampoArtigoHistoria();
+        if (!campoArtigo) {
+            alert("Não foi possível encontrar o campo do artigo. Confira o formulário.");
+            cancelarEdicaoHistoria();
+            return;
+        }
+        campoArtigo.value = item.artigo || "";
 
         document.getElementById("tituloFormHistoriaAdmin").innerText = `✏️ Editando Ficha (${mesDia} • ${item.ano})`;
         document.getElementById("btnSalvarHistoriaAdmin").innerText = "Salvar Alterações da Ficha";
@@ -2720,12 +2812,50 @@ function abrirPainelAdmin() {
     });
 }
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/service-worker.js").catch((err) => {
-      console.error("Erro ao registrar Service Worker:", err);
-    });
-  });
+// O app nativo já empacota os arquivos da interface. O atualizador existente permanece separado.
+
+/* =========================================
+   FORMULÁRIO DE CONTATO
+   ========================================= */
+async function enviarMensagemContato(event) {
+    event.preventDefault();
+
+    const form = document.getElementById("contactForm");
+    const feedback = document.getElementById("mensagemContatoFeedback");
+    const botao = form.querySelector('button[type="submit"]');
+    if (botao.disabled) return;
+
+    const nome = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const mensagem = document.getElementById("contactMessage").value.trim();
+
+    if (!nome || !email || !mensagem || !form.checkValidity()) {
+        feedback.style.color = "#f87171";
+        feedback.textContent = "Preencha todos os campos corretamente.";
+        return;
+    }
+
+    botao.disabled = true;
+    feedback.style.color = "#94a3b8";
+    feedback.textContent = "Enviando mensagem...";
+
+    try {
+        await db.ref("mensagens_contato").push({
+            nome,
+            email,
+            mensagem,
+            data: new Date().toISOString()
+        });
+        form.reset();
+        feedback.style.color = "#22c55e";
+        feedback.textContent = "Mensagem enviada com sucesso!";
+    } catch (erro) {
+        feedback.style.color = "#f87171";
+        feedback.textContent = "Não foi possível enviar a mensagem. Tente novamente.";
+        console.error("Erro ao enviar contato:", erro);
+    } finally {
+        botao.disabled = false;
+    }
 }
 
 function fecharAdminModal() {
@@ -2734,10 +2864,49 @@ function fecharAdminModal() {
 }
 
 document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.getElementById("videoModal")?.style.display === "flex" && !document.fullscreenElement) {
+        fecharVideo();
+        return;
+    }
+
     if (event.code === "F8" || (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "a")) {
         event.preventDefault();
         abrirPainelAdmin();
     }
+});
+document.addEventListener("DOMContentLoaded", () => {
+    const mqMobile = window.matchMedia("(max-width: 768px)");
+    const mobileSearchToggle = document.getElementById("mobileSearchToggle");
+    const mobileSearchBar = document.getElementById("mobileSearchBar");
+    const mobileSearchInput = document.getElementById("mobileSearchInput");
+    const mobileSearchClose = document.getElementById("mobileSearchClose");
+    const desktopSearchInput = document.getElementById("searchInput");
+
+    function isMobileBusca() {
+        return mqMobile.matches;
+    }
+
+    mobileSearchToggle?.addEventListener("click", () => {
+        if (!isMobileBusca()) return;
+        mobileSearchBar?.classList.toggle("hidden");
+        if (mobileSearchBar && !mobileSearchBar.classList.contains("hidden")) {
+            mobileSearchInput?.focus();
+        }
+    });
+
+    mobileSearchInput?.addEventListener("input", (e) => {
+        if (!isMobileBusca() || !desktopSearchInput) return;
+        desktopSearchInput.value = e.target.value;
+        filtrarPorBusca();
+    });
+
+    mobileSearchClose?.addEventListener("click", () => {
+        if (!isMobileBusca()) return;
+        if (mobileSearchInput) mobileSearchInput.value = "";
+        if (desktopSearchInput) desktopSearchInput.value = "";
+        mobileSearchBar?.classList.add("hidden");
+        carregarVideos(listaDeVideos);
+    });
 });
 
 let cliquesLogo = 0;
@@ -2771,6 +2940,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const hist = document.getElementById("historiaSection");
     if (hist) hist.style.display = "none";
 
+    garantirCampoArtigoHistoria();
     sincronizarSelectsHistoria();
     verificarGatilhoUrlAdmin();
 
@@ -2810,6 +2980,7 @@ window.fecharChatModal = fecharChatModal;
 window.realizarAssinaturaVIP = realizarAssinaturaVIP;
 window.mudarSalaChat = mudarSalaChat;
 window.enviarMensagemChat = enviarMensagemChat;
+window.enviarMensagemContato = enviarMensagemContato;
 window.pedirCriacaoComunidade = pedirCriacaoComunidade;
 window.cancelarAssinaturaVIP = cancelarAssinaturaVIP;
 window.toggleMinhaListaHero = toggleMinhaListaHero;
