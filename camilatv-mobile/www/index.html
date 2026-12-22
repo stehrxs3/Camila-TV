@@ -5,6 +5,33 @@
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
    <title>Camila TV+</title>
+   <style>
+     html { background:#030712; color:#fff; }
+     #appStartupNotice { position:fixed; left:12px; right:12px; bottom:12px; z-index:3000; padding:15px; color:#fff; background:#541e32; border:1px solid #f87171; border-radius:10px; font:14px/1.5 system-ui,sans-serif; }
+     #appStartupNotice[hidden] { display:none; }
+   </style>
+   <script>
+     window.camilatvStartupError = function (message) {
+       const show = () => {
+         const notice = document.getElementById("appStartupNotice");
+         if (notice) { notice.hidden = false; notice.textContent = message; }
+       };
+       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show, {once:true});
+       else show();
+     };
+     window.addEventListener("error", function (event) {
+       const source = event.target?.src || event.target?.href || event.filename;
+       if (!source) return;
+       try {
+         const url = new URL(source, location.href);
+         const file = url.pathname.split("/").pop();
+         if (url.origin === location.origin &&
+             ["style.css","script.js","mobile.js","platform.js","marketplace.css","marketplace.js","distribution.js"].includes(file)) {
+           window.camilatvStartupError("Falha ao carregar " + file + ". Instale uma versão completa do Camila TV+.");
+         }
+       } catch (_) {}
+     }, true);
+   </script>
    <link rel="stylesheet" href="style.css">
    <link rel="stylesheet" href="marketplace.css">
 
@@ -18,12 +45,10 @@
     
    <script src="distribution.js"></script>
    <script src="platform.js"></script>
-   <script src="https://www.google.com/recaptcha/enterprise.js?render=6LeaMRouAAAAABEbqaSAD7HQI--nlMgaBWKciEZ-"></script>
-   <meta name="google-adsense-account" content="ca-pub-1262508678837875">
-   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1262508678837875" crossorigin="anonymous"></script>
 </head>
 
 <body oncontextmenu="return false;">
+<div id="appStartupNotice" role="alert" hidden></div>
 
 <header class="navbar">
     <div class="nav-left">
@@ -436,30 +461,6 @@
         </form>
     </div>
 </div>
-
-    <div style="max-width: 728px; margin: 0 auto 30px auto; text-align: center;">
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-1262508678837875"
-             data-ad-slot="4908192145"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-    </div>
-
-  <section class="app-download">
-    <h2>Baixe o Camila TV+</h2>
-    <a href="https://github.com/stehrxs3/Camila-TV/releases/latest/download/Camila-TV-Plus.apk"
-       target="_blank" rel="noopener noreferrer"
-       onclick="if (window.mobileBridge?.openExternal) { event.preventDefault(); window.mobileBridge.openExternal(this.href).catch(() => alert('Não foi possível abrir o download.')); }">
-        Baixar para Android
-    </a>
-    <button type="button" onclick="alert('Abra o site no Safari, toque em Compartilhar e selecione Adicionar à Tela de Início.')">
-        Instalar no iPhone
-    </button>
-</section>
     
     <footer class="contact-section" id="contato">
         <div class="contact-container">
