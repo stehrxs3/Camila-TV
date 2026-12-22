@@ -302,9 +302,7 @@
                 </div>
 
                 <div class="mic-notice">
-                    Versão demonstrativa. Produtos e avaliações são
-                    ilustrativos. Nenhuma cobrança ou venda real
-                    será realizada.
+                    teste
                 </div>
 
                 <div class="mic-hero" id="micHero">
