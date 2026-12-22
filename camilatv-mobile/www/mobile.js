@@ -98,6 +98,12 @@
 
         // Botão Voltar do Android.
         function goBack() {
+            const updateDialog = document.getElementById("appUpdateDialog");
+            if (updateDialog?.open) {
+                if (typeof updateDialog.close === "function") updateDialog.close();
+                else updateDialog.remove();
+                return true;
+            }
 
             if (
                 document.getElementById("micDialog")?.open &&
