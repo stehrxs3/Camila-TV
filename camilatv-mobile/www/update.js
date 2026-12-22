@@ -1,12 +1,14 @@
 (async function verificarAtualizacao() {
+    // APK direto: as lojas possuem seus próprios mecanismos de atualização.
+    if (window.CAMILA_DISTRIBUTION !== "direct" ||
+        window.mobileBridge?.platform !== "android") return;
     const versaoAtual = Number(window.CAMILA_APP_VERSION);
 
     const apiURL = "https://api.github.com/repos/stehrxs3/Camila-TV/releases/latest";
 
-    const downloadURL = "https://github.com/stehrxs3/Camila-TV/releases/latest/download/Camila-TV-Plus.apk";
 
     try {
-        if (!Number.isSafeInteger(versaoAtual)) return;
+        if (!Number.isSafeInteger(versaoAtual) || versaoAtual <= 0) return;
 
         const resposta = await fetch(apiURL, {
             cache: "no-store"
@@ -29,7 +31,11 @@
         );
 
         if (apkDisponivel && novaVersao > versaoAtual) {
+            const downloadURL = "https://github.com/stehrxs3/Camila-TV/releases/download/android-v1.0." + novaVersao + "/Camila-TV-Plus.apk";
             const aviso = document.createElement("dialog");
+            aviso.id = "appUpdateDialog";
+            aviso.setAttribute("aria-label", "Atualização disponível");
+            aviso.addEventListener("close", () => aviso.remove(), { once: true });
 
             aviso.style.cssText = `
                 background: #111827;
@@ -67,7 +73,8 @@
             `;
 
             document.body.appendChild(aviso);
-            aviso.showModal();
+            if (typeof aviso.showModal === "function") aviso.showModal();
+            else aviso.setAttribute("open", "");
 
             aviso.querySelector("#atualizarApp").onclick = async () => {
                 try {
@@ -83,7 +90,6 @@
 
             aviso.querySelector("#atualizarDepois").onclick = () => {
                 aviso.close();
-                aviso.remove();
             };
         }
     } catch (erro) {
