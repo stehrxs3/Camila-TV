@@ -1,0 +1,67 @@
+<template id="mic-template">
+  <section id="mic-marketplace" hidden aria-label="Made in Camilliezers">
+    <div class="mic-wrap">
+      <div class="mic-toolbar">
+        <strong class="mic-brand">Made in Camilliezers</strong>
+        <input id="micSearch" type="search" placeholder="Buscar produtos ou lojas..."
+               aria-label="Buscar produtos ou lojas">
+
+        <button type="button" data-action="favorites" aria-pressed="false">
+          ♡ Favoritos <span id="micFavCount">0</span>
+        </button>
+        <button type="button" data-action="cart">
+          Carrinho <span id="micCartCount">0</span>
+        </button>
+        <button type="button" data-action="orders">Pedidos</button>
+        <button type="button" class="mic-primary" data-action="seller">Anunciar</button>
+      </div>
+
+      <p id="micNotice" role="status" hidden></p>
+
+      <div class="mic-hero">
+        <h1>Feito por fãs.<br>Para fãs.</h1>
+        <p>Descubra produtos, acessórios e colecionáveis criados pela nossa comunidade.</p>
+        <button type="button" class="mic-primary" data-action="browse">Explorar produtos</button>
+      </div>
+
+      <div id="micCategories" class="mic-tabs" aria-label="Categorias"></div>
+
+      <section id="micFeatured" hidden>
+        <h2>Vitrine em destaque</h2>
+        <div id="micFeaturedGrid" class="mic-grid"></div>
+      </section>
+
+      <section id="micCatalog">
+        <div class="mic-row">
+          <div>
+            <h2 id="micCatalogTitle">Todos os produtos</h2>
+            <small id="micResults" aria-live="polite"></small>
+          </div>
+          <select id="micSort" aria-label="Ordenar produtos">
+            <option value="featured">Destaques primeiro</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+            <option value="rating">Melhor avaliação</option>
+          </select>
+        </div>
+        <div id="micCatalogGrid" class="mic-grid"></div>
+      </section>
+
+      <div class="mic-box mic-row">
+        <div>
+          <strong>Vende criações para fãs?</strong>
+          <p>Planos a partir de R$ 10/mês. Comissão de 8% sobre os produtos vendidos.</p>
+        </div>
+        <button type="button" class="mic-primary" data-action="seller">Abrir minha loja</button>
+      </div>
+    </div>
+
+    <dialog id="micDialog" aria-labelledby="micDialogTitle">
+      <div class="mic-row mic-dialog-head">
+        <h2 id="micDialogTitle"></h2>
+        <button type="button" data-action="close" aria-label="Fechar">✕</button>
+      </div>
+      <div id="micDialogBody"></div>
+    </dialog>
+  </section>
+</template>
